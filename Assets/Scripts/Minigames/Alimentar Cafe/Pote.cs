@@ -114,7 +114,7 @@ public class PoteController : MonoBehaviour
             cafe.minigamePanel.FecharPanel();
 
             if (DialogueManager.Instance != null)
-                DialogueManager.Instance.StartDialogue("depois_atividade_gato");
+                DialogueManager.Instance.StartDialogue("apos_alimentar_cafe");
             else
                 Debug.LogWarning("DialogueManager.Instance está null: o diálogo não foi iniciado.");
         }
