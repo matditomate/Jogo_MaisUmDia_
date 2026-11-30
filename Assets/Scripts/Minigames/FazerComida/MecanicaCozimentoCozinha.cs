@@ -71,8 +71,12 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
 
     private void Update()
     {
-        if (!configurado || partidaEncerrada)
+        if (!configurado ||
+            partidaEncerrada ||
+            !interfaceCozinha.PartidaEmAndamento)
+        {
             return;
+        }
 
         AtualizarBoca(boca1, Time.deltaTime);
 
@@ -95,6 +99,7 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
         if (!isActiveAndEnabled ||
             !configurado ||
             partidaEncerrada ||
+            !interfaceCozinha.PodeUsarFogao ||
             boca.queimado)
         {
             return;
@@ -243,8 +248,6 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
 
         partidaEncerrada = true;
 
-        interfaceCozinha.EncerrarInteracoes();
-
         if (venceu)
         {
             textoProgresso.text = "RECEITA CONCLUIDA!";
@@ -263,6 +266,8 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
 
             Debug.Log("[COZINHA] DERROTA!");
         }
+
+        interfaceCozinha.MostrarResultado(venceu);
     }
 
     private void ResetarBoca(BocaFogao boca)

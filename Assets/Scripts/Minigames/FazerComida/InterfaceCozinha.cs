@@ -4,12 +4,18 @@ using UnityEngine.UI;
 
 public class InterfaceCozinha : MonoBehaviour
 {
-    [Header("Mecanica")]
+    [Header("Mecanicas")]
     [SerializeField] private MecanicaCorteCozinha mecanicaCorte;
+    [SerializeField] private MecanicaCozimentoCozinha mecanicaCozimento;
 
     [Header("Paineis")]
     [SerializeField] private CanvasGroup painelTabua;
     [SerializeField] private CanvasGroup painelFogao;
+
+    [Header("Telas do Minigame")]
+    [SerializeField] private GameObject painelTutorial;
+    [SerializeField] private GameObject painelVitoria;
+    [SerializeField] private GameObject painelDerrota;
 
     [Header("Botoes")]
     [SerializeField] private Button botaoTabua;
@@ -19,18 +25,85 @@ public class InterfaceCozinha : MonoBehaviour
     [SerializeField, Range(0.1f, 1f)]
     private float opacidadeInativa = 0.45f;
 
-    private bool partidaEncerrada;
+    private bool configurado;
+    private bool partidaEmAndamento;
+    private bool modoFogao;
+
+    public bool PartidaEmAndamento =>
+        configurado && partidaEmAndamento;
+
+    public bool PodeUsarFogao =>
+        PartidaEmAndamento && modoFogao;
 
     private void OnEnable()
     {
-        partidaEncerrada = false;
+        partidaEmAndamento = false;
+        modoFogao = false;
+
+        configurado =
+            mecanicaCorte != null &&
+            mecanicaCozimento != null &&
+            painelTabua != null &&
+            painelFogao != null &&
+            painelTutorial != null &&
+            painelVitoria != null &&
+            painelDerrota != null &&
+            botaoTabua != null &&
+            botaoFogao != null;
+
+        if (mecanicaCorte != null)
+            mecanicaCorte.PermitirCorte(false);
+
+        if (!configurado)
+        {
+            Debug.LogError("[COZINHA] Interface nao configurada.");
+            return;
+        }
+
+        MostrarTutorial();
+    }
+
+    private void MostrarTutorial()
+    {
+        EncerrarInteracoes();
+
+        painelVitoria.SetActive(false);
+        painelDerrota.SetActive(false);
+
+        painelTutorial.transform.SetAsLastSibling();
+        painelTutorial.SetActive(true);
+    }
+
+    public void Comecar()
+    {
+        if (!configurado ||
+            !painelTutorial.activeSelf ||
+            partidaEmAndamento)
+        {
+            return;
+        }
+
+        IniciarPartida();
+    }
+
+    private void IniciarPartida()
+    {
+        painelTutorial.SetActive(false);
+        painelVitoria.SetActive(false);
+        painelDerrota.SetActive(false);
+
+        partidaEmAndamento = true;
+
         MostrarTabua();
     }
 
     public void MostrarTabua()
     {
-        if (partidaEncerrada)
+        if (!PartidaEmAndamento)
             return;
+
+        modoFogao = false;
+
         mecanicaCorte.PermitirCorte(true);
 
         painelTabua.alpha = 1f;
@@ -47,6 +120,11 @@ public class InterfaceCozinha : MonoBehaviour
 
     public void MostrarFogao()
     {
+        if (!PartidaEmAndamento)
+            return;
+
+        modoFogao = true;
+
         mecanicaCorte.PermitirCorte(false);
 
         painelTabua.alpha = opacidadeInativa;
@@ -63,7 +141,8 @@ public class InterfaceCozinha : MonoBehaviour
 
     public void EncerrarInteracoes()
     {
-        partidaEncerrada = true;
+        partidaEmAndamento = false;
+        modoFogao = false;
 
         mecanicaCorte.PermitirCorte(false);
 
@@ -77,9 +156,51 @@ public class InterfaceCozinha : MonoBehaviour
         botaoFogao.interactable = false;
     }
 
+    public void MostrarResultado(bool venceu)
+    {
+        if (!configurado)
+            return;
+
+        EncerrarInteracoes();
+
+        painelTutorial.SetActive(false);
+
+        painelVitoria.SetActive(venceu);
+        painelDerrota.SetActive(!venceu);
+
+        if (venceu)
+            painelVitoria.transform.SetAsLastSibling();
+        else
+            painelDerrota.transform.SetAsLastSibling();
+    }
+
+    public void TentarNovamente()
+    {
+        if (!configurado ||
+            !painelDerrota.activeSelf)
+        {
+            return;
+        }
+
+        EncerrarInteracoes();
+
+        mecanicaCorte.enabled = false;
+        mecanicaCozimento.enabled = false;
+
+        mecanicaCorte.enabled = true;
+        mecanicaCozimento.enabled = true;
+
+        IniciarPartida();
+    }
+
     public void Sair()
     {
-        mecanicaCorte.PermitirCorte(false);
+        partidaEmAndamento = false;
+        modoFogao = false;
+
+        if (mecanicaCorte != null)
+            mecanicaCorte.PermitirCorte(false);
+
         gameObject.SetActive(false);
     }
 }
