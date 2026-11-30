@@ -7,26 +7,18 @@ public class TriggerVassoura : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (CameraPanLateral.minigameAtivo)
-        {
-            return;
-        }
+        AbrirMinigame();
+    }
 
+    public void AbrirMinigame()
+    {
+        BloqueioInteracoesMinigame.TentarAbrir(canvasVarrerCasa);
         if (canvasVarrerCasa == null)
         {
-            Debug.LogError("CanvasVarrerCasa não configurado!");
+            Debug.LogError("CanvasVarrerCasa nao configurado!");
             return;
         }
 
-        if (canvasVarrerCasa.activeSelf)
-        {
-            return;
-        }
-
-        CameraPanLateral.minigameAtivo = true;
-
-        canvasVarrerCasa.SetActive(true);
-
-        Debug.Log("Minigame Varrer Casa aberto!");
+        BloqueioInteracoesMinigame.TentarAbrir(canvasVarrerCasa);
     }
 }

@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class TriggerLicaoDeCasa : MonoBehaviour
@@ -5,51 +6,64 @@ public class TriggerLicaoDeCasa : MonoBehaviour
     [Header("Configurações de UI")]
     [SerializeField] private GameObject canvasMinigame;
     [SerializeField] private GameObject cafeDeitado;
+
     public static bool minigameBloqueado = false;
 
     [Header("Cursores")]
-    [SerializeField] private Texture2D cursorInteracao; 
-    [SerializeField] private CursorCustom cursorMaoPadrao; 
+    [SerializeField] private Texture2D cursorInteracao;
+    [SerializeField] private CursorCustom cursorMaoPadrao;
+
     private Vector2 hotspot = Vector2.zero;
 
     [Header("Sons do Minigame")]
-    public AudioClip somEstudos; 
+    public AudioClip somEstudos;
 
     private void OnMouseEnter()
     {
-        if (!minigameBloqueado && !CameraPanLateral.minigameAtivo && cursorInteracao != null)
+        if (!minigameBloqueado &&
+            !BloqueioInteracoesMinigame.HaMinigameAberto &&
+            !CameraPanLateral.minigameAtivo &&
+            cursorInteracao != null)
+        {
             Cursor.SetCursor(cursorInteracao, hotspot, CursorMode.Auto);
+        }
     }
 
     private void OnMouseExit()
     {
-        if (!CameraPanLateral.minigameAtivo)
+        if (!BloqueioInteracoesMinigame.HaMinigameAberto &&
+            !CameraPanLateral.minigameAtivo)
         {
-            if (cursorMaoPadrao != null) cursorMaoPadrao.AtivarCursor();
-            else Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+            if (cursorMaoPadrao != null)
+                cursorMaoPadrao.AtivarCursor();
+            else
+                Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         }
     }
 
-    void OnMouseDown()
+    private void OnMouseDown()
     {
-        if (!minigameBloqueado && !CameraPanLateral.minigameAtivo)
-        {
-            AbrirPanel();
-        }
+        AbrirPanel();
     }
 
     public void AbrirPanel()
     {
-        CameraPanLateral.minigameAtivo = true; 
+        if (minigameBloqueado)
+            return;
+
+        if (!BloqueioInteracoesMinigame.TentarAbrir(canvasMinigame))
+            return;
+
         Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
-        Cursor.visible = true; 
+        Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        if (canvasMinigame != null) canvasMinigame.SetActive(true);
-        if (cafeDeitado != null) cafeDeitado.SetActive(false);
-        if (cursorMaoPadrao != null) cursorMaoPadrao.AtivarCursor();
+        if (cafeDeitado != null)
+            cafeDeitado.SetActive(false);
 
-        // Inicia o som de estudos assim que o painel do minigame abrir
+        if (cursorMaoPadrao != null)
+            cursorMaoPadrao.AtivarCursor();
+
         if (somEstudos != null)
         {
             GameManager.instance.som.TocarLooping(somEstudos);
@@ -58,20 +72,23 @@ public class TriggerLicaoDeCasa : MonoBehaviour
 
     public void FecharPanel()
     {
-        CameraPanLateral.minigameAtivo = false; 
+        if (canvasMinigame == null || !canvasMinigame.activeInHierarchy)
+            return;
 
-        if (cursorMaoPadrao != null) cursorMaoPadrao.AtivarCursor();
-        
+        if (cursorMaoPadrao != null)
+            cursorMaoPadrao.AtivarCursor();
+
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        if (canvasMinigame != null) canvasMinigame.SetActive(false);
-        if (cafeDeitado != null) cafeDeitado.SetActive(true);
+        if (cafeDeitado != null)
+            cafeDeitado.SetActive(true);
 
-        // Para o som de estudos
         if (somEstudos != null && GameManager.instance.som != null)
         {
             GameManager.instance.som.PararLooping();
         }
+
+        canvasMinigame.SetActive(false);
     }
 }

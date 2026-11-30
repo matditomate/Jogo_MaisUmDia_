@@ -10,10 +10,6 @@ public class MinigameUILouca : MonoBehaviour
 
     public void FecharMinigame()
     {
-        // Descongela camera e portas
-        CameraPanLateral.minigameAtivo = false; 
-
-        // Remove o cursor de interação e traz o padrão de volta
         Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         
         if (cursorMaoPadrao != null)
@@ -23,7 +19,6 @@ public class MinigameUILouca : MonoBehaviour
         
         Cursor.visible = true;
 
-        // Desativa sem aplicar debuffs ao Robin ou mudar horário
         if (canvasMinigame != null)
         {
             canvasMinigame.SetActive(false);

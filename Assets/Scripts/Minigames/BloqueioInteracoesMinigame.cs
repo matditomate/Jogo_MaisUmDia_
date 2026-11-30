@@ -1,0 +1,133 @@
+
+using UnityEngine;
+
+[DisallowMultipleComponent]
+public class BloqueioInteracoesMinigame : MonoBehaviour
+{
+    private static BloqueioInteracoesMinigame minigameAtual;
+
+    public static bool HaMinigameAberto => minigameAtual != null;
+
+    public static string NomeMinigameAtual =>
+        minigameAtual != null ? minigameAtual.gameObject.name : "Nenhum";
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ReiniciarEstado()
+    {
+        minigameAtual = null;
+        CameraPanLateral.minigameAtivo = false;
+    }
+
+    private bool InterfaceValida()
+    {
+        return transform is RectTransform &&
+               GetComponentInParent<Canvas>(true) != null;
+    }
+
+    public static bool TentarAbrir(GameObject canvas)
+    {
+        if (canvas == null)
+        {
+            Debug.LogError("[MINIGAME] Interface nao configurada.");
+            return false;
+        }
+
+        if (HaMinigameAberto)
+        {
+            Debug.Log("[MINIGAME] Abertura impedida. Minigame atual: "
+                      + NomeMinigameAtual);
+            return false;
+        }
+
+        if (CameraPanLateral.minigameAtivo)
+        {
+            Debug.LogWarning("[MINIGAME] Bloqueio antigo ainda ativo.");
+            return false;
+        }
+
+        BloqueioInteracoesMinigame bloqueio =
+            canvas.GetComponent<BloqueioInteracoesMinigame>();
+
+        if (bloqueio == null)
+        {
+            Debug.LogError("[MINIGAME] Falta o componente de bloqueio em: "
+                           + canvas.name);
+            return false;
+        }
+
+        if (!bloqueio.enabled || !bloqueio.InterfaceValida())
+        {
+            Debug.LogError("[MINIGAME] Componente de bloqueio invalido em: "
+                           + canvas.name);
+            return false;
+        }
+
+        if (canvas.transform.parent != null &&
+            !canvas.transform.parent.gameObject.activeInHierarchy)
+        {
+            Debug.LogError("[MINIGAME] O objeto pai esta desativado: "
+                           + canvas.name);
+            return false;
+        }
+
+        canvas.SetActive(true);
+
+        return minigameAtual == bloqueio;
+    }
+
+    public void Fechar()
+    {
+        if (minigameAtual != this)
+        {
+            return;
+        }
+
+        gameObject.SetActive(false);
+    }
+
+    private void OnEnable()
+    {
+        if (!Application.isPlaying)
+        {
+            return;
+        }
+
+        if (!InterfaceValida())
+        {
+            Debug.LogError("[MINIGAME] Bloqueio instalado no objeto errado: "
+                           + gameObject.name);
+
+            enabled = false;
+            return;
+        }
+
+        if (minigameAtual != null && minigameAtual != this)
+        {
+            Debug.LogWarning("[MINIGAME] Abertura impedida: "
+                             + gameObject.name);
+
+            gameObject.SetActive(false);
+            return;
+        }
+
+        minigameAtual = this;
+        CameraPanLateral.minigameAtivo = true;
+
+        Debug.Log("[MINIGAME] Aberto: " + gameObject.name);
+        Debug.Log("[MINIGAME] Interacoes do cenario bloqueadas.");
+    }
+
+    private void OnDisable()
+    {
+        if (minigameAtual != this)
+        {
+            return;
+        }
+
+        minigameAtual = null;
+        CameraPanLateral.minigameAtivo = false;
+
+        Debug.Log("[MINIGAME] Fechado: " + gameObject.name);
+        Debug.Log("[MINIGAME] Interacoes do cenario liberadas.");
+    }
+}

@@ -141,37 +141,44 @@ public class PlantaProgresso : MonoBehaviour
     }
 
     // NOVA COROTINA: Garante o corte do som antes de desativar o painel
+
     private IEnumerator FecharPainelComSeguranca()
     {
-        // 1. Mandamos o AudioManager parar o looping enquanto o painel ainda está ativo
         if (GameManager.instance.som != null)
         {
             GameManager.instance.som.PararLooping();
         }
 
-        // 2. Esperamos o final deste frame. Isso dá tempo para a Unity processar o comando de parada do áudio
         yield return new WaitForEndOfFrame();
 
-        // 3. Agora que o som parou com 100% de certeza, rodamos o restante da sua lógica de vitória
         TriggerPlanta.minigameBloqueado = true;
+
         GameManager.instance.statusRobin.AlterarDiversao(4);
         GameManager.instance.statusRobin.AlterarProgresso(2);
         GameManager.instance.statusCasa.AlterarAguaPlanta(4);
         GameManager.instance.tempo.AvancarHoras(0.75f);
 
-        DialogueManager.Instance.StartDialogue("apos_regar_plantas");
-
-        CameraPanLateral.minigameAtivo = false;
-
         Cursor.visible = true;
 
-        if (painelMinigame != null)
-        {
-            painelMinigame.SetActive(false);
+        if (fundoSacada != null)
             fundoSacada.SetActive(true);
+
+        if (fundoSala != null)
             fundoSala.SetActive(true);
+
+        if (painelMinigame != null)
+            painelMinigame.SetActive(false);
+
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.StartDialogue("apos_regar_plantas");
+        }
+        else
+        {
+            Debug.LogWarning("DialogueManager nao encontrado.");
         }
     }
+
 
     private void OnDisable()
     {
