@@ -126,10 +126,29 @@ PrefabInstance:
   m_Modification:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
-    m_Modifications: []
+    m_Modifications:
+    - target: {fileID: 1144181632, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144181632, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144181632, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 754658475373322900, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      propertyPath: bloqueioCelular
+      value: 
+      objectReference: {fileID: 1902178240}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4384706020771827321, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1902178241}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
 --- !u!1 &1804958701
@@ -142,6 +161,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1804958703}
   - component: {fileID: 1804958704}
+  - component: {fileID: 1804958705}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -176,6 +196,100 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce24fe8d9dffef947a4d1817dd5e8b20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &1804958705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804958701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe8f623b48fab11499904c215528e517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DataManager
+  saciedadeRobin: 6
+  higieneRobin: 6
+  diversaoRobin: 7
+  energiaRobin: 8
+  ansiedadeRobin: 6
+  progressoRobin: 0
+  sujeiraCasa: 5
+  aguaPlanta: 6
+  saciedadeCafe: 5
+  atencaoCafe: 5
+  cafeLocked: 0
+  escalaDeTempo: 1
+  tempoAtivo: 1
+  ansiedadeAceleraTempo: 1
+  totalMinutosDoJogo: 360
+  minutosFlutuantes: 0
+  relogioTexto: 'Dia 1
+
+    06:00'
+  sfxSource: {fileID: 0}
+  loopSource: {fileID: 0}
+  somPortaFechando: {fileID: 0}
+  deveTocarFecharNaProximaCena: 0
+  portaDeDestino: 
+  dialogoManhaQuartoConcluido: 0
+--- !u!1 &1902178240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1902178241}
+  - component: {fileID: 1902178243}
+  - component: {fileID: 1902178242}
+  m_Layer: 0
+  m_Name: BloqueioCelular
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1902178241
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902178240}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2091063556}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1902178242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902178240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3848955841aa4c04cbfd96e25066b2c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueioInteracoesMinigame
+--- !u!222 &1902178243
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902178240}
+  m_CullTransparentMesh: 1
 --- !u!1 &1987050277
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,11 +399,17 @@ MonoBehaviour:
   relogioTexto: 'Dia 1
 
     06:00'
-  portaDeDestino: 
   sfxSource: {fileID: 0}
   loopSource: {fileID: 0}
   somPortaFechando: {fileID: 0}
   deveTocarFecharNaProximaCena: 0
+  portaDeDestino: 
+  dialogoManhaQuartoConcluido: 0
+--- !u!224 &2091063556 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4384706020771827321, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+  m_PrefabInstance: {fileID: 1144181632}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6883430068716308469
 PrefabInstance:
   m_ObjectHideFlags: 0
