@@ -1,33 +1,28 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Porta : MonoBehaviour
 {
     [SerializeField] private string nomeProximaFase;
     [SerializeField] private string nomePortaDeDestino;
-    [SerializeField] private float duracaoFade = 0.4f;
 
     public AudioClip somAbrir;
 
     public void IrProximaFase()
     {
-        if (CameraPanLateral.minigameAtivo)
+        if (BloqueioInteracoesMinigame.HaMinigameAberto ||
+            CameraPanLateral.minigameAtivo)
         {
-            Debug.Log("Você não pode mudar de sala enquanto estiver no minigame!");
-            return;
-        }
-
-        if (FadeManager.instance.Ocupado) return;
-
-        if (!Application.CanStreamedLevelBeLoaded(nomeProximaFase))
-        {
-            Debug.LogError($"Cena '{nomeProximaFase}' não está no Build Settings.", this);
+            Debug.Log("[MINIGAME] Mudanca de cena bloqueada.");
             return;
         }
 
         GameManager.instance.som.TocarSFX(somAbrir);
         GameManager.instance.som.AgendarSomDeFechar();
-        DataManager.instance.portaDeDestino = nomePortaDeDestino;
 
-        FadeManager.instance.IrParaCena(nomeProximaFase, duracaoFade);
+        DataManager.instance.portaDeDestino = nomePortaDeDestino;
+        SceneManager.LoadScene(this.nomeProximaFase);
     }
 }

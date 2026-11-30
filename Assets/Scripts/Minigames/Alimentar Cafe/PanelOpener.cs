@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class PanelCafeOpener : MonoBehaviour
@@ -12,7 +13,7 @@ public class PanelCafeOpener : MonoBehaviour
     public ScoopController scoop;
 
     [Header("Tutorial (opcional)")]
-    public TutorialPanel tutorial;   // deixe o "Ao Finalizar" dele VAZIO
+    public TutorialPanel tutorial;
 
     [Header("Referência do Jogo")]
     public Cafe cafe;
@@ -25,15 +26,18 @@ public class PanelCafeOpener : MonoBehaviour
 
     public void AbrirPanel()
     {
-        // Gato travado: não abre minigame nem tutorial
         if (GameManager.instance.statusCafe.Locked)
         {
-            Debug.Log("[PANEL] Café está travado, minigame não abre.");
+            Debug.Log("[PANEL] Cafe esta travado, minigame nao abre.");
+            return;
+        }
+
+        if (!BloqueioInteracoesMinigame.TentarAbrir(minigamePanel))
+        {
             return;
         }
 
         Debug.Log("[PANEL] Abrindo minigame");
-        CameraPanLateral.minigameAtivo = true;
 
         if (CursorMao != null)
             CursorMao.DesativarCursor();
@@ -41,9 +45,6 @@ public class PanelCafeOpener : MonoBehaviour
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        minigamePanel.SetActive(true);
-
-        // O PoteController liga a ração no OnEnable; seguramos até o tutorial fechar
         RacaoDrop.jogoAtivo = false;
 
         canvasGroup.alpha = 1f;
@@ -61,13 +62,16 @@ public class PanelCafeOpener : MonoBehaviour
         }
 
         if (tutorial != null)
-            tutorial.Mostrar();      // se já foi visto, chama IniciarMinigame() na hora
+            tutorial.Mostrar();
         else
             IniciarMinigame();
     }
 
     public void IniciarMinigame()
     {
+        if (minigamePanel == null || !minigamePanel.activeInHierarchy)
+            return;
+
         RacaoDrop.jogoAtivo = true;
 
         if (scoop != null)
@@ -79,8 +83,12 @@ public class PanelCafeOpener : MonoBehaviour
 
     public void FecharPanel()
     {
+        if (minigamePanel == null || !minigamePanel.activeInHierarchy)
+            return;
+
         Debug.Log("[PANEL] Fechando minigame");
-        CameraPanLateral.minigameAtivo = false; // Descongela camera e portas
+
+        RacaoDrop.jogoAtivo = false;
 
         if (CursorMao != null)
             CursorMao.AtivarCursor();
@@ -98,10 +106,10 @@ public class PanelCafeOpener : MonoBehaviour
             scoop.gameObject.SetActive(false);
         }
 
-        minigamePanel.SetActive(false);
-
         canvasGroup.alpha = 0f;
         canvasGroup.blocksRaycasts = false;
         canvasGroup.interactable = false;
+
+        minigamePanel.SetActive(false);
     }
 }

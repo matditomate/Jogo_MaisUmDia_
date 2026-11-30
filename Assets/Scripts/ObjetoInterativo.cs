@@ -1,13 +1,15 @@
+
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.EventSystems; // Required for UI events
+using UnityEngine.EventSystems;
 
 public class ObjetoInterativo : MonoBehaviour, IPointerClickHandler
 {
     [Header("O que acontece ao clicar?")]
     public UnityEvent acaoAoClicar;
 
-    // This function is automatically called by Unity when the UI element is clicked
+    [SerializeField] private bool permitirDuranteMinigame = false;
+
     public void OnPointerClick(PointerEventData eventData)
     {
         AoClicar();
@@ -15,9 +17,13 @@ public class ObjetoInterativo : MonoBehaviour, IPointerClickHandler
 
     public void AoClicar()
     {
-        if (acaoAoClicar != null)
+        if (!permitirDuranteMinigame &&
+            (BloqueioInteracoesMinigame.HaMinigameAberto ||
+             CameraPanLateral.minigameAtivo))
         {
-            acaoAoClicar.Invoke();
+            return;
         }
+
+        acaoAoClicar?.Invoke();
     }
 }

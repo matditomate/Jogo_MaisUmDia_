@@ -9,6 +9,9 @@ public class MecanicaVarrerCasa : MonoBehaviour
     [SerializeField] private ProgressoVarrerCasa progressoBarra;
     [SerializeField] private MovimentoChaoVassoura movimentoChao;
 
+    [Header("Tela de vitoria")]
+    [SerializeField] private GameObject painelVitoria;
+
     [Header("Etapas das sujeiras")]
     [SerializeField] private Sprite[] etapasPoeira = new Sprite[2];
     [SerializeField] private Sprite[] etapasPapel = new Sprite[3];
@@ -49,7 +52,7 @@ public class MecanicaVarrerCasa : MonoBehaviour
         public Sprite[] etapas;
         public int resistencia;
         public int esfregadas;
-        public int ultimoSentido;
+        public Vector2 ultimaDirecao;
         public float pontos;
     }
 
@@ -74,8 +77,7 @@ public class MecanicaVarrerCasa : MonoBehaviour
     private float movimentoAcumuladoAnimacao;
     private float tempoAmostraAnimacao;
     private SujeiraAtiva alvoEmLimpeza;
-    private float distanciaEsfregada;
-    private int direcaoAcumulando;
+    private Vector2 deslocamentoEsfregada;
 
     private void Awake()
     {
@@ -123,6 +125,9 @@ public class MecanicaVarrerCasa : MonoBehaviour
             estadoOriginalRegistrado = true;
         }
 
+        if (painelVitoria != null)
+            painelVitoria.SetActive(false);
+
         RemoverSujeiras();
         DestruirCursor();
         jogando = true;
@@ -142,12 +147,31 @@ public class MecanicaVarrerCasa : MonoBehaviour
         Debug.Log("VarrerCasa: minigame iniciado.");
     }
 
+    public void VoltarParaSala()
+    {
+        if (canvasPaiRetangulo == null)
+            PrepararReferenciasDeCanvas();
+
+        if (canvasPaiRetangulo != null)
+            canvasPaiRetangulo.gameObject.SetActive(false);
+        else
+            Debug.LogError("VarrerCasa: CanvasVarrerCasa nao encontrado.");
+    }
+
     private void OnDisable()
     {
         jogando = false;
         arrastando = false;
+
+        if (movimentoChao != null)
+            movimentoChao.enabled = false;
+
         RemoverSujeiras();
         DestruirCursor();
+
+        if (painelVitoria != null)
+            painelVitoria.SetActive(false);
+
         RestaurarCursorAoFechar();
     }
 
@@ -448,10 +472,17 @@ public class MecanicaVarrerCasa : MonoBehaviour
             return;
         }
 
-        float deltaMouseX = posicaoMouseArea.x - posicaoAnteriorMouse.x;
+        Vector2 posicaoAnterior = posicaoAnteriorMouse;
+        Vector2 movimentoMouse = posicaoMouseArea - posicaoAnterior;
         posicaoAnteriorMouse = posicaoMouseArea;
 
-        SujeiraAtiva sujeiraAtingida = EncontrarSujeiraSobCerdas(pontoCerdasArea);
+        if (movimentoMouse.magnitude < 1.5f)
+            return;
+
+        SujeiraAtiva sujeiraAtingida = EncontrarSujeiraSobCerdas(
+            posicaoAnterior, posicaoMouseArea, pontoCerdasArea
+        );
+
         if (sujeiraAtingida == null)
         {
             LimparGestoAtual();
@@ -464,31 +495,33 @@ public class MecanicaVarrerCasa : MonoBehaviour
             alvoEmLimpeza = sujeiraAtingida;
         }
 
-        if (Mathf.Abs(deltaMouseX) < 1.5f)
-            return;
-
-        int sentido = deltaMouseX > 0f ? 1 : -1;
-        if (sentido == sujeiraAtingida.ultimoSentido)
-            return;
-
-        if (sentido != direcaoAcumulando)
+        if (deslocamentoEsfregada.sqrMagnitude > 1f &&
+            Vector2.Dot(deslocamentoEsfregada.normalized, movimentoMouse.normalized) < -0.35f)
         {
-            direcaoAcumulando = sentido;
-            distanciaEsfregada = 0f;
+            deslocamentoEsfregada = Vector2.zero;
         }
 
-        distanciaEsfregada += Mathf.Abs(deltaMouseX);
-        if (distanciaEsfregada < distanciaMinimaEsfregada)
+        deslocamentoEsfregada += movimentoMouse;
+
+        if (deslocamentoEsfregada.magnitude < distanciaMinimaEsfregada)
             return;
 
-        sujeiraAtingida.ultimoSentido = sentido;
+        Vector2 direcaoAtual = deslocamentoEsfregada.normalized;
+        deslocamentoEsfregada = Vector2.zero;
+
+        if (sujeiraAtingida.ultimaDirecao != Vector2.zero &&
+            Vector2.Dot(direcaoAtual, sujeiraAtingida.ultimaDirecao) > 0.25f)
+        {
+            return;
+        }
+
+        sujeiraAtingida.ultimaDirecao = direcaoAtual;
         sujeiraAtingida.esfregadas++;
-        distanciaEsfregada = 0f;
-        direcaoAcumulando = 0;
         AtualizarSpriteDaSujeira(sujeiraAtingida);
     }
 
-    private SujeiraAtiva EncontrarSujeiraSobCerdas(Vector2 ponto)
+    private SujeiraAtiva EncontrarSujeiraSobCerdas(
+        Vector2 mouseAnterior, Vector2 mouseAtual, Vector2 cerdasAtuais)
     {
         SujeiraAtiva melhor = null;
         float menorDistancia = float.MaxValue;
@@ -498,10 +531,16 @@ public class MecanicaVarrerCasa : MonoBehaviour
             if (sujeira.retangulo == null)
                 continue;
 
-            float distancia = Vector2.Distance(ponto, sujeira.retangulo.anchoredPosition);
-            float alcance = sujeira.retangulo.rect.width * 0.50f;
+            Vector2 centro = sujeira.retangulo.anchoredPosition;
+            float distancia = Mathf.Min(
+                DistanciaPontoAoSegmento(centro, mouseAnterior, mouseAtual),
+                Vector2.Distance(centro, cerdasAtuais)
+            );
 
-            if (distancia < alcance && distancia < menorDistancia)
+            float alcance = sujeira.retangulo.rect.width * 0.5f +
+                            Mathf.Min(12f, cursorRetangulo.rect.width * 0.18f);
+
+            if (distancia <= alcance && distancia < menorDistancia)
             {
                 melhor = sujeira;
                 menorDistancia = distancia;
@@ -509,6 +548,21 @@ public class MecanicaVarrerCasa : MonoBehaviour
         }
 
         return melhor;
+    }
+
+    private static float DistanciaPontoAoSegmento(Vector2 ponto, Vector2 inicio, Vector2 fim)
+    {
+        Vector2 segmento = fim - inicio;
+        float comprimentoQuadrado = segmento.sqrMagnitude;
+
+        if (comprimentoQuadrado < 0.001f)
+            return Vector2.Distance(ponto, fim);
+
+        float proporcao = Mathf.Clamp01(
+            Vector2.Dot(ponto - inicio, segmento) / comprimentoQuadrado
+        );
+
+        return Vector2.Distance(ponto, inicio + segmento * proporcao);
     }
 
     private void AtualizarSpriteDaSujeira(SujeiraAtiva sujeira)
@@ -553,15 +607,20 @@ public class MecanicaVarrerCasa : MonoBehaviour
                 cursorRetangulo.gameObject.SetActive(false);
 
             MostrarCursorNormal();
-            Debug.Log("LIMPEZA CONCLUIDA! 100%. A tela de vitoria sera conectada depois.");
+
+            if (painelVitoria != null)
+                painelVitoria.SetActive(true);
+            else
+                Debug.LogWarning("VarrerCasa: configure Painel Vitoria no Inspector.");
+
+            Debug.Log("VarrerCasa: limpeza concluida com 100%.");
         }
     }
 
     private void LimparGestoAtual()
     {
         alvoEmLimpeza = null;
-        distanciaEsfregada = 0f;
-        direcaoAcumulando = 0;
+        deslocamentoEsfregada = Vector2.zero;
     }
 
     private void RemoverSujeiras()

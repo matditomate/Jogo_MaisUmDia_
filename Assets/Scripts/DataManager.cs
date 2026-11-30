@@ -83,6 +83,8 @@ public class DataManager : MonoBehaviour
     [Header("NAVEGAÇÃO")]
     public string portaDeDestino;
 
+    public bool dialogoManhaQuartoConcluido;
+
     // TUTORIAIS
     [Header("TUTORIAIS")]
     public HashSet<string> tutoriaisVistos = new HashSet<string>();
