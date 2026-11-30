@@ -8,7 +8,6 @@ using UnityEngine.InputSystem;
 
 public class MecanicaCorteCozinha : MonoBehaviour
 {
-
     [System.Serializable]
     public class Ingrediente
     {
@@ -39,32 +38,40 @@ public class MecanicaCorteCozinha : MonoBehaviour
     [SerializeField] private Image cursorFaca;
     [SerializeField] private GameObject cursorPersonalizadoDoJogo;
 
+    [Header("Transporte do Ingrediente")]
+    [SerializeField] private Image itemSeguindoMouse;
+
+    [SerializeField] private Vector2 deslocamentoItem =
+        new Vector2(55f, -45f);
+
     [Header("Ingredientes da Receita")]
     [SerializeField] private Ingrediente[] ingredientes;
 
+    private InterfaceCozinha interfaceCozinha;
+
     private int indiceAtual;
     private int cortesRealizados;
+
     private bool corteConcluido;
+    private bool cortePermitido = true;
+    private bool carregandoIngrediente;
     private bool usandoFaca;
     private bool cursorOriginalVisivel;
     private bool cursorPersonalizadoEstavaAtivo;
     private bool configurado;
 
     public int TotalIngredientes =>
-    ingredientes == null ? 0 : ingredientes.Length;
-
-    private bool cortePermitido = true;
-
-    public void PermitirCorte(bool permitir)
-    {
-        cortePermitido = permitir;
-
-        if (!permitir)
-            RestaurarCursor();
-    }
+        ingredientes == null ? 0 : ingredientes.Length;
 
     private void OnEnable()
     {
+        interfaceCozinha = GetComponent<InterfaceCozinha>();
+
+        carregandoIngrediente = false;
+
+        RestaurarCursor();
+        EsconderItemTransportado();
+
         configurado = ValidarReferencias();
 
         if (!configurado)
@@ -72,7 +79,8 @@ public class MecanicaCorteCozinha : MonoBehaviour
 
         indiceAtual = 0;
 
-        RestaurarCursor();
+        itemSeguindoMouse.raycastTarget = false;
+
         MostrarIngredienteAtual();
     }
 
@@ -81,10 +89,14 @@ public class MecanicaCorteCozinha : MonoBehaviour
         if (areaTabua == null ||
             ingredienteAtual == null ||
             cursorFaca == null ||
+            itemSeguindoMouse == null ||
+            interfaceCozinha == null ||
             ingredientes == null ||
             ingredientes.Length == 0)
         {
-            Debug.LogError("[COZINHA] Referencias de corte incompletas.");
+            Debug.LogError(
+                "[COZINHA] Referencias de corte incompletas.");
+
             return false;
         }
 
@@ -100,7 +112,9 @@ public class MecanicaCorteCozinha : MonoBehaviour
                 ingrediente.pontosCorte == null ||
                 ingrediente.pontosCorte.Length == 0)
             {
-                Debug.LogError("[COZINHA] Ingrediente incompleto.");
+                Debug.LogError(
+                    "[COZINHA] Ingrediente incompleto.");
+
                 return false;
             }
 
@@ -108,13 +122,23 @@ public class MecanicaCorteCozinha : MonoBehaviour
             {
                 if (ponto == null)
                 {
-                    Debug.LogError("[COZINHA] Ponto de corte nao configurado.");
+                    Debug.LogError(
+                        "[COZINHA] Ponto de corte nao configurado.");
+
                     return false;
                 }
             }
         }
 
         return true;
+    }
+
+    public void PermitirCorte(bool permitir)
+    {
+        cortePermitido = permitir;
+
+        if (!permitir)
+            RestaurarCursor();
     }
 
     private void MostrarIngredienteAtual()
@@ -129,17 +153,23 @@ public class MecanicaCorteCozinha : MonoBehaviour
 
         cortesRealizados = 0;
         corteConcluido = false;
+        carregandoIngrediente = false;
+
+        EsconderItemTransportado();
 
         if (indiceAtual >= ingredientes.Length)
         {
             ingredienteAtual.gameObject.SetActive(false);
+
             RestaurarCursor();
+
             return;
         }
 
         Ingrediente atual = ingredientes[indiceAtual];
 
         ingredienteAtual.sprite = atual.inteiro;
+
         ingredienteAtual.gameObject.SetActive(true);
 
         foreach (RectTransform ponto in atual.pontosCorte)
@@ -150,27 +180,56 @@ public class MecanicaCorteCozinha : MonoBehaviour
 
     private void Update()
     {
-        if (!cortePermitido)
-        {
-            RestaurarCursor();
-            return;
-        }
-
         if (!configurado ||
-            indiceAtual >= ingredientes.Length ||
-            corteConcluido ||
-            !areaTabua.gameObject.activeInHierarchy)
+            !interfaceCozinha.PartidaEmAndamento)
         {
             RestaurarCursor();
+            EsconderItemTransportado();
+
             return;
         }
 
         Vector2 mouse = PosicaoMouse();
 
+        if (carregandoIngrediente)
+        {
+            RestaurarCursor();
+
+            AtualizarItemTransportado(mouse);
+
+            return;
+        }
+
+        if (!cortePermitido ||
+            indiceAtual >= ingredientes.Length ||
+            !areaTabua.gameObject.activeInHierarchy)
+        {
+            RestaurarCursor();
+
+            return;
+        }
+
+        if (corteConcluido)
+        {
+            RestaurarCursor();
+
+            if (Clicou() &&
+                RectTransformUtility.RectangleContainsScreenPoint(
+                    ingredienteAtual.rectTransform,
+                    mouse,
+                    null))
+            {
+                ColetarIngrediente(mouse);
+            }
+
+            return;
+        }
+
         if (!RectTransformUtility.RectangleContainsScreenPoint(
             areaTabua, mouse, null))
         {
             RestaurarCursor();
+
             return;
         }
 
@@ -190,20 +249,72 @@ public class MecanicaCorteCozinha : MonoBehaviour
                 ponto, mouse, null))
             {
                 ponto.gameObject.SetActive(false);
+
                 cortesRealizados++;
 
                 if (cortesRealizados >= atual.pontosCorte.Length)
                 {
                     ingredienteAtual.sprite = atual.cortado;
+
                     corteConcluido = true;
 
                     RestaurarCursor();
 
-                    Debug.Log("[COZINHA] " + atual.nome + " cortado!");
+                    Debug.Log("[COZINHA] " +
+                        atual.nome + " cortado!");
                 }
 
                 break;
             }
+        }
+    }
+
+    private void ColetarIngrediente(Vector2 mouse)
+    {
+        if (!corteConcluido ||
+            carregandoIngrediente ||
+            indiceAtual >= ingredientes.Length)
+        {
+            return;
+        }
+
+        carregandoIngrediente = true;
+
+        itemSeguindoMouse.sprite =
+            ingredientes[indiceAtual].cortado;
+
+        ingredienteAtual.gameObject.SetActive(false);
+
+        RestaurarCursor();
+
+        AtualizarItemTransportado(mouse);
+
+        Debug.Log("[COZINHA] Ingrediente coletado: " +
+            ingredientes[indiceAtual].nome);
+    }
+
+    private void AtualizarItemTransportado(Vector2 mouse)
+    {
+        RectTransform pai =
+            itemSeguindoMouse.rectTransform.parent as RectTransform;
+
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            pai, mouse, null, out Vector2 posicao))
+        {
+            Vector2 destino = posicao + deslocamentoItem;
+
+            itemSeguindoMouse.rectTransform.localPosition =
+                new Vector3(destino.x, destino.y, 0f);
+        }
+
+        itemSeguindoMouse.gameObject.SetActive(true);
+    }
+
+    private void EsconderItemTransportado()
+    {
+        if (itemSeguindoMouse != null)
+        {
+            itemSeguindoMouse.gameObject.SetActive(false);
         }
     }
 
@@ -213,7 +324,9 @@ public class MecanicaCorteCozinha : MonoBehaviour
 
         if (!isActiveAndEnabled ||
             !configurado ||
+            !interfaceCozinha.PodeUsarFogao ||
             !corteConcluido ||
+            !carregandoIngrediente ||
             indiceAtual >= ingredientes.Length)
         {
             return false;
@@ -221,9 +334,14 @@ public class MecanicaCorteCozinha : MonoBehaviour
 
         enviado = ingredientes[indiceAtual];
 
+        carregandoIngrediente = false;
+
+        EsconderItemTransportado();
+
         indiceAtual++;
 
         RestaurarCursor();
+
         MostrarIngredienteAtual();
 
         return true;
@@ -281,7 +399,11 @@ public class MecanicaCorteCozinha : MonoBehaviour
 
     private void OnDisable()
     {
+        carregandoIngrediente = false;
+
         RestaurarCursor();
+
+        EsconderItemTransportado();
     }
 
     private Vector2 PosicaoMouse()
