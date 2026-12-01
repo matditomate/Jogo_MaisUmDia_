@@ -13,18 +13,18 @@ VAR resultado_dialogo = ""
 
 Vocês mimam o garoto demais! Deixam ele fugir das responsabilidades com aquele discursinho de depressão ou sei lá o que! #panel:dialogue #speaker:Tia
 Ele fala que não está bem, mas ele nem faz nada para melhorar dessa suposta “depressão”, faz? #panel:dialogue #speaker:Tia
-Não é assim! Elu se esforça sim. #panel:dialogue #speaker:Mae
+Não é assim! Elu se esforça sim. #panel:dialogue #speaker:MaeNormal
 Seu apartamento está sempre uma zona, quando foi a última vez que elu tomou um banho ou comeu alguma coisa? #panel:dialogue #speaker:Tia
-Amor, você vai realmente deixar sua irmã falar assim de nosso filho? #panel:dialogue #speaker:Mae
-Mas ela não está completamente errada, está? Você sabe tão bem quanto eu que Robin não está se esforçando para melhorar... #panel:dialogue #speaker:Pai
+Amor, você vai realmente deixar sua irmã falar assim de nosso filho? #panel:dialogue #speaker:MaeNormal
+Mas ela não está completamente errada, está? Você sabe tão bem quanto eu que Robin não está se esforçando para melhorar... #panel:dialogue #speaker:PaiNormal
 Isso mesmo! Aposto que ele passa o dia enfurnado no quarto naquele apartamento que vocês deram para ele! #panel:dialogue #speaker:Tia
 Passar o dia na cama e não cuidar de si não é se esforçar! Ele só está fazendo drama para chamar a atenção de vocês! Igual aquela vez que ele tentou se- #panel:dialogue #speaker:Tia
-Já chega! Você não sabe de nada de Robin! Se você não tem nada de útil para dizer, saia da minha casa! #panel:dialogue #speaker:Mae
+Já chega! Você não sabe de nada de Robin! Se você não tem nada de útil para dizer, saia da minha casa! #panel:dialogue #speaker:MaeNormal
 Eles estão falando de mim #panel:thought
-Querida, ela está certa... Eu não sinto que Robin esteja se esforçando... ele está cada dia pior... #panel:dialogue #speaker:Pai
-Você sabe que não é tão simples assim... Eu sei que ele está fazendo o seu melhor... #panel:dialogue #speaker:Mae
-Mas aparentemente isso não é suficiente... Eu sinto como se nosso filho estivesse desaparecendo lentamente bem na frente de nossos olhos... #panel:dialogue #speaker:Pai
-Eu sei... E eu tenho medo de lhe perder também... #panel:dialogue #speaker:Mae
+Querida, ela está certa... Eu não sinto que Robin esteja se esforçando... ele está cada dia pior... #panel:dialogue #speaker:PaiNormal
+Você sabe que não é tão simples assim... Eu sei que ele está fazendo o seu melhor... #panel:dialogue #speaker:MaeNormal
+Mas aparentemente isso não é suficiente... Eu sinto como se nosso filho estivesse desaparecendo lentamente bem na frente de nossos olhos... #panel:dialogue #speaker:PaiNormal
+Eu sei... E eu tenho medo de lhe perder também... #panel:dialogue #speaker:MaeNormal
 
 -> END
 
@@ -384,10 +384,10 @@ Até mais tarde, Sol. #panel:dialogue #speaker:RobinNormal
 
 // Almoço de terça com Kai e Soleil.
 Oiê Robin, estou de volta! E olha quem eu consegui arrastar comigo! #panel:dialogue #speaker:SoleilNormal
-Robin, e aí? Quanto tempo! Mesmo que seja só uma semana, mas enfim! Como você tá? #panel:dialogue #speaker:Kai
+Robin, e aí? Quanto tempo! Mesmo que seja só uma semana, mas enfim! Como você tá? #panel:dialogue #speaker:KaiNormal
 Oi, Kai. Eu tô bem! Só essas aulas que são um saco... #panel:dialogue #speaker:RobinNormal
-Nem me fale! Não vejo a hora que cheguem as férias de novo! Apesar de que com o meu novo estágio, eu nem vou poder descansar direito! #panel:dialogue #speaker:Kai
-Ah é! Eu nem falei pra vocês, mas aquele eu passei naquele estágio que eu estava fazendo o processo de entrevistas e tudo mais! #panel:dialogue #speaker:Kai
+Nem me fale! Não vejo a hora que cheguem as férias de novo! Apesar de que com o meu novo estágio, eu nem vou poder descansar direito! #panel:dialogue #speaker:KaiNormal
+Ah é! Eu nem falei pra vocês, mas aquele eu passei naquele estágio que eu estava fazendo o processo de entrevistas e tudo mais! #panel:dialogue #speaker:KaiNormal
 Que bom, Kai! Então agora você vai poder pagar nosso almoço de hoje! #panel:dialogue #speaker:RobinNormal
 Por que todo mundo está conseguindo um estágio, mas eu não...? #panel:thought
 Por que eu não consigo nem isso? #panel:thought
@@ -580,11 +580,11 @@ Nossa, acho que até o Café percebeu que estou fedendo kk vou tomar um banho e 
 === 5_sexta_bar ===
 
 // Roteiro fornecido para sexta-feira acaba nesta conversa; continuação pendente.
-Me desculpa pelo que eu falei na quarta, Robin... Eu fui insensível e nem reparei o quão erradas minhas palavras eram, nem como elas podiam te machucar... #panel:dialogue #speaker:Kai
-Eu só... eu me importo muito com você e eu tenho muito medo de te perder, Robin... #panel:dialogue #speaker:Kai
+Me desculpa pelo que eu falei na quarta, Robin... Eu fui insensível e nem reparei o quão erradas minhas palavras eram, nem como elas podiam te machucar... #panel:dialogue #speaker:KaiNormal
+Eu só... eu me importo muito com você e eu tenho muito medo de te perder, Robin... #panel:dialogue #speaker:KaiNormal
 Eu... eu já tô acostumado a ouvir essas coisas, principalmente da minha família... eu só não esperava escutar meus amigos falando isso... Doeu bastante, Kai... #panel:dialogue #speaker:RobinNormal
-Eu sinto muito, Robin... De verdade... Eu imagino que a Sol já deve ter te contado, mas nós todos conversamos depois que você foi embora... #panel:dialogue #speaker:Kai
-A gente se arrependeu do jeito que falamos com você... Mas você é muito importante para nós... A gente não quer te perder... #panel:dialogue #speaker:Kai
+Eu sinto muito, Robin... De verdade... Eu imagino que a Sol já deve ter te contado, mas nós todos conversamos depois que você foi embora... #panel:dialogue #speaker:KaiNormal
+A gente se arrependeu do jeito que falamos com você... Mas você é muito importante para nós... A gente não quer te perder... #panel:dialogue #speaker:KaiNormal
 Eu sei... mas isso não muda o fato que as palavras de vocês me machucaram bastante... #panel:dialogue #speaker:RobinNormal
 Ainda assim, eu não quero brigar com vocês... E eu fui rude também.. #panel:dialogue #speaker:RobinNormal
 // A continuação da conversa no bar não consta do material enviado.

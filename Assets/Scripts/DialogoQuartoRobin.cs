@@ -4,9 +4,20 @@ public class DialogoQuartoRobin : MonoBehaviour
 {
     private const string EscolhaAdiarDespertador = "despertador_snooze";
 
+    [SerializeField] private string dialogoSonho = "sonho";
+    [SerializeField] private GameObject telaPretaSonho;
     [SerializeField] private string dialogoManha = "1_segunda_6_quarto";
     [SerializeField] private string cenaEstacao = "Estacao";
     [SerializeField] private AudioSource despertador;
+
+    private void Awake()
+    {
+        if (despertador != null)
+            despertador.playOnAwake = false;
+
+        PararDespertador();
+        MostrarTelaPreta(false);
+    }
 
     private void Start()
     {
@@ -20,9 +31,37 @@ public class DialogoQuartoRobin : MonoBehaviour
                 return;
             }
 
-            despertador.Play();
-            dialogos.StartDialogue(dialogoManha, AoTerminarDialogo, AoEscolherDespertador);
+            MostrarTelaPreta(true);
+            dialogos.StartDialogue(dialogoSonho, AoTerminarSonho);
+
+            if (!dialogos.IsDialogueActive())
+                MostrarTelaPreta(false);
         }
+    }
+
+    private void AoTerminarSonho(string resultado)
+    {
+        MostrarTelaPreta(false);
+
+        if (!isActiveAndEnabled)
+            return;
+
+        if (despertador != null)
+            despertador.Play();
+
+        DialogueManager.Instance.StartDialogue(dialogoManha, AoTerminarDialogo, AoEscolherDespertador);
+    }
+
+    private void MostrarTelaPreta(bool mostrar)
+    {
+        if (telaPretaSonho != null)
+            telaPretaSonho.SetActive(mostrar);
+    }
+
+    private void OnDisable()
+    {
+        MostrarTelaPreta(false);
+        PararDespertador();
     }
 
     private void AoTerminarDialogo(string resultado)
@@ -44,6 +83,7 @@ public class DialogoQuartoRobin : MonoBehaviour
 
     private void PararDespertador()
     {
-        despertador.Stop();
+        if (despertador != null)
+            despertador.Stop();
     }
 }
