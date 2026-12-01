@@ -32,10 +32,10 @@ public class BalaoSpawnerPensamentos : MonoBehaviour
     public Dictionary<string, bool> palavrasVermelhas =
         new Dictionary<string, bool>()
     {
-        { "inutil", true },
+        { "inútil", true },
         { "fracasso", true },
-        { "patetico", true },
-        { "ridiculo", true },
+        { "patético", true },
+        { "ridículo", true },
         { "fraco", true },
         { "lento", true },
         { "burro", true },
