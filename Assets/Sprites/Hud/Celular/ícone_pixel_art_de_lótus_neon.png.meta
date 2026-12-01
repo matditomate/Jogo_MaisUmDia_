@@ -1,0 +1,2353 @@
+fileFormatVersion: 2
+guid: 6a89444293ef1044f8eb5f1798dd846f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5153599252096537634
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_0"
+  - first:
+      213: 1102693986604411234
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_1"
+  - first:
+      213: 8981284467677096281
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_2"
+  - first:
+      213: -8146520817683594864
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_3"
+  - first:
+      213: 6409140470378300381
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_4"
+  - first:
+      213: -6714365624708017167
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_5"
+  - first:
+      213: 4266579136119423924
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_6"
+  - first:
+      213: 1077704573506798489
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_7"
+  - first:
+      213: -5810225999044202077
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_8"
+  - first:
+      213: -6952986527657142575
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_9"
+  - first:
+      213: -5401193542037546097
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_10"
+  - first:
+      213: -6622008513448348917
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_11"
+  - first:
+      213: -3047478407979523823
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_12"
+  - first:
+      213: 1367269954685271432
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_13"
+  - first:
+      213: 3541194855005868167
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_14"
+  - first:
+      213: 3419779156564077498
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_15"
+  - first:
+      213: -8497623260724198921
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_16"
+  - first:
+      213: -5253774927660830215
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_17"
+  - first:
+      213: -7130138839775007848
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_18"
+  - first:
+      213: 4205212030761734650
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_19"
+  - first:
+      213: -762465486402782308
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_20"
+  - first:
+      213: 7553555347427391605
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_21"
+  - first:
+      213: -4260447231676525119
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_22"
+  - first:
+      213: 15216139811180072
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_23"
+  - first:
+      213: -8056789290871962413
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_24"
+  - first:
+      213: 1650359183172200793
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_25"
+  - first:
+      213: 231001018469347822
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_26"
+  - first:
+      213: -170209625655938616
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_27"
+  - first:
+      213: 7726937132595192736
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_28"
+  - first:
+      213: 8916861018022713578
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_29"
+  - first:
+      213: -4926520045148344082
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_30"
+  - first:
+      213: 6730284954425993017
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_31"
+  - first:
+      213: 5074321067388264358
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_32"
+  - first:
+      213: 613790141521824668
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_33"
+  - first:
+      213: 945525255048702925
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_34"
+  - first:
+      213: 2272096015435441086
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_35"
+  - first:
+      213: -966343859216517712
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_36"
+  - first:
+      213: -402375496112451904
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_37"
+  - first:
+      213: 5971096593035084663
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_38"
+  - first:
+      213: -769016239393334426
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_39"
+  - first:
+      213: -5213114511058646660
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_40"
+  - first:
+      213: 6540585903250869241
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_41"
+  - first:
+      213: 1133802105415624973
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_42"
+  - first:
+      213: -8560841186846954966
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_43"
+  - first:
+      213: 1582193941539983607
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_44"
+  - first:
+      213: 5641046849978463444
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_45"
+  - first:
+      213: -7481193719526210229
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_46"
+  - first:
+      213: 5989395777804424888
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_47"
+  - first:
+      213: 925370628508562204
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_48"
+  - first:
+      213: 569523066727141811
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_49"
+  - first:
+      213: 4849469312374656043
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_50"
+  - first:
+      213: 360352632277509849
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_51"
+  - first:
+      213: 4852560402629300862
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_52"
+  - first:
+      213: 3050643744318384739
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_53"
+  - first:
+      213: 6700317115497750043
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_54"
+  - first:
+      213: -6983926085684055723
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_55"
+  - first:
+      213: -2883254398710646440
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_56"
+  - first:
+      213: 4315608612104601680
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_57"
+  - first:
+      213: -7069458009740132928
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_58"
+  - first:
+      213: 2072177325393698457
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_59"
+  - first:
+      213: -3637663357962921116
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_60"
+  - first:
+      213: 7814293041457484864
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_61"
+  - first:
+      213: -1251161057137918692
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_62"
+  - first:
+      213: -6200559947200363769
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_63"
+  - first:
+      213: 7548643084005538603
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_64"
+  - first:
+      213: 3785372551445497903
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_65"
+  - first:
+      213: 791139098203708338
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_66"
+  - first:
+      213: -8283012261081038851
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_67"
+  - first:
+      213: 667252267579843819
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_68"
+  - first:
+      213: -2955606938821084848
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_69"
+  - first:
+      213: -707715123395111194
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_70"
+  - first:
+      213: -5130879022438866751
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_71"
+  - first:
+      213: -4654472055517223781
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_72"
+  - first:
+      213: 7865027599037585448
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_73"
+  - first:
+      213: -7126986366038541879
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_74"
+  - first:
+      213: -1420325767273716642
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_75"
+  - first:
+      213: -4712840082310686529
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_76"
+  - first:
+      213: -4293173146172166884
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_77"
+  - first:
+      213: 2091887354832237955
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_78"
+  - first:
+      213: 6716708475893191825
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_79"
+  - first:
+      213: -7666620914536267826
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_80"
+  - first:
+      213: 7074619694834503586
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_81"
+  - first:
+      213: -1807393343554305784
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_82"
+  - first:
+      213: 4382732045456205512
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_83"
+  - first:
+      213: 1587286432529502107
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_84"
+  - first:
+      213: -7595171461422316840
+    second: "\xEDcone_pixel_art_de_l\xF3tus_neon_85"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_0"
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 1213
+        width: 35
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb211009ccba78b0800000000000000
+      internalID: -5153599252096537634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_1"
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1172
+        width: 63
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269e387a65e8d4f00800000000000000
+      internalID: 1102693986604411234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_2"
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1245
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95960a273aee3ac70800000000000000
+      internalID: 8981284467677096281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_3"
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 1227
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09105aa7a7eb1fe80800000000000000
+      internalID: -8146520817683594864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_4"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1209
+        width: 62
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd38a7cfc47d1f850800000000000000
+      internalID: 6409140470378300381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_5"
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 1209
+        width: 29
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f35f2fd908c1d2a0800000000000000
+      internalID: -6714365624708017167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_6"
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1221
+        width: 51
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3cd767e1fe53b30800000000000000
+      internalID: 4266579136119423924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_7"
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 1243
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993cfa48996c4fe00800000000000000
+      internalID: 1077704573506798489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_8"
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 1221
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a13b3edc3eed5fa0800000000000000
+      internalID: -5810225999044202077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_9"
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 1222
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d65be27797028f90800000000000000
+      internalID: -6952986527657142575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_10"
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 1193
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8bd7bb171b1b05b0800000000000000
+      internalID: -5401193542037546097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_11"
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1171
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b037c488756e914a0800000000000000
+      internalID: -6622008513448348917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_12"
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 1193
+        width: 31
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11125bfb88e25b5d0800000000000000
+      internalID: -3047478407979523823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_13"
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 1217
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d741997c489f210800000000000000
+      internalID: 1367269954685271432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_14"
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1224
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 780d01565f9d42130800000000000000
+      internalID: 3541194855005868167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_15"
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 1219
+        width: 43
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abb694d260f757f20800000000000000
+      internalID: 3419779156564077498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_16"
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1175
+        width: 116
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1007daaa0621a80800000000000000
+      internalID: -8497623260724198921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_17"
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 1169
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f13ceaf987d617b0800000000000000
+      internalID: -5253774927660830215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_18"
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 1175
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89baef79088ac0d90800000000000000
+      internalID: -7130138839775007848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_19"
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 1184
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af190c2df0aeb5a30800000000000000
+      internalID: 4205212030761734650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_20"
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 1162
+        width: 33
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b77790ead2b65f0800000000000000
+      internalID: -762465486402782308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_21"
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 1173
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57879aa619e93d860800000000000000
+      internalID: 7553555347427391605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_22"
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 1186
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c5df9bc0d9dfd4c0800000000000000
+      internalID: -4260447231676525119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_23"
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 1173
+        width: 40
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e4c40affe063000800000000000000
+      internalID: 15216139811180072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_24"
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1162
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4c76f93d8803090800000000000000
+      internalID: -8056789290871962413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_25"
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 1162
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95968c0eee047e610800000000000000
+      internalID: 1650359183172200793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_26"
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 1197
+        height: 1171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee17e90d33ea43300800000000000000
+      internalID: 231001018469347822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_27"
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1158
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1fc6d4f3b43adf0800000000000000
+      internalID: -170209625655938616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_28"
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 1160
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a3ac1e02689b3b60800000000000000
+      internalID: 7726937132595192736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_29"
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1036
+        width: 48
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae895c23add0fbb70800000000000000
+      internalID: 8916861018022713578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_30"
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1114
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0771aee1c71abb0800000000000000
+      internalID: -4926520045148344082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_31"
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 1098
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937a7b9e186c66d50800000000000000
+      internalID: 6730284954425993017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_32"
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 1090
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af55f9302c9b6640800000000000000
+      internalID: 5074321067388264358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_33"
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 1037
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b8b08b1ee948800800000000000000
+      internalID: 613790141521824668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_34"
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 1100
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcba659b53e2f1d00800000000000000
+      internalID: 945525255048702925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_35"
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 1016
+        width: 59
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb32c97b94b188f10800000000000000
+      internalID: 2272096015435441086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_36"
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 857
+        width: 61
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5f484416bd692f0800000000000000
+      internalID: -966343859216517712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_37"
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 923
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ce45ef3e997a6af0800000000000000
+      internalID: -402375496112451904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_38"
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 854
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773c66317b89dd250800000000000000
+      internalID: 5971096593035084663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_39"
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 813
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b14700ec7e355f0800000000000000
+      internalID: -769016239393334426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_40"
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 833
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c794ae2f8fb47a7b0800000000000000
+      internalID: -5213114511058646660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_41"
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 793
+        width: 49
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb023ab934d4ca50800000000000000
+      internalID: 6540585903250869241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_42"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 728
+        width: 49
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0963eaf1031cbf00800000000000000
+      internalID: 1133802105415624973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_43"
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 642
+        width: 49
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a247f3c48c13980800000000000000
+      internalID: -8560841186846954966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_44"
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 690
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f0144bc10515f510800000000000000
+      internalID: 1582193941539983607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_45"
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 658
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d47d46f836094e40800000000000000
+      internalID: 5641046849978463444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_46"
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 657
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45c1cbf2f57d2890800000000000000
+      internalID: -7481193719526210229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_47"
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 646
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6d14b0abb9e1350800000000000000
+      internalID: 5989395777804424888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_48"
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 666
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1335dd0fa397dc00800000000000000
+      internalID: 925370628508562204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_49"
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 584
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b199a3363a57e700800000000000000
+      internalID: 569523066727141811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_50"
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 560
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ccf3165a6cc4340800000000000000
+      internalID: 4849469312374656043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_51"
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 570
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d627c05fca300500800000000000000
+      internalID: 360352632277509849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_52"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 33
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7298d9e9f1c75340800000000000000
+      internalID: 4852560402629300862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_53"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 242
+        width: 90
+        height: 290
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a6d5c8250165a20800000000000000
+      internalID: 3050643744318384739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_54"
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 528
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e96bfaaee4cfc50800000000000000
+      internalID: 6700317115497750043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_55"
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 529
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551b73d3a3c141f90800000000000000
+      internalID: -6983926085684055723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_56"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 467
+        width: 7
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859f4c7866f9cf7d0800000000000000
+      internalID: -2883254398710646440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_57"
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 467
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0508c1aea2f14eb30800000000000000
+      internalID: 4315608612104601680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_58"
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 471
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd36ee456d34ed90800000000000000
+      internalID: -7069458009740132928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_59"
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 381
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ed5bf6c4ad1cc10800000000000000
+      internalID: 2072177325393698457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_60"
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 385
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b5a28f27c648dc0800000000000000
+      internalID: -3637663357962921116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_61"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 312
+        width: 6
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04451ea8e12f17c60800000000000000
+      internalID: 7814293041457484864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_62"
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 262
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1dfd70c5abf2aee0800000000000000
+      internalID: -1251161057137918692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_63"
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 232
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7038b9a749f23f9a0800000000000000
+      internalID: -6200559947200363769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_64"
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 73
+        width: 34
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2bfb56f3ea22c860800000000000000
+      internalID: 7548643084005538603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_65"
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 87
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f284c6f9748588430800000000000000
+      internalID: 3785372551445497903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_66"
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 79
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbda5471d0bafa00800000000000000
+      internalID: 791139098203708338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_67"
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 55
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff3f0cdb34dc0d80800000000000000
+      internalID: -8283012261081038851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_68"
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 53
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4aba0f66e824900800000000000000
+      internalID: 667252267579843819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_69"
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 63
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 059b3eb06239bf6d0800000000000000
+      internalID: -2955606938821084848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_70"
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 47
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e6dcdb48d0bd26f0800000000000000
+      internalID: -707715123395111194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_71"
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 47
+        width: 43
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c02702b6b47bc8b0800000000000000
+      internalID: -5130879022438866751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_72"
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 51
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b94e9e1735ef76fb0800000000000000
+      internalID: -4654472055517223781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_73"
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 47
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828574d3ee0362d60800000000000000
+      internalID: 7865027599037585448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_74"
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 47
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9783519abd71d90800000000000000
+      internalID: -7126986366038541879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_75"
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 47
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54e0586d3df94ce0800000000000000
+      internalID: -1420325767273716642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_76"
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 51
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb816a23ae0a89eb0800000000000000
+      internalID: -4712840082310686529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_77"
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 47
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d692f05c59b64c0800000000000000
+      internalID: -4293173146172166884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_78"
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 51
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38538e64770e70d10800000000000000
+      internalID: 2091887354832237955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_79"
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 29
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 194187da5ca863d50800000000000000
+      internalID: 6716708475893191825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_80"
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 7
+        width: 54
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf3c71d5e0ba9590800000000000000
+      internalID: -7666620914536267826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_81"
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 21
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afc79721291e2260800000000000000
+      internalID: 7074619694834503586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_82"
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 21
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8014a0c7459dae6e0800000000000000
+      internalID: -1807393343554305784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_83"
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 15
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6632b139792dc30800000000000000
+      internalID: 4382732045456205512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_84"
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 23
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9fc7bfb99c270610800000000000000
+      internalID: 1587286432529502107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\xEDcone_pixel_art_de_l\xF3tus_neon_85"
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 2
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d20db9fbc7889690800000000000000
+      internalID: -7595171461422316840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_0": -5153599252096537634
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_1": 1102693986604411234
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_10": -5401193542037546097
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_11": -6622008513448348917
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_12": -3047478407979523823
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_13": 1367269954685271432
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_14": 3541194855005868167
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_15": 3419779156564077498
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_16": -8497623260724198921
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_17": -5253774927660830215
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_18": -7130138839775007848
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_19": 4205212030761734650
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_2": 8981284467677096281
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_20": -762465486402782308
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_21": 7553555347427391605
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_22": -4260447231676525119
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_23": 15216139811180072
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_24": -8056789290871962413
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_25": 1650359183172200793
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_26": 231001018469347822
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_27": -170209625655938616
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_28": 7726937132595192736
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_29": 8916861018022713578
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_3": -8146520817683594864
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_30": -4926520045148344082
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_31": 6730284954425993017
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_32": 5074321067388264358
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_33": 613790141521824668
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_34": 945525255048702925
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_35": 2272096015435441086
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_36": -966343859216517712
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_37": -402375496112451904
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_38": 5971096593035084663
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_39": -769016239393334426
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_4": 6409140470378300381
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_40": -5213114511058646660
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_41": 6540585903250869241
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_42": 1133802105415624973
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_43": -8560841186846954966
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_44": 1582193941539983607
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_45": 5641046849978463444
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_46": -7481193719526210229
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_47": 5989395777804424888
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_48": 925370628508562204
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_49": 569523066727141811
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_5": -6714365624708017167
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_50": 4849469312374656043
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_51": 360352632277509849
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_52": 4852560402629300862
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_53": 3050643744318384739
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_54": 6700317115497750043
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_55": -6983926085684055723
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_56": -2883254398710646440
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_57": 4315608612104601680
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_58": -7069458009740132928
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_59": 2072177325393698457
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_6": 4266579136119423924
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_60": -3637663357962921116
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_61": 7814293041457484864
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_62": -1251161057137918692
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_63": -6200559947200363769
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_64": 7548643084005538603
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_65": 3785372551445497903
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_66": 791139098203708338
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_67": -8283012261081038851
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_68": 667252267579843819
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_69": -2955606938821084848
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_7": 1077704573506798489
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_70": -707715123395111194
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_71": -5130879022438866751
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_72": -4654472055517223781
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_73": 7865027599037585448
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_74": -7126986366038541879
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_75": -1420325767273716642
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_76": -4712840082310686529
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_77": -4293173146172166884
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_78": 2091887354832237955
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_79": 6716708475893191825
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_8": -5810225999044202077
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_80": -7666620914536267826
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_81": 7074619694834503586
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_82": -1807393343554305784
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_83": 4382732045456205512
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_84": 1587286432529502107
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_85": -7595171461422316840
+      "\xEDcone_pixel_art_de_l\xF3tus_neon_9": -6952986527657142575
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
