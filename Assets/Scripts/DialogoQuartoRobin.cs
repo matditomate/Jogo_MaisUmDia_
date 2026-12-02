@@ -7,6 +7,7 @@ public class DialogoQuartoRobin : MonoBehaviour
     [SerializeField] private string dialogoSonho = "sonho";
     [SerializeField] private GameObject telaPretaSonho;
     [SerializeField] private string dialogoManha = "1_segunda_6_quarto";
+    [SerializeField] private string dialogoManhaOutrosDias = "Quarto_manha";
     [SerializeField] private string cenaEstacao = "Estacao";
     [SerializeField] private AudioSource despertador;
 
@@ -21,21 +22,35 @@ public class DialogoQuartoRobin : MonoBehaviour
 
     private void Start()
     {
-        int dia = GameManager.instance.tempo.Dia;
-        if (dia == 1 && !DataManager.instance.dialogoManhaQuartoConcluido)
-        {
-            var dialogos = DialogueManager.Instance;
-            if (dialogos == null)
-            {
-                Debug.LogError("DialogueManager não encontrado no quarto da Robin.", this);
-                return;
-            }
+        IniciarManha();
+    }
 
+    public void IniciarManha()
+    {
+        if (!isActiveAndEnabled || DataManager.instance.dialogoManhaQuartoConcluido)
+            return;
+
+        var dialogos = DialogueManager.Instance;
+        if (dialogos == null)
+        {
+            Debug.LogError("DialogueManager não encontrado no quarto da Robin.", this);
+            return;
+        }
+
+        if (dialogos.IsDialogueActive())
+            return;
+
+        if (GameManager.instance.tempo.Dia == 1)
+        {
             MostrarTelaPreta(true);
             dialogos.StartDialogue(dialogoSonho, AoTerminarSonho);
 
             if (!dialogos.IsDialogueActive())
                 MostrarTelaPreta(false);
+        }
+        else
+        {
+            IniciarDialogoManha();
         }
     }
 
@@ -46,10 +61,22 @@ public class DialogoQuartoRobin : MonoBehaviour
         if (!isActiveAndEnabled)
             return;
 
+        IniciarDialogoManha();
+    }
+
+    private void IniciarDialogoManha()
+    {
         if (despertador != null)
             despertador.Play();
 
-        DialogueManager.Instance.StartDialogue(dialogoManha, AoTerminarDialogo, AoEscolherDespertador);
+        string dialogo = GameManager.instance.tempo.Dia == 1
+            ? dialogoManha
+            : dialogoManhaOutrosDias;
+
+        DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo, AoEscolherDespertador);
+
+        if (!DialogueManager.Instance.IsDialogueActive())
+            PararDespertador();
     }
 
     private void MostrarTelaPreta(bool mostrar)

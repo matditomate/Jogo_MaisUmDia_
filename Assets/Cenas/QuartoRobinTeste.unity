@@ -402,8 +402,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 176636506}
-        m_TargetAssemblyTypeName: TriggerFim, Assembly-CSharp
-        m_MethodName: IrParaFim
+        m_TargetAssemblyTypeName: TriggerCama, Assembly-CSharp
+        m_MethodName: Dormir
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -469,11 +469,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 176636501}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe1e77ba25263104d99442afb121f0d9, type: 3}
+  m_Script: {fileID: 11500000, guid: a59e0e09865f4a6aa2cf54adaf93ea76, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TriggerFim
-  nomeProximaFase: FimDoJogo
-  somFim: {fileID: 8300000, guid: 7c54321e4d00f1b4289070bfdac6f462, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerCama
+  horarioAcordar: 6
+  dialogoQuarto: {fileID: 1423398869}
+  somDormir: {fileID: 8300000, guid: 7c54321e4d00f1b4289070bfdac6f462, type: 3}
 --- !u!1 &196086113
 GameObject:
   m_ObjectHideFlags: 0
@@ -4350,6 +4351,7 @@ MonoBehaviour:
   dialogoSonho: sonho
   telaPretaSonho: {fileID: 2000000000}
   dialogoManha: 1_segunda_6_quarto
+  dialogoManhaOutrosDias: Quarto_manha
   cenaEstacao: Estacao
   despertador: {fileID: 1423398868}
 --- !u!1 &1481070759

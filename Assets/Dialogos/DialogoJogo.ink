@@ -43,6 +43,20 @@ Será que eu realmente estou tentando o meu melhor...? #panel:dialogue #speaker:
     ~ resultado_dialogo = "despertador_snooze"
     -> rota_2_atrasado
 
+
+=== Quarto_manha ===
+
+Argh... o alarme tá tocando... #panel:dialogue #speaker:RobinBravo
+Eu deveria me levantar... mas só mais 5 minutos não vai matar ninguém... #panel:dialogue #speaker:RobinNormal
+
++ [Desligar o despertador e se levantar da cama.]
+    ~ resultado_dialogo = "despertador_levantar"
+    -> rota_1_manha
+
++ [Adiar o despertador e dormir mais.]
+    ~ resultado_dialogo = "despertador_snooze"
+    -> rota_2_atrasado
+
 === rota_1_manha ===
 
 // Robin se levanta da cama e abre a cortina do quarto.
@@ -61,6 +75,13 @@ Eu deveria abrir o aplicativo TO DO... #panel:thought
 Eu acabei anotando todas as tarefas que eu preciso fazer normalmente durante a semana... #panel:thought
 Mas eu queria testar uma funcionalidade desse aplicativo... Quando eu instalei, eu reparei que era possível selecionar no máximo 3 das minhas tarefas para ele me relembrar ao longo do dia... #panel:thought
 Eu deveria escolher uma para começar... eu me preocupo com as outras depois... vamos um passo de cada vez... #panel:thought
+
+-> END
+
+Ah, mais um dia... #panel:thought
+Vamos lá, Robin! Você só precisa se levantar, fazer suas necessidades básicas e ir para a faculdade... #panel:thought
+Basicamente só sobreviver... Não é tão difícil assim, certo? #panel:thought
+Minhas aulas só começam às 09:00... eu preciso sair às 08:30 para encontrar com a Soleil no metrô... mas eu tenho tempo ainda para fazer algumas tarefas antes... #panel:thought
 
 -> END
 
