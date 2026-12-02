@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,28 +8,29 @@ public class DialogoChegouCasa : MonoBehaviour
 
     void Start()
     {
-        if (DialogueManager.Instance == null)
-        {
-            Debug.LogError("DialogueManager não encontrado na cena.");
+        if (!voltouCasa)
             return;
-        }
 
-        if (voltouCasa)
+        voltouCasa = false;
+
+        int dia = GameManager.instance.tempo.Dia;
+        DataManager.instance.diaUltimaVoltaDaFaculdade = dia;
+
+        if (dia == 1)
         {
-            voltouCasa = false;
-
-            int dia = GameManager.instance.tempo.Dia;
-            if (dia == 1)
+            if (DialogueManager.Instance == null)
+                Debug.LogError("DialogueManager não encontrado na cena.");
+            else
             {
                 DialogueManager.Instance.StartDialogue("1_segunda_casa_tarde");
             }
-
-            GameManager.instance.tempo.DefinirHorario(16.0f);
-            RotinaRobin.EncerrarCompromisso();
         }
+
+        GameManager.instance.tempo.DefinirHorario(16.0f);
+        RotinaRobin.EncerrarCompromisso();
     }
 
-     public static void MarcarVoltaCasa()
+    public static void MarcarVoltaCasa()
     {
         voltouCasa = true;
     }

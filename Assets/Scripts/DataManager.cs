@@ -87,6 +87,9 @@ public class DataManager : MonoBehaviour
     [Header("NAVEGAÇÃO")]
     public string portaDeDestino;
 
+    [Tooltip("A saída para a faculdade fica bloqueada no dia registrado e libera no próximo dia.")]
+    public int diaUltimaVoltaDaFaculdade;
+
     public bool dialogoManhaQuartoConcluido;
 
     // TUTORIAIS
