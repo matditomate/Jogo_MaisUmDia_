@@ -24,6 +24,35 @@ public class BloqueioInteracoesMinigame : MonoBehaviour
                GetComponentInParent<Canvas>(true) != null;
     }
 
+    public static bool TentarAbrir(
+        GameObject canvas,
+        TipoMinigame tipoMinigame)
+    {
+        if (!RotinaRobin.PodeIniciarMinigame())
+        {
+            Debug.Log(
+                "[ROTINA] Atividades opcionais indisponiveis."
+            );
+
+            return false;
+        }
+
+        if (!CooldownMinigames.PodeJogar(tipoMinigame))
+        {
+            int minutos =
+                CooldownMinigames.MinutosRestantes(tipoMinigame);
+
+            Debug.Log(
+                $"[COOLDOWN] {tipoMinigame} indisponivel. " +
+                $"Minutos restantes: {minutos}"
+            );
+
+            return false;
+        }
+
+        return TentarAbrir(canvas);
+    }
+
     public static bool TentarAbrir(GameObject canvas)
     {
         if (canvas == null)

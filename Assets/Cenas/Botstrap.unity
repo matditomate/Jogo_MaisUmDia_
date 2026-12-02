@@ -3209,6 +3209,7 @@ MonoBehaviour:
   descricaoResultado: {fileID: 1020583736}
   textoConcentracaoFinal: {fileID: 205049635}
   textoBotaoTentarNovamente: {fileID: 202868945}
+  botaoTentarNovamente: {fileID: 1120698311}
   corVitoria: {r: 0.39607844, g: 0.8980392, b: 0.72156864, a: 1}
   corFocoIncompleto: {r: 0.92941177, g: 0.69411767, b: 0.26666668, a: 1}
   corFocoPerdido: {r: 0.9490196, g: 0.18039216, b: 0.21960784, a: 1}
@@ -3227,6 +3228,7 @@ MonoBehaviour:
   percurso: {fileID: 720686432}
   reducaoAnsiedade: 1
   ganhoEnergia: 2
+  minutosCooldown: 120
 --- !u!1 &1020583734
 GameObject:
   m_ObjectHideFlags: 0
@@ -4521,10 +4523,11 @@ MonoBehaviour:
   saciedadeCafe: 5
   atencaoCafe: 5
   cafeLocked: 0
-  escalaDeTempo: 1
+  escalaDeTempo: 0.2
   tempoAtivo: 1
   ansiedadeAceleraTempo: 1
   totalMinutosDoJogo: 360
+  totalMinutosCooldown: 0
   minutosFlutuantes: 0
   relogioTexto: 'Dia 1
 
@@ -5046,6 +5049,7 @@ MonoBehaviour:
   tempoAtivo: 1
   ansiedadeAceleraTempo: 1
   totalMinutosDoJogo: 360
+  totalMinutosCooldown: 0
   minutosFlutuantes: 0
   relogioTexto: 'Dia 1
 

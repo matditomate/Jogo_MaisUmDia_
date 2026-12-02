@@ -67,11 +67,26 @@ public class DialogoQuartoRobin : MonoBehaviour
     private void AoTerminarDialogo(string resultado)
     {
         PararDespertador();
-        if (resultado == "despertador_levantar" || resultado == EscolhaAdiarDespertador)
+
+        if (resultado == "despertador_levantar" ||
+            resultado == EscolhaAdiarDespertador)
+        {
             DataManager.instance.dialogoManhaQuartoConcluido = true;
+        }
+
+        if (resultado == "despertador_levantar")
+        {
+            GameManager.instance.tempo.DefinirHorario(6f);
+
+            RotinaRobin.IniciarManha();
+        }
 
         if (resultado == EscolhaAdiarDespertador)
+        {
+            RotinaRobin.IniciarCompromisso();
+
             DialogueMetro.IrAoMetroAtrasado(cenaEstacao);
+        }
     }
 
     private void AoEscolherDespertador(string resultado)

@@ -158,6 +158,8 @@ public class GameManager : MonoBehaviour
             if (minutos <= 0) return;
 
             d.totalMinutosDoJogo += minutos;
+            d.totalMinutosCooldown += minutos;
+
             AtualizarRelogio(true);
         }
 
@@ -410,13 +412,13 @@ public class GameManager : MonoBehaviour
             d.cafeLocked = estado;
             Debug.Log("Estado Locked do Café: " + d.cafeLocked);
         }
-        public int  obterCafeAtencao()
+        public int obterCafeAtencao()
         {
             return d.atencaoCafe;
         }
-        public int  obterCafeSaciedade()
+        public int obterCafeSaciedade()
         {
-            return d.saciedadeCafe; 
+            return d.saciedadeCafe;
         }
     }
 }

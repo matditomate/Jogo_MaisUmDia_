@@ -27,6 +27,9 @@ public class ResultadoMindfulness : MonoBehaviour
     [SerializeField]
     private TMP_Text textoBotaoTentarNovamente;
 
+    [SerializeField]
+    private GameObject botaoTentarNovamente;
+
     [Header("Cores")]
 
     [SerializeField]
@@ -180,11 +183,33 @@ public class ResultadoMindfulness : MonoBehaviour
                 textoBotao;
         }
 
+        bool venceu = resultado == PercursoMindfulnessUI.ResultadoPartida.Vitoria;
+
+        if (botaoTentarNovamente != null)
+        {
+            botaoTentarNovamente.SetActive(!venceu);
+        }
+
         painelResultado.SetActive(true);
     }
 
     public void TentarNovamente()
     {
+        if (!RotinaRobin.PodeIniciarMinigame())
+        {
+            return;
+        }
+
+        if (!CooldownMinigames.PodeJogar(TipoMinigame.Mindfulness))
+        {
+            return;
+        }
+
+        if (percurso != null && percurso.ResultadoAtual == PercursoMindfulnessUI.ResultadoPartida.Vitoria)
+        {
+            return;
+        }
+
         if (!Application.isPlaying ||
             percurso == null ||
             painelResultado == null ||
@@ -199,4 +224,6 @@ public class ResultadoMindfulness : MonoBehaviour
 
         percurso.IniciarPercurso();
     }
+
+
 }

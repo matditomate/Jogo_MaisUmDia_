@@ -12,6 +12,10 @@ public class MecanicaVarrerCasa : MonoBehaviour
     [Header("Tela de vitoria")]
     [SerializeField] private GameObject painelVitoria;
 
+    [Header("Cooldown")]
+    [SerializeField, Min(1)]
+    private int minutosCooldown = 180;
+
     [Header("Etapas das sujeiras")]
     [SerializeField] private Sprite[] etapasPoeira = new Sprite[2];
     [SerializeField] private Sprite[] etapasPapel = new Sprite[3];
@@ -106,8 +110,22 @@ public class MecanicaVarrerCasa : MonoBehaviour
 
     public void IniciarMinigame()
     {
+        if (!RotinaRobin.PodeIniciarMinigame())
+        {
+            return;
+        }
+
         if (!Application.isPlaying || !isActiveAndEnabled)
             return;
+
+        if (!CooldownMinigames.PodeJogar(TipoMinigame.VarrerCasa))
+        {
+            Debug.Log(
+                "[VARRER] Minigame temporariamente indisponivel."
+            );
+
+            return;
+        }
 
         PrepararReferenciasDeCanvas();
 
@@ -597,6 +615,15 @@ public class MecanicaVarrerCasa : MonoBehaviour
         if (progressoGanho >= 100f)
         {
             jogando = false;
+
+            bool registrado = CooldownMinigames.TentarRegistrarVitoria(TipoMinigame.VarrerCasa, minutosCooldown);
+
+            if (!registrado)
+            {
+                Debug.LogWarning(
+                    "[VARRER] Nao foi possivel registrar o cooldown."
+                );
+            }
 
             if (movimentoChao != null)
                 movimentoChao.enabled = false;

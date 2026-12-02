@@ -13,6 +13,16 @@ public class LicaoDeCasaManager : MonoBehaviour
     [SerializeField] private TMP_Text textoStatus;
     [SerializeField] private TMP_Text textoProgresso;
 
+    [Header("Cooldown")]
+
+    [SerializeField]
+    private bool bloquearVitoriaAteProximoDia = true;
+
+    [SerializeField, Min(1)]
+    private int minutosCooldownVitoria = 180;
+
+    [SerializeField, Min(1)]
+    private int minutosCooldownDerrota = 120;
     public bool MinigameAtivo { get; private set; }
 
     public bool EstudosPausados
@@ -104,18 +114,49 @@ public class LicaoDeCasaManager : MonoBehaviour
         }
     }
 
+
     private void FinalizarMinigame(bool venceu)
     {
-        if (!MinigameAtivo) return;
+        if (!MinigameAtivo)
+            return;
 
         MinigameAtivo = false;
+
         estudoSpawner.DefinirPausa(true);
+
+        bool registrado;
+
+        if (venceu && bloquearVitoriaAteProximoDia)
+        {
+            registrado =
+                CooldownMinigames.TentarRegistrarAteProximoDia(
+                    TipoMinigame.LicaoDeCasa
+                );
+        }
+        else
+        {
+            registrado =
+                CooldownMinigames.TentarRegistrarConclusao(
+                    TipoMinigame.LicaoDeCasa,
+                    venceu
+                        ? minutosCooldownVitoria
+                        : minutosCooldownDerrota
+                );
+        }
+
+        if (!registrado)
+        {
+            Debug.LogWarning(
+                "[ESTUDOS] Conclusao nao autorizada."
+            );
+
+            scriptTrigger.FecharPanel();
+            return;
+        }
 
         if (venceu)
         {
             Debug.Log("VITÓRIA! Lição de casa concluída!");
-
-            TriggerLicaoDeCasa.minigameBloqueado = true;
 
             if (GameManager.instance != null)
             {

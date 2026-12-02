@@ -17,6 +17,7 @@ public class TriggerPlanta : MonoBehaviour
     private void OnMouseEnter()
     {
         if (!minigameBloqueado &&
+            CooldownMinigames.PodeJogar(TipoMinigame.RegarPlantas) &&
             !BloqueioInteracoesMinigame.HaMinigameAberto &&
             !CameraPanLateral.minigameAtivo)
         {
@@ -50,7 +51,7 @@ public class TriggerPlanta : MonoBehaviour
             return;
         }
 
-        if (!BloqueioInteracoesMinigame.TentarAbrir(canvasMinigame))
+        if (!BloqueioInteracoesMinigame.TentarAbrir(canvasMinigame, TipoMinigame.RegarPlantas))
         {
             return;
         }

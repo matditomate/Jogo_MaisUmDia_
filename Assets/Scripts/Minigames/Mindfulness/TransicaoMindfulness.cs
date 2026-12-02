@@ -47,8 +47,22 @@ public class TransicaoMindfulness : MonoBehaviour
 
     public void Iniciar()
     {
+        if (!RotinaRobin.PodeIniciarMinigame())
+        {
+            return;
+        }
+        
         if (!Application.isPlaying || iniciou)
             return;
+
+        if (!CooldownMinigames.PodeJogar(TipoMinigame.Mindfulness))
+        {
+            Debug.Log(
+                "[MINDFULNESS] Minigame temporariamente indisponivel."
+            );
+
+            return;
+        }
 
         if (painelInicial == null ||
             onda == null ||

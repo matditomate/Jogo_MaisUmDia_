@@ -30,6 +30,7 @@ public class TriggerLicaoDeCasa : MonoBehaviour
     private void OnMouseEnter()
     {
         if (!minigameBloqueado &&
+            CooldownMinigames.PodeJogar(TipoMinigame.LicaoDeCasa) &&
             !BloqueioInteracoesMinigame.HaMinigameAberto &&
             !CameraPanLateral.minigameAtivo &&
             !TutorialPanel.Bloqueando &&
@@ -98,6 +99,16 @@ public class TriggerLicaoDeCasa : MonoBehaviour
     // ALTERADO: agora abre primeiro o tutorial
     public void AbrirPanel()
     {
+        if (!RotinaRobin.PodeIniciarMinigame())
+        {
+            return;
+        }
+
+        if (!CooldownMinigames.PodeJogar(TipoMinigame.LicaoDeCasa))
+        {
+            return;
+        }
+
         if (minigameBloqueado ||
             aguardandoTutorial ||
             transicaoEmAndamento)
@@ -177,8 +188,7 @@ public class TriggerLicaoDeCasa : MonoBehaviour
         if (minigameBloqueado)
             return;
 
-        if (!BloqueioInteracoesMinigame.TentarAbrir(
-            canvasMinigame))
+        if (!BloqueioInteracoesMinigame.TentarAbrir(canvasMinigame, TipoMinigame.LicaoDeCasa))
         {
             Debug.LogWarning(
                 "Não foi possível abrir o minijogo."

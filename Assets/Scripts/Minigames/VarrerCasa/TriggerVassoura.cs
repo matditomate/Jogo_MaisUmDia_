@@ -1,9 +1,9 @@
-
 using UnityEngine;
 
 public class TriggerVassoura : MonoBehaviour
 {
-    [SerializeField] private GameObject canvasVarrerCasa;
+    [SerializeField]
+    private GameObject canvasVarrerCasa;
 
     private void OnMouseDown()
     {
@@ -12,13 +12,18 @@ public class TriggerVassoura : MonoBehaviour
 
     public void AbrirMinigame()
     {
-        BloqueioInteracoesMinigame.TentarAbrir(canvasVarrerCasa);
         if (canvasVarrerCasa == null)
         {
-            Debug.LogError("CanvasVarrerCasa nao configurado!");
+            Debug.LogError(
+                "CanvasVarrerCasa nao configurado!"
+            );
+
             return;
         }
 
-        BloqueioInteracoesMinigame.TentarAbrir(canvasVarrerCasa);
+        BloqueioInteracoesMinigame.TentarAbrir(
+            canvasVarrerCasa,
+            TipoMinigame.VarrerCasa
+        );
     }
 }

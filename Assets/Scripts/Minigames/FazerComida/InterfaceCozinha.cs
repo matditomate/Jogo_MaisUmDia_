@@ -76,9 +76,20 @@ public class InterfaceCozinha : MonoBehaviour
 
     public void Comecar()
     {
+        if (!RotinaRobin.PodeIniciarMinigame())
+        {
+            return;
+        }
+
         if (!configurado ||
             !painelTutorial.activeSelf ||
             partidaEmAndamento)
+        {
+            return;
+        }
+
+        if (!CooldownMinigames.PodeJogar(
+            TipoMinigame.Cozinhar))
         {
             return;
         }
@@ -176,8 +187,19 @@ public class InterfaceCozinha : MonoBehaviour
 
     public void TentarNovamente()
     {
+        if (!RotinaRobin.PodeIniciarMinigame())
+        {
+            return;
+        }
+
         if (!configurado ||
             !painelDerrota.activeSelf)
+        {
+            return;
+        }
+
+        if (!CooldownMinigames.PodeJogar(
+            TipoMinigame.Cozinhar))
         {
             return;
         }

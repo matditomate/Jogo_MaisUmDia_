@@ -10,13 +10,20 @@ public class LimpezaSujeira : MonoBehaviour
     [SerializeField] private TriggerPia scriptTrigger;
     private GameManager scriptCasa;
 
+    [Header("Cooldown")]
+    [SerializeField, Min(1)]
+    private int minutosCooldown = 180;
+
+    private bool finalizado;
+
     [Header("Sons do Minigame")]
     public AudioClip somEsponja;
     [SerializeField] private AudioSource fonteAgua;
 
     private void OnEnable()
     {
-        if (imagemSujeira == null) 
+        finalizado = false;
+        if (imagemSujeira == null)
             imagemSujeira = GetComponent<Image>();
 
         Color c = imagemSujeira.color;
@@ -51,11 +58,11 @@ public class LimpezaSujeira : MonoBehaviour
     {
         if (Input.GetMouseButton(0))
         {
-            if(somEsponja != null)
+            if (somEsponja != null)
             {
                 GameManager.instance.som.TocarLooping(somEsponja);
             }
-            
+
             Color corAtual = imagemSujeira.color;
             corAtual.a -= velocidadeLimpeza * Time.deltaTime;
             imagemSujeira.color = corAtual;
@@ -69,23 +76,33 @@ public class LimpezaSujeira : MonoBehaviour
 
     void FinalizarMinigame()
     {
-        if (scriptTrigger != null)
-        {
-            TriggerPia.minigameBloqueado = true;
-        }
+        if (finalizado)
+            return;
 
-        canvasMinigame.SetActive(false); 
+        finalizado = true;
+
+        CooldownMinigames.TentarRegistrarVitoria(
+            TipoMinigame.LavarLouca,
+            minutosCooldown
+        );
+
+        canvasMinigame.SetActive(false);
         Cursor.visible = true;
-        
+
         GameManager.instance.statusRobin.AlterarEnergia(-2);
         GameManager.instance.statusRobin.AlterarDiversao(-1);
         GameManager.instance.tempo.AvancarHoras(0.5f);
         GameManager.instance.statusRobin.AlterarProgresso(3);
 
-        DialogueManager.Instance.StartDialogue("apos_lavar_louca");
-        
+        DialogueManager.Instance.StartDialogue(
+            "apos_lavar_louca"
+        );
+
         velocidadeLimpeza /= 2;
-        Debug.Log("Velocidade de limpeza:" + velocidadeLimpeza);
+
+        Debug.Log(
+            "Velocidade de limpeza:" + velocidadeLimpeza
+        );
     }
 
     private void OnDisable()

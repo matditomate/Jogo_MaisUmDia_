@@ -16,6 +16,7 @@ public class DialogoVagao : MonoBehaviour
 
     private void Start()
     {
+        RotinaRobin.IniciarCompromisso();
         if (DialogueManager.Instance == null)
         {
             Debug.LogError("DialogueManager não encontrado na cena.");

@@ -17,6 +17,11 @@ public class RecompensasMindfulness : MonoBehaviour
     [SerializeField, Range(0, 10)]
     private int ganhoEnergia = 1;
 
+    [Header("Cooldown")]
+
+    [SerializeField, Min(1)]
+    private int minutosCooldown = 120;
+
     private void OnEnable()
     {
         if (percurso != null)
@@ -52,7 +57,25 @@ public class RecompensasMindfulness : MonoBehaviour
         if (gm == null || gm.statusRobin == null)
         {
             Debug.LogError(
-                "[MINDFULNESS] GameManager ou StatusRobin nao encontrado."
+                "[MINDFULNESS] GameManager nao encontrado."
+            );
+
+            return;
+        }
+
+        // Registra o cooldown antes de conceder
+        // as recompensas, evitando duplicacoes.
+
+        bool autorizado =
+            CooldownMinigames.TentarRegistrarVitoria(
+                TipoMinigame.Mindfulness,
+                minutosCooldown
+            );
+
+        if (!autorizado)
+        {
+            Debug.LogWarning(
+                "[MINDFULNESS] Recompensa bloqueada."
             );
 
             return;

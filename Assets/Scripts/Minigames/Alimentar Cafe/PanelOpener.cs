@@ -32,7 +32,7 @@ public class PanelCafeOpener : MonoBehaviour
             return;
         }
 
-        if (!BloqueioInteracoesMinigame.TentarAbrir(minigamePanel))
+        if (!BloqueioInteracoesMinigame.TentarAbrir(minigamePanel, TipoMinigame.AlimentarCafe))
         {
             return;
         }
@@ -69,6 +69,12 @@ public class PanelCafeOpener : MonoBehaviour
 
     public void IniciarMinigame()
     {
+        if (!RotinaRobin.PodeIniciarMinigame())
+        {
+            FecharPanel();
+            return;
+        }
+
         if (minigamePanel == null || !minigamePanel.activeInHierarchy)
             return;
 

@@ -33,6 +33,11 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
     [SerializeField] private TMP_Text textoProgresso;
     [SerializeField] private InterfaceCozinha interfaceCozinha;
 
+    [Header("Cooldown")]
+
+    [SerializeField, Min(1)]
+    private int minutosCooldown = 180;
+
     private bool configurado;
     private int ingredientesProntos;
     private bool partidaEncerrada;
@@ -250,6 +255,19 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
 
         if (venceu)
         {
+            bool registrado =
+                CooldownMinigames.TentarRegistrarVitoria(
+                    TipoMinigame.Cozinhar,
+                    minutosCooldown
+                );
+
+            if (!registrado)
+            {
+                Debug.LogWarning(
+                    "[COZINHA] Nao foi possivel registrar o cooldown."
+                );
+            }
+
             textoProgresso.text = "RECEITA CONCLUIDA!";
 
             textoProgresso.color =

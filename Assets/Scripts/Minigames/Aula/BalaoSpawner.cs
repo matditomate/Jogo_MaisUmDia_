@@ -207,6 +207,7 @@ public class BalaoSpawner : MonoBehaviour
 
     void Awake()
     {
+        RotinaRobin.IniciarCompromisso();
         GameManager.instance.tempo.DefinirHorario(9.0f);
         instance = this;
         Pensamento = false;

@@ -24,6 +24,7 @@ public class DialogoChegouCasa : MonoBehaviour
             }
 
             GameManager.instance.tempo.DefinirHorario(16.0f);
+            RotinaRobin.EncerrarCompromisso();
         }
     }
 

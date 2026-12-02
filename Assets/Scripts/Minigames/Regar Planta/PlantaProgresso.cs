@@ -9,6 +9,10 @@ public class PlantaProgresso : MonoBehaviour
     [SerializeField] private float aguaMaxima = 100f;
     [SerializeField] private float velocidadRegar = 25f;
 
+    [Header("Cooldown")]
+    [SerializeField, Min(1)]
+    private int minutosCooldown = 360;
+
     private bool plantaSatisfeita = false;
 
     private static int plantasResolvidas = 0;
@@ -131,16 +135,13 @@ public class PlantaProgresso : MonoBehaviour
 
     void ChecarFinalJogo()
     {
-        if (plantasResolvidas >= 2)
+        if (plantasResolvidas == 2)
         {
             Debug.Log("Minigame Plantas Concluído com Sucesso!");
 
-            // CORREÇÃO CRÍTICA: Iniciamos uma corotina no próprio script da planta para fechar o jogo com segurança
             StartCoroutine(FecharPainelComSeguranca());
         }
     }
-
-    // NOVA COROTINA: Garante o corte do som antes de desativar o painel
 
     private IEnumerator FecharPainelComSeguranca()
     {
@@ -151,7 +152,10 @@ public class PlantaProgresso : MonoBehaviour
 
         yield return new WaitForEndOfFrame();
 
-        TriggerPlanta.minigameBloqueado = true;
+        CooldownMinigames.TentarRegistrarVitoria(
+            TipoMinigame.RegarPlantas,
+            minutosCooldown
+        );
 
         GameManager.instance.statusRobin.AlterarDiversao(4);
         GameManager.instance.statusRobin.AlterarProgresso(2);

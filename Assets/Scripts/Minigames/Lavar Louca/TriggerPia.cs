@@ -15,6 +15,7 @@ public class TriggerPia : MonoBehaviour
     private void OnMouseEnter()
     {
         if (!minigameBloqueado &&
+            CooldownMinigames.PodeJogar(TipoMinigame.LavarLouca) &&
             !BloqueioInteracoesMinigame.HaMinigameAberto &&
             !CameraPanLateral.minigameAtivo)
         {
@@ -54,7 +55,7 @@ public class TriggerPia : MonoBehaviour
             return;
         }
 
-        if (!BloqueioInteracoesMinigame.TentarAbrir(canvasMinigame))
+        if (!BloqueioInteracoesMinigame.TentarAbrir(canvasMinigame, TipoMinigame.LavarLouca))
         {
             return;
         }
