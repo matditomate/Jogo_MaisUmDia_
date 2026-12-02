@@ -27,6 +27,9 @@ EditorBuildSettings:
     path: Assets/Cenas/Vagao.unity
     guid: ddcf03962d946c14c85a964c2bd4761e
   - enabled: 1
+    path: Assets/Cenas/EstacaoVolta.unity
+    guid: dbda59728fa530c4b8f5c117a34cfefd
+  - enabled: 1
     path: Assets/Cenas/SaladeAula.unity
     guid: e0f4e20d5afe89c44b9ad1860bb95279
   - enabled: 1

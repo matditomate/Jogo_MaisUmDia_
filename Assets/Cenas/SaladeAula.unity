@@ -185,7 +185,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4439752734878380602, guid: 31e9787e701534a419f552efa80a7997, type: 3}
+  m_Sprite: {fileID: 4161314900824068612, guid: 181f3d67806a0e844843e4e422ece104, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -204,8 +204,8 @@ Transform:
   m_GameObject: {fileID: 109399964}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2304494, y: 1.2304494, z: 1.2304494}
+  m_LocalPosition: {x: 0, y: -0.3, z: 0}
+  m_LocalScale: {x: 0.5511895, y: 0.5511895, z: 0.5511895}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -338,8 +338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72723965b00bb2240ab74a27c5cc6369, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BalaoSpawner
-  cenaEstacao: Estacao
-  dialogoFimDaAula: 1_segunda_salaAula
+  cenaEstacao: EstacaoVolta
   prefabBalao: {fileID: 3517258568233872918, guid: 3e2fb4583e303fe4e95ef085465a45c8, type: 3}
   canvas: {fileID: 1697567461}
   balaoSpawnerPensamentos: {fileID: 1066653550}

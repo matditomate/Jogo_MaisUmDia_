@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 52a34fceca3f0404e8f60955c69d91ac
+guid: 70a9ce34bdafd2f48bf0c8573022b4f4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3466134042259208496
-    second: EstacaoMetro_0
+      213: 4197802446080585801
+    second: EstacaoMetro 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: EstacaoMetro_0
+      name: EstacaoMetro 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 832
-        height: 416
+        width: 1664
+        height: 832
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0d64043f371d5efc0800000000000000
-      internalID: -3466134042259208496
+      spriteID: 94036e37517914a30800000000000000
+      internalID: 4197802446080585801
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      EstacaoMetro_0: -3466134042259208496
+      EstacaoMetro 1_0: 4197802446080585801
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
