@@ -276,12 +276,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 819568d41cad5f74ca405ad10fa0dd25, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueTester
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueMetro
   cenaVagao: Vagao
-  cenaSalaDeAula: SaladeAula
   cenaSaladoRobin: SalaRobinTeste
   dialogoAntesDoVagao: 1_segunda_metro
-  dialogoDepoisDoMinigame: 1_segunda_metro2
   dialogoMetroVolta: 1_segunda_metro_volta
 --- !u!4 &1246233733
 Transform:

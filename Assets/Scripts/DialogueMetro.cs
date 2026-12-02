@@ -5,17 +5,13 @@ public class DialogueMetro : MonoBehaviour
 {
     [Header("Cenas")]
     [SerializeField] private string cenaVagao;
-    [SerializeField] private string cenaSalaDeAula = "SaladeAula";
     [SerializeField] private string cenaSaladoRobin = "SalaRobinTeste";
 
     [Header("Diálogos Ink")]
     [SerializeField] private string dialogoAntesDoVagao = "1_segunda_metro";
-    [SerializeField] private string dialogoDepoisDoMinigame = "1_segunda_metro2";
     [SerializeField] private string dialogoMetroVolta = "1_segunda_metro_volta";
 
-    private static bool voltouDoVagao = false;
-
-    private static bool voltouDaAula = false;
+    private static bool voltouParaCasa = false;
     private static bool chegouAtrasado;
 
     private bool jaTrocouCena = false;
@@ -30,17 +26,9 @@ public class DialogueMetro : MonoBehaviour
         }
 
         string dialogo;
-        if (voltouDoVagao)
+        if (voltouParaCasa)
         {
-            voltouDoVagao = false;
-
-            cenaDestino = cenaSalaDeAula;
-
-            dialogo = dialogoDepoisDoMinigame;
-        }
-        else if (voltouDaAula)
-        {
-            voltouDaAula = false;
+            voltouParaCasa = false;
 
             cenaDestino = cenaSaladoRobin;
 
@@ -87,18 +75,13 @@ public class DialogueMetro : MonoBehaviour
         SceneManager.LoadScene(cenaDestino);
     }
 
-    public static void MarcarVoltaDoVagao()
-    {
-        voltouDoVagao = true;
-    }
-
     public static void IrAoMetroAtrasado(string cenaEstacao)
     {
         chegouAtrasado = true;
         SceneManager.LoadScene(cenaEstacao);
     }
 
-    public static void VoltarDaAula(string cenaEstacao)
+    public static void VoltarParaCasa(string cenaEstacao)
     {
         if (string.IsNullOrEmpty(cenaEstacao))
         {
@@ -106,7 +89,7 @@ public class DialogueMetro : MonoBehaviour
             return;
         }
 
-        voltouDaAula = true;
+        voltouParaCasa = true;
         SceneManager.LoadScene(cenaEstacao);
     }
 }

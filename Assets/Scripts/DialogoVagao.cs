@@ -3,8 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class DialogoVagao : MonoBehaviour
 {
-    [Header("Cena para voltar")]
-    [SerializeField] private string cenaEstacao = "Estacao";
+    [Header("Cena após sair do vagão")]
+    [SerializeField] private string cenaEstacao = "EstacaoVolta";
 
     [Header("Diálogo Ink")]
     [SerializeField] private string dialogoInk = "1_segunda_vagao";
@@ -65,8 +65,6 @@ public class DialogoVagao : MonoBehaviour
             return;
 
         jaTrocouCena = true;
-
-        DialogueMetro.MarcarVoltaDoVagao();
 
         if (string.IsNullOrEmpty(cenaEstacao))
         {

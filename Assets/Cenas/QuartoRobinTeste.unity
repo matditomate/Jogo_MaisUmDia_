@@ -4348,6 +4348,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogoQuartoRobin
   dialogoSonho: sonho
+  telaPretaSonho: {fileID: 2000000000}
   dialogoManha: 1_segunda_6_quarto
   cenaEstacao: Estacao
   despertador: {fileID: 1423398868}
@@ -4588,7 +4589,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1513971981}
   m_CullTransparentMesh: 1
-  telaPretaSonho: {fileID: 2000000000}
 --- !u!1 &1519652937
 GameObject:
   m_ObjectHideFlags: 0

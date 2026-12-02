@@ -10,12 +10,15 @@ public class DialogoSalaRobin : MonoBehaviour
         if (CameraPanLateral.minigameAtivo)
             return;
 
+        int dia = GameManager.instance.tempo.Dia;
+        if (DataManager.instance.diaUltimaVoltaDaFaculdade == dia)
+            return;
+
         var dialogos = DialogueManager.Instance;
         if (dialogos != null && dialogos.IsDialogueActive())
             return;
 
         var porta = GetComponent<Porta>();
-        int dia = GameManager.instance.tempo.Dia;
         if (dia == 1)
         {
             if (dialogos == null)
