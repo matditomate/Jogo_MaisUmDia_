@@ -68,7 +68,7 @@ Eu deveria acessar meu celular para verificar as tarefas que eu anotei para hoje
 Minhas aulas só começam às 09:00... eu preciso sair às 08:30 para encontrar com a Soleil no metrô... mas eu tenho tempo ainda para fazer algumas tarefas antes... #panel:thought
 Eu deveria abrir o aplicativo TO DO... #panel:thought
 
--> bloco_tarefas_tutorial
+-> END
 
 === bloco_tarefas_tutorial ===
 

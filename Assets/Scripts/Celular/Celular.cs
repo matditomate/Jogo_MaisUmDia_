@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,8 +26,30 @@ public class Celular : MonoBehaviour
 
     public void TelaDesbloqueada()
     {
+        if (inicio == null || telaDesbloq == null)
+        {
+            Debug.LogError("[CELULAR] Telas de bloqueio e de início não foram configuradas.", this);
+            return;
+        }
+
         inicio.SetActive(false);
         telaDesbloq.SetActive(true);
+    }
+
+    public IEnumerator DesbloquearAutomaticamente()
+    {
+        if (scriptDesbloq == null)
+            scriptDesbloq = GetComponentInChildren<Desbloquear>(true);
+
+        if (inicio == null || telaDesbloq == null || fundoUI == null ||
+            fundos == null || fundos.Length < 2 || scriptDesbloq == null)
+        {
+            Debug.LogError("[CELULAR] Não foi possível desbloquear automaticamente: confira as telas, os fundos e o componente Desbloquear.", this);
+            yield break;
+        }
+
+        LigarTela();
+        yield return scriptDesbloq.DesbloquearAutomaticamente();
     }
 
     public void DesligarCelular()

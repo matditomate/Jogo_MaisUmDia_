@@ -4403,6 +4403,14 @@ PrefabInstance:
       propertyPath: bloqueioCelular
       value: 
       objectReference: {fileID: 1902178240}
+    - target: {fileID: 754658475373322900, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      propertyPath: iconeBlocoDeNotas
+      value:
+      objectReference: {fileID: 1661347096}
+    - target: {fileID: 754658475373322900, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      propertyPath: painelBlocoDeNotas
+      value:
+      objectReference: {fileID: 1966379689}
     - target: {fileID: 1243317833618140932, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
       propertyPath: m_sharedMaterial
       value: 
