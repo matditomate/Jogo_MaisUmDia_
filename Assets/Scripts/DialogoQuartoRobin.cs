@@ -12,6 +12,7 @@ public class DialogoQuartoRobin : MonoBehaviour
     [SerializeField] private string dialogoManhaQuinta = "4_quinta_6_quarto";
     [SerializeField] private string dialogoQuintaAcordou = "4_quinta_10_quarto";
     [SerializeField] private string dialogoPreparo = "preparar_para_faculdade";
+    [SerializeField] private string dialogoBlocoDeNotas = "bloco_tarefas_tutorial";
     [SerializeField] private string cenaEstacao = "Estacao";
     [SerializeField] private AudioSource despertador;
 
@@ -117,7 +118,11 @@ public class DialogoQuartoRobin : MonoBehaviour
             {
                 var celular = FindFirstObjectByType<HoverCelular>();
                 if (celular != null)
-                    celular.AbrirBlocoDeNotasAutomaticamente();
+                    celular.AbrirBlocoDeNotasAutomaticamente(() =>
+                    {
+                        if (isActiveAndEnabled && DialogueManager.Instance != null)
+                            DialogueManager.Instance.StartDialogue(dialogoBlocoDeNotas);
+                    });
                 else
                     Debug.LogError("Celular não encontrado após rota_1_manha.", this);
             }

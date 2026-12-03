@@ -82,7 +82,7 @@ public class HoverCelular : MonoBehaviour
         return true;
     }
 
-    public void AbrirBlocoDeNotasAutomaticamente()
+    public void AbrirBlocoDeNotasAutomaticamente(Action aoAbrir = null)
     {
         if (AbrindoAutomaticamente)
             return;
@@ -101,7 +101,7 @@ public class HoverCelular : MonoBehaviour
         if (!PrepararAbertura())
             return;
 
-        StartCoroutine(SequenciaAbrirBlocoDeNotas());
+        StartCoroutine(SequenciaAbrirBlocoDeNotas(aoAbrir));
     }
 
     private void PrepararReferenciasBlocoDeNotas()
@@ -146,7 +146,7 @@ public class HoverCelular : MonoBehaviour
         }
     }
 
-    private IEnumerator SequenciaAbrirBlocoDeNotas()
+    private IEnumerator SequenciaAbrirBlocoDeNotas(Action aoAbrir)
     {
         AbrindoAutomaticamente = true;
 
@@ -210,6 +210,9 @@ public class HoverCelular : MonoBehaviour
 
             AbrindoAutomaticamente = false;
         }
+
+        if (painelBlocoDeNotas != null && painelBlocoDeNotas.gameObject.activeInHierarchy)
+            aoAbrir?.Invoke();
     }
 
     private static IEnumerator Animar(float duracao, Action<float> atualizar)
