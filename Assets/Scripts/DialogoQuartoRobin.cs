@@ -112,6 +112,16 @@ public class DialogoQuartoRobin : MonoBehaviour
             GameManager.instance.tempo.DefinirHorario(6f);
 
             RotinaRobin.IniciarManha();
+
+            if (GameManager.instance.tempo.Dia == 1)
+            {
+                var celular = FindFirstObjectByType<HoverCelular>();
+                if (celular != null)
+                    celular.AbrirBlocoDeNotasAutomaticamente();
+                else
+                    Debug.LogError("Celular não encontrado após rota_1_manha.", this);
+            }
+
             return;
         }
 

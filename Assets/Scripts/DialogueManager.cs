@@ -552,11 +552,12 @@ public class DialogueManager : MonoBehaviour
         {
             if (char.IsUpper(speakerName[i]))
             {
-                return speakerName.Substring(0, i);
+                speakerName = speakerName.Substring(0, i);
+                break;
             }
         }
 
-        return speakerName;
+        return speakerName == "Mae" ? "Mãe" : speakerName;
     }
 
     private void SetSpeaker(string speakerName)
