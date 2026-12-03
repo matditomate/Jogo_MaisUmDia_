@@ -32,10 +32,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5229412275438551033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -2.1}
-  m_SizeDelta: {x: 0, y: 4}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0.15505, y: -10.4}
+  m_SizeDelta: {x: 140, y: 3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1141647338887276043
 CanvasRenderer:
@@ -111,8 +111,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.34395, y: -0.7618897}
-  m_SizeDelta: {x: 100, y: 18.1096}
+  m_AnchoredPosition: {x: 19.5, y: -20.695484}
+  m_SizeDelta: {x: 139.6899, y: 57.9761}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1790861035319601436
 CanvasRenderer:
@@ -293,7 +293,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 20.01, y: -0.67}
+  m_AnchoredPosition: {x: 50.05, y: -0.67}
   m_SizeDelta: {x: 15, y: 15}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &952015372727610499
@@ -455,8 +455,8 @@ MonoBehaviour:
   btnNotificar: {fileID: 1374666624741375254}
   imgConcluida: {fileID: 8428545848859757589}
   imgBotaoNotificar: {fileID: 8075860892610114720}
-  spriteSinoAtivo: {fileID: 670993893349423086, guid: 9009dbe624ed1654aaa8a392535024a3, type: 3}
-  spriteSinoInativo: {fileID: -170058514730257529, guid: fd2f418c08caf7e429fd725e3f21aad8, type: 3}
+  spriteSinoAtivo: {fileID: 1895549698074156528, guid: 87f9bc9a5d16ce541bc6b76492aaf58f, type: 3}
+  spriteSinoInativo: {fileID: 1895549698074156528, guid: 87f9bc9a5d16ce541bc6b76492aaf58f, type: 3}
   corAtivo: {r: 0.023534894, g: 1, b: 0, a: 1}
   corInativo: {r: 1, g: 0, b: 0, a: 0.75}
   canvasGroupLinha: {fileID: 0}
