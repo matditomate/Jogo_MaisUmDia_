@@ -4,6 +4,7 @@ using UnityEngine;
 public class DialogoSalaRobin : MonoBehaviour
 {
     [SerializeField] private string dialogoSaida = "preparar_para_faculdade";
+    [SerializeField] private string dialogoSaidaDia2 = "2_terca_preparar_faculdade";
 
     public void AoClicarPortaMetro()
     {
@@ -11,7 +12,8 @@ public class DialogoSalaRobin : MonoBehaviour
             return;
 
         int dia = GameManager.instance.tempo.Dia;
-        if (DataManager.instance.diaUltimaVoltaDaFaculdade == dia)
+        if (DataManager.instance.diaUltimaVoltaDaFaculdade == dia ||
+            DataManager.instance.diaSemFaculdade == dia)
             return;
 
         var dialogos = DialogueManager.Instance;
@@ -19,7 +21,9 @@ public class DialogoSalaRobin : MonoBehaviour
             return;
 
         var porta = GetComponent<Porta>();
-        if (dia == 1)
+        string dialogo = dia == 1 ? dialogoSaida
+            : dia == 2 ? dialogoSaidaDia2 : null;
+        if (!string.IsNullOrEmpty(dialogo))
         {
             if (dialogos == null)
             {
@@ -27,7 +31,7 @@ public class DialogoSalaRobin : MonoBehaviour
                 return;
             }
 
-            dialogos.StartDialogue(dialogoSaida, _ => porta.IrProximaFase());
+            dialogos.StartDialogue(dialogo, _ => porta.IrProximaFase());
         }
         else
         {

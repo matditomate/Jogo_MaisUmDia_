@@ -281,6 +281,7 @@ MonoBehaviour:
   cenaSaladoRobin: SalaRobinTeste
   dialogoAntesDoVagao: 1_segunda_metro
   dialogoMetroVolta: 1_segunda_metro_volta
+  dialogoAntesDoVagaoDia2: 2_terca_metro
 --- !u!4 &1246233733
 Transform:
   m_ObjectHideFlags: 0

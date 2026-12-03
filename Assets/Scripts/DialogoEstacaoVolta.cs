@@ -10,6 +10,8 @@ public class DialogoEstacaoVolta : MonoBehaviour
     [Header("Diálogos Ink")]
     [SerializeField] private string dialogoDepoisDoMinigame = "1_segunda_metro2";
     [SerializeField] private string dialogoFimDaAula = "1_segunda_salaAula";
+    [SerializeField] private string dialogoDepoisDoMinigameDia2 = "2_terca_metro2";
+    [SerializeField] private string dialogoFimDaAulaDia2 = "2_terca_almoco_kai";
 
     private static bool voltouDaAula;
 
@@ -33,9 +35,19 @@ public class DialogoEstacaoVolta : MonoBehaviour
             return;
         }
 
-        if (GameManager.instance.tempo.Dia == 1)
+        int dia = GameManager.instance.tempo.Dia;
+        string dialogo = null;
+        if (dia == 1)
         {
-            string dialogo = retornoDaAula ? dialogoFimDaAula : dialogoDepoisDoMinigame;
+            dialogo = retornoDaAula ? dialogoFimDaAula : dialogoDepoisDoMinigame;
+        }
+        else if (dia == 2)
+        {
+            dialogo = retornoDaAula ? dialogoFimDaAulaDia2 : dialogoDepoisDoMinigameDia2;
+        }
+
+        if (!string.IsNullOrEmpty(dialogo))
+        {
             DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo);
         }
         else

@@ -10,6 +10,10 @@ public class BalaoSpawner : MonoBehaviour
     [Header("Fim da aula")]
     [SerializeField] private string cenaEstacao = "EstacaoVolta";
 
+    [Header("Diálogo de chegada")]
+    [SerializeField] private string dialogoChegadaFaculdade = "1_segunda_faculadade";
+    [SerializeField] private string dialogoChegadaFaculdadeDia2 = "2_terca_faculdade";
+
     public GameObject prefabBalao;
 
     public static BalaoSpawner instance;
@@ -30,6 +34,9 @@ public class BalaoSpawner : MonoBehaviour
     private float tempo = 0f;
 
     private bool podeAparecer = true;
+    private bool aulaIniciada;
+    private bool aguardandoDialogoChegada;
+    private bool tempoEstavaAtivo;
 
     public bool aulaTerminou;
 
@@ -207,15 +214,17 @@ public class BalaoSpawner : MonoBehaviour
     void Awake()
     {
         RotinaRobin.IniciarCompromisso();
-        GameManager.instance.tempo.DefinirHorario(9.0f);
         instance = this;
         Pensamento = false;
-        StartCoroutine(CooldownMinigame(10));
+        aulaTerminou = false;
+
+        if (balaoSpawnerPensamentos != null)
+            balaoSpawnerPensamentos.enabled = false;
     }
 
     void Update()
     {
-        if (aulaTerminou) return;
+        if (!aulaIniciada || aulaTerminou) return;
 
         tempo += Time.deltaTime;
 
@@ -229,7 +238,58 @@ public class BalaoSpawner : MonoBehaviour
 
     void Start()
     {
-        aulaTerminou = false;
+        int dia = GameManager.instance.tempo.Dia;
+        string dialogo = dia == 1 ? dialogoChegadaFaculdade
+            : dia == 2 ? dialogoChegadaFaculdadeDia2 : null;
+
+        if (string.IsNullOrEmpty(dialogo))
+        {
+            IniciarAula(null);
+            return;
+        }
+
+        var dialogos = DialogueManager.Instance;
+        if (dialogos == null)
+        {
+            Debug.LogError("DialogueManager não encontrado na sala de aula.", this);
+            IniciarAula(null);
+            return;
+        }
+
+        tempoEstavaAtivo = GameManager.instance.tempo.Ativo;
+        aguardandoDialogoChegada = true;
+        GameManager.instance.tempo.Pausar();
+        dialogos.StartDialogue(dialogo, IniciarAula);
+
+        if (!dialogos.IsDialogueActive())
+            IniciarAula(null);
+    }
+
+    private void IniciarAula(string resultado)
+    {
+        if (this == null || aulaIniciada)
+            return;
+
+        RestaurarTempoAposDialogo();
+        aulaIniciada = true;
+        tempo = 0f;
+        GameManager.instance.tempo.DefinirHorario(9.0f);
+        StartCoroutine(CooldownMinigame(10));
+    }
+
+    private void RestaurarTempoAposDialogo()
+    {
+        if (!aguardandoDialogoChegada)
+            return;
+
+        aguardandoDialogoChegada = false;
+        if (tempoEstavaAtivo && GameManager.instance != null)
+            GameManager.instance.tempo.Retomar();
+    }
+
+    private void OnDestroy()
+    {
+        RestaurarTempoAposDialogo();
     }
 
     void CriarBalao()
@@ -268,7 +328,7 @@ public class BalaoSpawner : MonoBehaviour
 
     public void TentarMinigame()
     {
-        if (aulaTerminou || !podeAparecer) return;
+        if (!aulaIniciada || aulaTerminou || !podeAparecer) return;
 
         if (Random.value <= chanceMinigame)
         {

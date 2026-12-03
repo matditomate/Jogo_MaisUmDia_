@@ -281,6 +281,8 @@ MonoBehaviour:
   cenaEstacao: Estacao
   dialogoDepoisDoMinigame: 1_segunda_metro2
   dialogoFimDaAula: 1_segunda_salaAula
+  dialogoDepoisDoMinigameDia2: 2_terca_metro2
+  dialogoFimDaAulaDia2: 2_terca_almoco_kai
 --- !u!4 &1246233733
 Transform:
   m_ObjectHideFlags: 0

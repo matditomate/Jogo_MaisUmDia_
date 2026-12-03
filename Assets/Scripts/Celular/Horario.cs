@@ -5,7 +5,7 @@ public class Horario : MonoBehaviour
 {
     private static string horarioTexto;
     private static string diaTexto;
-    private static string[] diasSemana = new string[] { "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira"};
+    private static string[] diasSemana = new string[] { "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"};
     [SerializeField] private TextMeshProUGUI horaIniTMPro;
     [SerializeField] private TextMeshProUGUI horaDesbloqTMPro;
     [SerializeField] private TextMeshProUGUI diaTMPro;
@@ -39,7 +39,7 @@ public class Horario : MonoBehaviour
         horaIniTMPro.text = horarioTexto;
         horaDesbloqTMPro.text = horarioTexto;
         int dia = GameManager.instance.tempo.Dia;
-        diaTexto = string.Format("{0}, {1}", diasSemana[dia - 1], dia);
+        diaTexto = string.Format("{0}, {1}", diasSemana[(dia - 1) % diasSemana.Length], dia);
         diaTMPro.text = diaTexto;
     }
 }

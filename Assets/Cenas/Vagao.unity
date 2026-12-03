@@ -373,6 +373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogoVagao
   cenaEstacao: EstacaoVolta
   dialogoInk: 1_segunda_vagao
+  dialogoInkDia2: 2_terca_vagao
   hudGlobalPrefab: {fileID: 1144181633, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
 --- !u!1 &859867111
 GameObject:
