@@ -8,6 +8,10 @@ public class DialogoQuartoRobin : MonoBehaviour
     [SerializeField] private GameObject telaPretaSonho;
     [SerializeField] private string dialogoManha = "1_segunda_6_quarto";
     [SerializeField] private string dialogoManhaOutrosDias = "Quarto_manha";
+    [SerializeField] private string dialogoManhaTerca = "2_terca_6_quarto";
+    [SerializeField] private string dialogoManhaQuinta = "4_quinta_6_quarto";
+    [SerializeField] private string dialogoQuintaAcordou = "4_quinta_10_quarto";
+    [SerializeField] private string dialogoPreparo = "preparar_para_faculdade";
     [SerializeField] private string cenaEstacao = "Estacao";
     [SerializeField] private AudioSource despertador;
 
@@ -69,9 +73,13 @@ public class DialogoQuartoRobin : MonoBehaviour
         if (despertador != null)
             despertador.Play();
 
-        string dialogo = GameManager.instance.tempo.Dia == 1
-            ? dialogoManha
-            : dialogoManhaOutrosDias;
+        string dialogo = GameManager.instance.tempo.Dia switch
+        {
+            1 => dialogoManha,
+            2 => dialogoManhaTerca,
+            4 => dialogoManhaQuinta,
+            _ => dialogoManhaOutrosDias
+        };
 
         DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo, AoEscolherDespertador);
 
@@ -95,31 +103,56 @@ public class DialogoQuartoRobin : MonoBehaviour
     {
         PararDespertador();
 
-        if (resultado == "despertador_levantar" ||
-            resultado == EscolhaAdiarDespertador)
+        if (resultado == "despertador_levantar" || resultado == "terca_despertador_levantar")
         {
             DataManager.instance.dialogoManhaQuartoConcluido = true;
-        }
+            if (GameManager.instance.tempo.Dia == 1)
+                DataManager.instance.adiouDespertadorNoPrimeiroDia = false;
 
-        if (resultado == "despertador_levantar")
-        {
             GameManager.instance.tempo.DefinirHorario(6f);
 
             RotinaRobin.IniciarManha();
+            return;
         }
 
-        if (resultado == EscolhaAdiarDespertador)
+        if (resultado == "quinta_despertador_snooze")
         {
+            DataManager.instance.dialogoManhaQuartoConcluido = true;
+            DataManager.instance.diaSemFaculdade = GameManager.instance.tempo.Dia;
+            RotinaRobin.EncerrarCompromisso();
+            GameManager.instance.tempo.DefinirHorario(10f);
+            DialogueManager.Instance.StartDialogue(dialogoQuintaAcordou);
+            return;
+        }
+
+        if (resultado == EscolhaAdiarDespertador || resultado == "terca_despertador_snooze")
+        {
+            DataManager.instance.dialogoManhaQuartoConcluido = true;
+            if (GameManager.instance.tempo.Dia == 1)
+                DataManager.instance.adiouDespertadorNoPrimeiroDia = true;
+
+            GameManager.instance.tempo.DefinirHorario(8f);
             RotinaRobin.IniciarCompromisso();
 
-            DialogueMetro.IrAoMetroAtrasado(cenaEstacao);
+            // Na terça, o Ink já inclui a rota atrasada e o preparo para a faculdade.
+            if (resultado == "terca_despertador_snooze")
+            {
+                DialogueMetro.IrAoMetroAtrasado(cenaEstacao);
+                return;
+            }
+
+            DialogueManager.Instance.StartDialogue(
+                dialogoPreparo, _ => DialogueMetro.IrAoMetroAtrasado(cenaEstacao));
         }
     }
 
     private void AoEscolherDespertador(string resultado)
     {
         PararDespertador();
-        if (resultado == EscolhaAdiarDespertador)
+        if (GameManager.instance.tempo.Dia == 1)
+            DataManager.instance.adiouDespertadorNoPrimeiroDia = resultado == EscolhaAdiarDespertador;
+
+        if (resultado == EscolhaAdiarDespertador || resultado == "terca_despertador_snooze")
             GameManager.instance.tempo.DefinirHorario(8f);
     }
 

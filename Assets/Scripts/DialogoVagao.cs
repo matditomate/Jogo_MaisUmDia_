@@ -8,6 +8,7 @@ public class DialogoVagao : MonoBehaviour
 
     [Header("Diálogo Ink")]
     [SerializeField] private string dialogoInk = "1_segunda_vagao";
+    [SerializeField] private string dialogoInkDia2 = "2_terca_vagao";
 
     [SerializeField] private HudManager hudGlobalPrefab;
 
@@ -24,9 +25,11 @@ public class DialogoVagao : MonoBehaviour
         }
 
         int dia = GameManager.instance.tempo.Dia;
-        if (dia == 1)
+        string dialogo = dia == 1 ? dialogoInk
+            : dia == 2 ? dialogoInkDia2 : null;
+        if (!string.IsNullOrEmpty(dialogo))
         {
-            DialogueManager.Instance.StartDialogue(dialogoInk, AoTerminarDialogo);
+            DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo);
         }
         else
         {
@@ -45,7 +48,12 @@ public class DialogoVagao : MonoBehaviour
         if (jaTeveMinigame)
             return;
 
-        if (HudManager.instance == null || !HudManager.instance.ProntoParaAnsiedade)
+        int dia = GameManager.instance.tempo.Dia;
+        int aumentoAnsiedade = dia == 1 ? 10 : dia == 2 ? 1 : 0;
+        bool vaiEntrarEmCrise = DataManager.instance.ansiedadeRobin + aumentoAnsiedade >= 10;
+
+        if (vaiEntrarEmCrise &&
+            (HudManager.instance == null || !HudManager.instance.ProntoParaAnsiedade))
         {
             if (hudGlobalPrefab == null || !hudGlobalPrefab.ProntoParaAnsiedade)
             {
@@ -57,7 +65,7 @@ public class DialogoVagao : MonoBehaviour
         }
 
         jaTeveMinigame = true;
-        GameManager.instance.statusRobin.AlterarAnsiedade(10);
+        GameManager.instance.statusRobin.AlterarAnsiedade(aumentoAnsiedade);
     }
 
     private void PosMinigame()

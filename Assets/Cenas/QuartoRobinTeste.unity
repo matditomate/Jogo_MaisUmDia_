@@ -4352,6 +4352,10 @@ MonoBehaviour:
   telaPretaSonho: {fileID: 2000000000}
   dialogoManha: 1_segunda_6_quarto
   dialogoManhaOutrosDias: Quarto_manha
+  dialogoManhaTerca: 2_terca_6_quarto
+  dialogoManhaQuinta: 4_quinta_6_quarto
+  dialogoQuintaAcordou: 4_quinta_10_quarto
+  dialogoPreparo: preparar_para_faculdade
   cenaEstacao: Estacao
   despertador: {fileID: 1423398868}
 --- !u!1 &1481070759

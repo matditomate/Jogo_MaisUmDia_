@@ -51,7 +51,7 @@ Eu deveria me levantar... mas só mais 5 minutos não vai matar ninguém... #pan
 
 + [Desligar o despertador e se levantar da cama.]
     ~ resultado_dialogo = "despertador_levantar"
-    -> rota_1_manha
+    -> rota_manha_padrao
 
 + [Adiar o despertador e dormir mais.]
     ~ resultado_dialogo = "despertador_snooze"
@@ -78,6 +78,8 @@ Eu deveria escolher uma para começar... eu me preocupo com as outras depois... 
 
 -> END
 
+=== rota_manha_padrao ===
+
 Ah, mais um dia... #panel:thought
 Vamos lá, Robin! Você só precisa se levantar, fazer suas necessidades básicas e ir para a faculdade... #panel:thought
 Basicamente só sobreviver... Não é tão difícil assim, certo? #panel:thought
@@ -91,7 +93,8 @@ Minhas aulas só começam às 09:00... eu preciso sair às 08:30 para encontrar 
 Merda! Eu estou atrasado! Isso definitivamente foi mais do que 5 minutos... #panel:dialogue #speaker:RobinBravo
 Eu preciso me levantar... #panel:dialogue #speaker:RobinNormal
 
--> preparar_para_faculdade
+// A Unity inicia o preparo para a faculdade correspondente ao dia.
+-> END
 
 === preparar_para_faculdade ===
 
@@ -286,7 +289,7 @@ Eu deveria acessar meu celular para verificar as tarefas que eu anotei para hoje
 // Robin pega seu celular e desbloqueia ele.
 Eu deveria abrir o aplicativo TO DO... #panel:dialogue #speaker:RobinNormal
 
--> END
+-> 1_segunda_todo_atrasado
 
 === 1_segunda_todo_atrasado ===
 
@@ -308,12 +311,12 @@ Eu preciso me levantar... mas eu ainda estou com sono... queria tanto poder volt
 + [Desligar o despertador e se levantar da cama.]
     ~ resultado_dialogo = "terca_despertador_levantar"
     // Unity: progresso +2; liberar manhã e minigames ainda não realizados.
-    -> END
+    -> 2_terca_rota_1_manha
 
 + [Adiar o despertador e dormir mais.]
     ~ resultado_dialogo = "terca_despertador_snooze"
     // Unity: fome +3, energia +2, ansiedade +1, progresso -2; manhã perdida.
-    -> END
+    -> 2_terca_rota_2_atrasado
 
 === 2_terca_rota_1_manha ===
 
@@ -336,7 +339,7 @@ Qual o meu problema... por que eu não consigo só acordar cedo? #panel:dialogue
 Eu tenho tantas coisas para fazer e ainda assim, eu não consigo nem sair da cama... parece piada até! #panel:dialogue #speaker:RobinNormal
 Enfim... eu preciso ir para a faculdade, apesar de eu não estar com muita vontade, não quero me atrasar para a aula também.... #panel:dialogue #speaker:RobinNormal
 
--> END
+-> 2_terca_preparar_faculdade
 
 === 2_terca_preparar_faculdade ===
 
@@ -457,7 +460,7 @@ Suspiro... estou sem energia para responder a Sol agora, é melhor eu parar de a
 // Regar as plantas
 // Doomscrolling
 // Voltar a dormir
--> END
+-> 4_quinta_pensamentos
 
 === 4_quinta_pensamentos ===
 
@@ -474,7 +477,7 @@ Enfim, acho que vou voltar a dormir, é a única coisa que parece que faço cert
 
 === 4_quinta_cena_especial ===
 
-// Cena sensível às 15:00: Robin está na cama, olhando suas cicatrizes.
+// Cena sensível às 16:00: Robin está na cama, olhando suas cicatrizes.
 // Quando estende a mão em direção ao estilete, uma mensagem de Soleil interrompe a cena.
 // A Unity gerencia iluminação, celular e transição.
 Ah, como eu odeio essas cicatrizes... #panel:thought
@@ -531,7 +534,7 @@ Então o que você quer fazer? #panel:dialogue #speaker:SoleilNormal
 Acho que assistir um filme e comer um brigadeiro de panela seria ótimo #panel:dialogue #speaker:RobinNormal
 Então vai escolhendo o filme que eu vou fazendo o brigadeiro! #panel:dialogue #speaker:SoleilNormal
 
--> END
+-> 4_quinta_depois_filme
 
 === 4_quinta_depois_filme ===
 

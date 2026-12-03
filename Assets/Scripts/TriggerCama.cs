@@ -31,8 +31,11 @@ public class TriggerCama : MonoBehaviour
 
         ultimoFrameDormiu = Time.frameCount;
 
-        RotinaRobin.EncerrarCompromisso();
         jogo.som.TocarSFX(somDormir);
+        if (jogo.rotinaQuinta.TentarDescansarAteProximoEvento())
+            return;
+
+        RotinaRobin.EncerrarCompromisso();
         jogo.tempo.AvancarParaProximoDia(horarioAcordar);
 
         if (BlocoDeNotasManager.Instance != null)

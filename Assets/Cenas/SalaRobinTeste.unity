@@ -9663,6 +9663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogoSalaRobin
   dialogoSaida: preparar_para_faculdade
+  dialogoSaidaDia2: 2_terca_preparar_faculdade
 --- !u!1 &1526499627
 GameObject:
   m_ObjectHideFlags: 0

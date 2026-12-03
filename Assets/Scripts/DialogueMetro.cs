@@ -10,6 +10,7 @@ public class DialogueMetro : MonoBehaviour
     [Header("Diálogos Ink")]
     [SerializeField] private string dialogoAntesDoVagao = "1_segunda_metro";
     [SerializeField] private string dialogoMetroVolta = "1_segunda_metro_volta";
+    [SerializeField] private string dialogoAntesDoVagaoDia2 = "2_terca_metro";
 
     private static bool voltouParaCasa = false;
     private static bool chegouAtrasado;
@@ -25,6 +26,7 @@ public class DialogueMetro : MonoBehaviour
             return;
         }
 
+        int dia = GameManager.instance.tempo.Dia;
         string dialogo;
         if (voltouParaCasa)
         {
@@ -34,7 +36,7 @@ public class DialogueMetro : MonoBehaviour
 
             DialogoChegouCasa.MarcarVoltaCasa();
 
-            dialogo = dialogoMetroVolta;
+            dialogo = dia == 1 ? dialogoMetroVolta : null;
         }
         else
         {
@@ -45,11 +47,11 @@ public class DialogueMetro : MonoBehaviour
 
             chegouAtrasado = false;
 
-            dialogo = dialogoAntesDoVagao;
+            dialogo = dia == 1 ? dialogoAntesDoVagao
+                : dia == 2 ? dialogoAntesDoVagaoDia2 : null;
         }
 
-        int dia = GameManager.instance.tempo.Dia;
-        if (dia == 1)
+        if (!string.IsNullOrEmpty(dialogo))
         {
             DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo);
         }
