@@ -2255,7 +2255,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 3
+  m_ScrollSensitivity: 5
   m_Viewport: {fileID: 1977817431}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 1493469618}
@@ -6030,6 +6030,12 @@ MonoBehaviour:
   portaDeDestino: 
   diaUltimaVoltaDaFaculdade: 0
   dialogoManhaQuartoConcluido: 0
+  adiouDespertadorNoPrimeiroDia: 0
+  diaSemFaculdade: 0
+  quintaCenaEspecialIniciada: 0
+  quintaCenaEspecialConcluida: 0
+  quintaVisitaIniciada: 0
+  quintaDesabafoConcluido: 0
 --- !u!1 &1822621083
 GameObject:
   m_ObjectHideFlags: 0
@@ -6736,6 +6742,12 @@ MonoBehaviour:
   portaDeDestino: 
   diaUltimaVoltaDaFaculdade: 0
   dialogoManhaQuartoConcluido: 0
+  adiouDespertadorNoPrimeiroDia: 0
+  diaSemFaculdade: 0
+  quintaCenaEspecialIniciada: 0
+  quintaCenaEspecialConcluida: 0
+  quintaVisitaIniciada: 0
+  quintaDesabafoConcluido: 0
 --- !u!1 &2006330034
 GameObject:
   m_ObjectHideFlags: 0
