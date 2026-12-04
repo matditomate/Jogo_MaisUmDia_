@@ -49,6 +49,11 @@ public class MecanicaVarrerCasa : MonoBehaviour
     [SerializeField, Range(0f, 250f)] private float margemHorizontalVassoura = 80f;
     [SerializeField, Range(0f, 250f)] private float margemVerticalVassoura = 120f;
 
+    [Header("Sons do Minigame")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somVarrendo;
+    private bool varrendoSujeiraNesteFrame;
+
     private class SujeiraAtiva
     {
         public RectTransform retangulo;
@@ -187,6 +192,8 @@ public class MecanicaVarrerCasa : MonoBehaviour
         jogando = false;
         arrastando = false;
 
+        DefinirSomVarrendo(false);
+
         if (movimentoChao != null)
             movimentoChao.enabled = false;
 
@@ -208,6 +215,12 @@ public class MecanicaVarrerCasa : MonoBehaviour
         AtualizarSujeiras(delta);
         AtualizarGeracao(delta);
         AtualizarVassouraEEsfregadas();
+
+        DefinirSomVarrendo(
+        jogando &&
+        varrendoSujeiraNesteFrame &&
+        alvoEmLimpeza != null
+    );
     }
 
     private void AtualizarGeracao(float delta)
@@ -519,6 +532,8 @@ public class MecanicaVarrerCasa : MonoBehaviour
             alvoEmLimpeza = sujeiraAtingida;
         }
 
+        varrendoSujeiraNesteFrame = true;
+
         if (deslocamentoEsfregada.sqrMagnitude > 1f &&
             Vector2.Dot(deslocamentoEsfregada.normalized, movimentoMouse.normalized) < -0.35f)
         {
@@ -622,6 +637,12 @@ public class MecanicaVarrerCasa : MonoBehaviour
         {
             jogando = false;
 
+            if (progressoGanho >= 100f)
+            {
+                jogando = false;
+                DefinirSomVarrendo(false);
+            }
+
             bool registrado = CooldownMinigames.TentarRegistrarVitoria(TipoMinigame.VarrerCasa, minutosCooldown);
 
             if (!registrado)
@@ -716,5 +737,26 @@ public class MecanicaVarrerCasa : MonoBehaviour
 
         Cursor.visible = visibilidadeCursorSistemaOriginal;
         estadoOriginalRegistrado = false;
+    }
+
+    private void DefinirSomVarrendo(bool tocar)
+    {
+        if (audioSource == null)
+            return;
+
+        if (!tocar || somVarrendo == null)
+        {
+            if (audioSource.isPlaying)
+                audioSource.Stop();
+
+            return;
+        }
+
+        if (!audioSource.isPlaying)
+        {
+            audioSource.clip = somVarrendo;
+            audioSource.loop = true;
+            audioSource.Play();
+        }
     }
 }

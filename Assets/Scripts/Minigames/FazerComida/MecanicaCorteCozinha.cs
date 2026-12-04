@@ -47,6 +47,10 @@ public class MecanicaCorteCozinha : MonoBehaviour
     [Header("Ingredientes da Receita")]
     [SerializeField] private Ingrediente[] ingredientes;
 
+    [Header("Sons do Minigame")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somCorte;
+
     private InterfaceCozinha interfaceCozinha;
 
     private int indiceAtual;
@@ -251,6 +255,11 @@ public class MecanicaCorteCozinha : MonoBehaviour
                 ponto.gameObject.SetActive(false);
 
                 cortesRealizados++;
+
+                if (audioSource != null && somCorte != null)
+                {
+                    audioSource.PlayOneShot(somCorte);
+                }
 
                 if (cortesRealizados >= atual.pontosCorte.Length)
                 {
