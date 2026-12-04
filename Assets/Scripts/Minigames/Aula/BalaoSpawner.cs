@@ -14,6 +14,9 @@ public class BalaoSpawner : MonoBehaviour
     [SerializeField] private string dialogoChegadaFaculdade = "1_segunda_faculadade";
     [SerializeField] private string dialogoChegadaFaculdadeDia2 = "2_terca_faculdade";
 
+    [Header("Tutorial da primeira aula")]
+    [SerializeField] private TutorialPanel tutorialAula;
+
     public GameObject prefabBalao;
 
     public static BalaoSpawner instance;
@@ -37,6 +40,8 @@ public class BalaoSpawner : MonoBehaviour
     private bool aulaIniciada;
     private bool aguardandoDialogoChegada;
     private bool tempoEstavaAtivo;
+    private bool aguardandoTutorial;
+    private bool tempoEstavaAtivoAntesDoTutorial;
 
     public bool aulaTerminou;
 
@@ -244,7 +249,7 @@ public class BalaoSpawner : MonoBehaviour
 
         if (string.IsNullOrEmpty(dialogo))
         {
-            IniciarAula(null);
+            MostrarTutorialAntesDaAula(null);
             return;
         }
 
@@ -252,17 +257,75 @@ public class BalaoSpawner : MonoBehaviour
         if (dialogos == null)
         {
             Debug.LogError("DialogueManager não encontrado na sala de aula.", this);
-            IniciarAula(null);
+            MostrarTutorialAntesDaAula(null);
             return;
         }
 
         tempoEstavaAtivo = GameManager.instance.tempo.Ativo;
         aguardandoDialogoChegada = true;
         GameManager.instance.tempo.Pausar();
-        dialogos.StartDialogue(dialogo, IniciarAula);
+        dialogos.StartDialogue(dialogo, MostrarTutorialAntesDaAula);
 
         if (!dialogos.IsDialogueActive())
+            MostrarTutorialAntesDaAula(null);
+    }
+
+    private void MostrarTutorialAntesDaAula(string resultado)
+    {
+        if (this == null || aulaIniciada || aguardandoTutorial)
+            return;
+
+        RestaurarTempoAposDialogo();
+
+        if (tutorialAula == null)
+        {
+            foreach (GameObject raiz in gameObject.scene.GetRootGameObjects())
+            {
+                foreach (TutorialPanel candidato in raiz.GetComponentsInChildren<TutorialPanel>(true))
+                {
+                    if (candidato.name == "TutorialSalaDeAula")
+                    {
+                        tutorialAula = candidato;
+                        break;
+                    }
+                }
+                if (tutorialAula != null)
+                    break;
+            }
+        }
+
+        if (tutorialAula == null)
+        {
+            Debug.LogWarning("Tutorial da sala de aula não encontrado. A aula começará sem o tutorial.", this);
             IniciarAula(null);
+            return;
+        }
+
+        tempoEstavaAtivoAntesDoTutorial = GameManager.instance.tempo.Ativo;
+        aguardandoTutorial = true;
+        tutorialAula.aoFinalizar.AddListener(AoFinalizarTutorial);
+        tutorialAula.Mostrar();
+    }
+
+    private void AoFinalizarTutorial()
+    {
+        if (!aguardandoTutorial || this == null)
+            return;
+
+        tutorialAula.aoFinalizar.RemoveListener(AoFinalizarTutorial);
+        StartCoroutine(AguardarFimTutorial());
+    }
+
+    private IEnumerator AguardarFimTutorial()
+    {
+        while (TutorialPanel.Bloqueando)
+            yield return null;
+
+        aguardandoTutorial = false;
+        if (!tempoEstavaAtivoAntesDoTutorial && GameManager.instance != null)
+            GameManager.instance.tempo.Pausar();
+
+        IniciarAula(null);
     }
 
     private void IniciarAula(string resultado)
@@ -289,6 +352,17 @@ public class BalaoSpawner : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (tutorialAula != null)
+            tutorialAula.aoFinalizar.RemoveListener(AoFinalizarTutorial);
+
+        if (aguardandoTutorial && GameManager.instance != null)
+        {
+            if (tempoEstavaAtivoAntesDoTutorial)
+                GameManager.instance.tempo.Retomar();
+            else
+                GameManager.instance.tempo.Pausar();
+        }
+
         RestaurarTempoAposDialogo();
     }
 
