@@ -1667,10 +1667,6 @@ MonoBehaviour:
     m_Y: 145
     m_Width: 23
     m_Height: 7
-  - m_X: 90
-    m_Y: 193
-    m_Width: 934
-    m_Height: 831
   - m_X: 83
     m_Y: 193
     m_Width: 941

@@ -8,6 +8,15 @@ public class NecessidadeController : MonoBehaviour
     [SerializeField] private string objeto;
     [SerializeField] private string necessidade;
 
+    private bool barraInicializada;
+    private float velocidadeBarra;
+
+    private void OnEnable()
+    {
+        barraInicializada = false;
+        velocidadeBarra = 0f;
+    }
+
     //Códigos de cores para as barras:
     private string verde = "#66C67D";
     private string amarelo = "#EDB144";
@@ -28,8 +37,23 @@ public class NecessidadeController : MonoBehaviour
         if (!valor.HasValue)
             return;
 
-        int valorNecessidade = valor.Value;
-        necessidadeUIBar.fillAmount = TamanhoBarra(valorNecessidade);
+        float valorNecessidade = valor.Value;
+        bool barraAnsiedade = objeto == "Robin" && necessidade == "ansiedade";
+        if (barraAnsiedade && RitmoSpawner.TentarObterAnsiedadeVisual(out float previaAnsiedade))
+            valorNecessidade = previaAnsiedade;
+
+        float preenchimento = Mathf.Clamp01(TamanhoBarra(valorNecessidade));
+        if (barraAnsiedade && barraInicializada && Time.unscaledDeltaTime > 0f)
+        {
+            necessidadeUIBar.fillAmount = Mathf.SmoothDamp(necessidadeUIBar.fillAmount,
+                preenchimento, ref velocidadeBarra, 0.12f, Mathf.Infinity, Time.unscaledDeltaTime);
+        }
+        else
+        {
+            necessidadeUIBar.fillAmount = preenchimento;
+        }
+
+        barraInicializada = true;
         necessidadeUIBar.color = CorBarra(valorNecessidade);
     }
 
@@ -50,7 +74,7 @@ public class NecessidadeController : MonoBehaviour
     }
 
     //Calcular a porcentagem do tamanho da barra
-    float TamanhoBarra(int valorNecessidade)
+    float TamanhoBarra(float valorNecessidade)
     {
         float porcentagem;
 
@@ -67,7 +91,7 @@ public class NecessidadeController : MonoBehaviour
     }
 
     //Mudar a cor da barra dependendo do status
-    Color CorBarra(int valorNecessidade)
+    Color CorBarra(float valorNecessidade)
     {
         string corHex;
 

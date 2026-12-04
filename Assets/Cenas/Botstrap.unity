@@ -4521,7 +4521,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: 0.000030517578}
+  m_AnchoredPosition: {x: 0, y: 0.000030517578}
   m_SizeDelta: {x: 0.00012207031, y: -0.07281494}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &988472452
@@ -4980,6 +4980,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 14997627, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 572597942, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
@@ -4999,6 +5003,10 @@ PrefabInstance:
     - target: {fileID: 1144181632, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
       propertyPath: m_LocalScale.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1501448270, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
+      propertyPath: pontosParaVencer
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 14642965648496408, guid: c4ccaf9efd7c4596b8c6f62172aeebbb, type: 3}
       propertyPath: m_sharedMaterial
@@ -6236,7 +6244,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -17.273773, y: 14.590942}
+  m_AnchoredPosition: {x: -17.273804, y: 14.590942}
   m_SizeDelta: {x: 0.00012207031, y: -0.07287598}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &1570475172
@@ -6830,14 +6838,14 @@ MonoBehaviour:
   higieneRobin: 6
   diversaoRobin: 7
   energiaRobin: 8
-  ansiedadeRobin: 6
+  ansiedadeRobin: 9
   progressoRobin: 0
   sujeiraCasa: 5
   aguaPlanta: 6
   saciedadeCafe: 5
   atencaoCafe: 5
   cafeLocked: 0
-  escalaDeTempo: 0.2
+  escalaDeTempo: 0.5
   tempoAtivo: 1
   ansiedadeAceleraTempo: 1
   totalMinutosDoJogo: 360

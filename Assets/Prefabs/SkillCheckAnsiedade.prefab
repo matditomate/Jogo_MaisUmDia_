@@ -90,6 +90,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8630c548cc668f547bea185e3057fccf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoInterativo
+  permitirDuranteMinigame: 1
   acaoAoClicar:
     m_PersistentCalls:
       m_Calls:
