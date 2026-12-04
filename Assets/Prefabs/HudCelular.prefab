@@ -218,7 +218,7 @@ MonoBehaviour:
   m_text: Doomgram
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 83bd9e00d7016f14aaa87e0db3446e5b, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: -2029041130725539534, guid: 83bd9e00d7016f14aaa87e0db3446e5b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -492,7 +492,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 83bd9e00d7016f14aaa87e0db3446e5b, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: -2029041130725539534, guid: 83bd9e00d7016f14aaa87e0db3446e5b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2145,6 +2145,12 @@ MonoBehaviour:
   scriptCel: {fileID: 5757887456041477877}
   celUsando: 0
   background: {fileID: 0}
+  bloqueioCelular: {fileID: 0}
+  iconeBlocoDeNotas: {fileID: 0}
+  painelBlocoDeNotas: {fileID: 0}
+  duracaoAbrirCelular: 0.55
+  pausaEntreAcoes: 0.35
+  duracaoAbrirApp: 0.28
 --- !u!114 &3474960684665815063
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -403,8 +403,8 @@ Transform:
   m_GameObject: {fileID: 42062253}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.4464, y: -1.2234, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalPosition: {x: -1.4464, y: -1.077, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -447,7 +447,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.96, y: 3.2}
+    oldSize: {x: 0.5, y: 1.46}
     newSize: {x: 0.96, y: 3.2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -6605,7 +6605,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6146302144900783746, guid: 1375f4872cefd4445804b25ce6cba667, type: 3}
       propertyPath: m_NormalizedViewPortRect.y
-      value: 0.0015360983
+      value: 0.0022727272
       objectReference: {fileID: 0}
     - target: {fileID: 6146302144900783746, guid: 1375f4872cefd4445804b25ce6cba667, type: 3}
       propertyPath: m_NormalizedViewPortRect.width
@@ -6613,7 +6613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6146302144900783746, guid: 1375f4872cefd4445804b25ce6cba667, type: 3}
       propertyPath: m_NormalizedViewPortRect.height
-      value: 0.99640757
+      value: 0.99641144
       objectReference: {fileID: 0}
     - target: {fileID: 6882219133264721193, guid: 1375f4872cefd4445804b25ce6cba667, type: 3}
       propertyPath: m_LocalScale.x
@@ -9738,6 +9738,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17fd260d5286de84bab8422ec265174b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogoChegouCasa
+  dialogoChegada: 1_segunda_casa_tarde
+  dialogoAcordouCedo: 1_segunda_apos_comer_cedo
+  dialogoAcordouAtrasado: 1_segunda_apos_comer_atrasado
+  dialogoEscolhaAlmoco: 1_segunda_escolha_almoco
+  dialogoBlocoDeNotasAtrasado: 1_segunda_todo_atrasado
+  dialogoChegadaTerca: 2_terca_casa_tarde
+  dialogoChegadaTercaRota2: 2_terca_casa_tarde_rota_2
 --- !u!114 &1498837709
 MonoBehaviour:
   m_ObjectHideFlags: 0

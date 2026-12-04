@@ -26,6 +26,7 @@ public class MecanicaVarrerCasa : MonoBehaviour
     [SerializeField] private Sprite vassouraEsquerda;
     [SerializeField] private Sprite vassouraDireita;
     [SerializeField, Range(0.10f, 0.60f)] private float alturaVassouraProporcional = 0.42f;
+    [SerializeField] private float multiplicadorTamanhoVassoura = 1.5f;
     [SerializeField] private GameObject cursorPersonalizadoDoJogo;
 
     [Header("Dificuldade planejada")]
@@ -346,7 +347,7 @@ public class MecanicaVarrerCasa : MonoBehaviour
         cursorRetangulo.anchorMax = new Vector2(0.5f, 0.5f);
         cursorRetangulo.pivot = new Vector2(0.5f, 0.5f);
 
-        float altura = area.rect.height * alturaVassouraProporcional;
+        float altura = area.rect.height * alturaVassouraProporcional * multiplicadorTamanhoVassoura;
         float razao = vassouraCentro.rect.width / vassouraCentro.rect.height;
         if (vassouraEsquerda != null)
             razao = Mathf.Max(razao, vassouraEsquerda.rect.width / vassouraEsquerda.rect.height);
