@@ -37,6 +37,12 @@ public class TransicaoMindfulness : MonoBehaviour
         if (!Application.isPlaying)
             return;
 
+        if (BloqueioInteracoesMinigame.AnsiedadeEmAndamento)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
         iniciou = false;
         aguardandoTutorial = false;
         painelInicialLiberado = false;
@@ -61,6 +67,9 @@ public class TransicaoMindfulness : MonoBehaviour
 
     public void AbrirTutorial()
     {
+        if (BloqueioInteracoesMinigame.AnsiedadeEmAndamento)
+            return;
+
         if (!Application.isPlaying ||
             aguardandoTutorial ||
             painelInicialLiberado ||
@@ -232,6 +241,9 @@ public class TransicaoMindfulness : MonoBehaviour
 
     public void Iniciar()
     {
+        if (BloqueioInteracoesMinigame.AnsiedadeEmAndamento)
+            return;
+
         if (!painelInicialLiberado)
             return;
 
@@ -330,6 +342,9 @@ public class TransicaoMindfulness : MonoBehaviour
 
     private void OnDisable()
     {
+        if (canvasTutorial != null)
+            canvasTutorial.SetActive(false);
+
         StopAllCoroutines();
 
         if (tutorial != null)

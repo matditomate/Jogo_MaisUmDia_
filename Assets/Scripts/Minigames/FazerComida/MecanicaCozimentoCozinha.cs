@@ -41,9 +41,18 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
     private bool configurado;
     private int ingredientesProntos;
     private bool partidaEncerrada;
+    [Header("Sons do Minigame")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somGanhou;
+    [SerializeField] private AudioClip somPerdeu;
+
+    [Header("Som de Cozimento")]
+    [SerializeField] private AudioSource audioSourceCozimento;
+    [SerializeField] private AudioClip somCozimento;
 
     private void OnEnable()
     {
+        PararSomCozimento();
         ingredientesProntos = 0;
         partidaEncerrada = false;
 
@@ -67,6 +76,13 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
         AtualizarProgresso();
     }
 
+    private void OnDisable()
+    {
+        if (audioSource != null)
+            audioSource.Stop();
+        PararSomCozimento();
+    }
+
     private bool BocaValida(BocaFogao boca)
     {
         return boca != null &&
@@ -80,6 +96,11 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
             partidaEncerrada ||
             !interfaceCozinha.PartidaEmAndamento)
         {
+            if (audioSourceCozimento != null &&
+            audioSourceCozimento.isPlaying)
+            {
+                PararSomCozimento();
+            }
             return;
         }
 
@@ -125,6 +146,8 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
 
             boca.frigideira.sprite = enviado.cru;
 
+            AtualizarSomCozimento();
+
             Debug.Log("[COZINHA] Cozinhando: " + enviado.nome);
 
             return;
@@ -140,6 +163,8 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
                 boca.ingrediente.nome + " retirado no ponto!");
 
             ResetarBoca(boca);
+
+            AtualizarSomCozimento();
 
             ingredientesProntos++;
 
@@ -252,9 +277,20 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
             return;
 
         partidaEncerrada = true;
+        PararSomCozimento();
 
         if (venceu)
         {
+            if (GameManager.instance != null)
+            {
+                GameManager.instance.statusRobin.AlterarSaciedade(3);
+                GameManager.instance.statusRobin.AlterarEnergia(2);
+                GameManager.instance.statusRobin.AlterarProgresso(1);
+            }
+            if (audioSource != null && somGanhou != null)
+            {
+                audioSource.PlayOneShot(somGanhou);
+            }
             bool registrado =
                 CooldownMinigames.TentarRegistrarVitoria(
                     TipoMinigame.Cozinhar,
@@ -283,10 +319,66 @@ public class MecanicaCozimentoCozinha : MonoBehaviour
                 new Color32(237, 85, 85, 255);
 
             Debug.Log("[COZINHA] DERROTA!");
+            if (GameManager.instance != null)
+            {
+                GameManager.instance.statusRobin.AlterarEnergia(-1);
+            }
+            if (audioSource != null && somPerdeu != null)
+            {
+                audioSource.PlayOneShot(somPerdeu);
+            }
         }
 
         interfaceCozinha.MostrarResultado(venceu);
     }
+
+
+    private void AtualizarSomCozimento()
+    {
+        if (audioSourceCozimento == null ||
+            somCozimento == null)
+        {
+            return;
+        }
+
+        // Verifica se pelo menos uma frigideira
+        // possui um alimento cozinhando
+        bool temAlimentoCozinhando =
+            (boca1 != null &&
+            boca1.cozinhando &&
+            !boca1.queimado) ||
+
+            (boca2 != null &&
+            boca2.cozinhando &&
+            !boca2.queimado);
+
+        if (temAlimentoCozinhando &&
+            !partidaEncerrada &&
+            interfaceCozinha != null &&
+            interfaceCozinha.PartidaEmAndamento)
+        {
+            // Evita reiniciar o áudio caso já esteja tocando
+            if (!audioSourceCozimento.isPlaying)
+            {
+                audioSourceCozimento.clip = somCozimento;
+                audioSourceCozimento.loop = true;
+                audioSourceCozimento.Play();
+            }
+        }
+        else
+        {
+            PararSomCozimento();
+        }
+    }
+
+    private void PararSomCozimento()
+    {
+        if (audioSourceCozimento != null)
+        {
+            audioSourceCozimento.Stop();
+        }
+    }
+
 
     private void ResetarBoca(BocaFogao boca)
     {

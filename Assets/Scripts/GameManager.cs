@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
+    public const int LIMIAR_EFEITO_ANSIEDADE = 7;
+    public const int LIMIAR_CRISE_ANSIEDADE = 10;
+
     private const int STATUS_MIN = 0;
     private const int STATUS_MAX = 10;
     private const int MINUTOS_POR_DIA = 1440;
@@ -338,16 +341,14 @@ public class GameManager : MonoBehaviour
             Debug.Log($"Energia de Robin: {d.energiaRobin}");
         }
 
-        // Atenção: ansiedade é a exceção (0 = calma, 10 = crise)
+        // Ansiedade: animações em 7; crise e minigame em 10.
         public void AlterarAnsiedade(int valor)
         {
-            bool estavaEmCrise = d.ansiedadeRobin == STATUS_MAX;
             d.ansiedadeRobin = Limitar(d.ansiedadeRobin, valor);
             Debug.Log($"Ansiedade de Robin: {d.ansiedadeRobin}");
 
-            bool emCrise = d.ansiedadeRobin == STATUS_MAX;
             if (HudManager.instance != null)
-                HudManager.instance.AtualizarAnsiedade(emCrise, estavaEmCrise && !emCrise);
+                HudManager.instance.AtualizarAnsiedade();
         }
 
         public void AlterarProgresso(int valor)

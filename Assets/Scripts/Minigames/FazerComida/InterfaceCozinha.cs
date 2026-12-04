@@ -188,8 +188,9 @@ public class InterfaceCozinha : MonoBehaviour
 
         if (venceu)
             painelVitoria.transform.SetAsLastSibling();
-        else
+        else{
             painelDerrota.transform.SetAsLastSibling();
+        }
     }
 
     public void TentarNovamente()

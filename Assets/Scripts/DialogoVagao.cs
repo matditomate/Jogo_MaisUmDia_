@@ -38,7 +38,7 @@ public class DialogoVagao : MonoBehaviour
     
     private void Update()
     {
-        if (jaTeveMinigame && DataManager.instance.ansiedadeRobin < 10)
+        if (jaTeveMinigame && DataManager.instance.ansiedadeRobin < GameManager.LIMIAR_CRISE_ANSIEDADE)
             PosMinigame();
     }
 
@@ -49,9 +49,9 @@ public class DialogoVagao : MonoBehaviour
 
         int dia = GameManager.instance.tempo.Dia;
         int aumentoAnsiedade = dia == 1 ? 10 : dia == 2 ? 1 : 0;
-        bool vaiEntrarEmCrise = DataManager.instance.ansiedadeRobin + aumentoAnsiedade >= 10;
+        bool vaiExibirEfeito = DataManager.instance.ansiedadeRobin + aumentoAnsiedade >= GameManager.LIMIAR_EFEITO_ANSIEDADE;
 
-        if (vaiEntrarEmCrise &&
+        if (vaiExibirEfeito &&
             (HudManager.instance == null || !HudManager.instance.ProntoParaAnsiedade))
         {
             if (hudGlobalPrefab == null || !hudGlobalPrefab.ProntoParaAnsiedade)

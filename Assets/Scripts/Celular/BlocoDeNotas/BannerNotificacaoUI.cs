@@ -104,6 +104,9 @@ public class BannerNotificacaoUI : MonoBehaviour
 
     public void AbrirBlocoDeNotas()
     {
+        if (BloqueioInteracoesMinigame.AnsiedadeEmAndamento)
+            return;
+
         EsconderBannerImediatamente();
 
         if (objetoCelular != null) objetoCelular.SetActive(true);
