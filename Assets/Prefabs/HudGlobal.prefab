@@ -291,6 +291,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1501448269}
   - component: {fileID: 1501448270}
+  - component: {fileID: 1501448271}
   m_Layer: 19
   m_Name: MinigameAnsiedade
   m_TagString: Untagged
@@ -333,6 +334,18 @@ MonoBehaviour:
   painelArea: {fileID: 1794228272}
   tempoEntreBolas: 2
   pontosParaVencer: 30
+--- !u!114 &1501448271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501448268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3848955841aa4c04cbfd96e25066b2c7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueioInteracoesMinigame
 --- !u!1001 &2144216660
 PrefabInstance:
   m_ObjectHideFlags: 0

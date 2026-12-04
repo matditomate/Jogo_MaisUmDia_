@@ -27,17 +27,26 @@ public class HudManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void AtualizarAnsiedade(bool emCrise, bool saiuDaCrise)
+    private void Start()
     {
-        if ((!emCrise && !saiuDaCrise) || !ProntoParaAnsiedade)
+        AtualizarAnsiedade();
+    }
+
+    public void AtualizarAnsiedade()
+    {
+        if (!ProntoParaAnsiedade || DataManager.instance == null)
             return;
 
-        if (emCrise)
+        bool exibirEfeito = DataManager.instance.ansiedadeRobin >= GameManager.LIMIAR_EFEITO_ANSIEDADE;
+        if (!exibirEfeito && !efeitoAnsiedade.activeSelf)
+            return;
+
+        if (exibirEfeito)
             efeitoAnsiedade.SetActive(true);
 
         animacaoAnsiedade.AtualizarEstadoAnsiedade();
 
-        if (saiuDaCrise)
+        if (!exibirEfeito)
             efeitoAnsiedade.SetActive(false);
     }
 }

@@ -4,7 +4,7 @@ public class AnsiedadeAnim : MonoBehaviour
 {
     private Animator anim;
     [SerializeField] private AudioClip somAnsiedade;
-    private bool emLooping = false;
+    private bool emCrise = false;
     public GameObject minigame;
     public GameObject celular;
 
@@ -20,35 +20,38 @@ public class AnsiedadeAnim : MonoBehaviour
         {
             anim = GetComponent<Animator>();
         }
-        if (DataManager.instance.ansiedadeRobin == 10)
+
+        int ansiedade = DataManager.instance.ansiedadeRobin;
+        anim.SetBool("emAtaque", ansiedade >= GameManager.LIMIAR_EFEITO_ANSIEDADE);
+
+        bool criseAtual = ansiedade >= GameManager.LIMIAR_CRISE_ANSIEDADE;
+        // Fecha o celular antes de reservar a crise, liberando seu bloqueio
+        // sem desativar permanentemente o objeto que o controla.
+        if (criseAtual && !emCrise && celular != null)
+            celular.SetActive(false);
+
+        if (minigame != null && minigame.activeSelf != criseAtual)
+            minigame.SetActive(criseAtual);
+
+        // O minigame e o celular respondem somente à mudança do estado de crise.
+        if (criseAtual == emCrise)
+            return;
+
+        emCrise = criseAtual;
+        if (emCrise)
         {
-            if (!emLooping)
+            if (somAnsiedade != null)
             {
-                emLooping = true;
-                anim.SetBool("emAtaque", true);
-                if (somAnsiedade != null && emLooping)
-                {
-                    	GameManager.instance.som.TocarLooping(somAnsiedade);
-                }
+                GameManager.instance.som.TocarLooping(somAnsiedade);
             }
-
-            minigame.SetActive(true);
-            if (celular != null)
-                celular.SetActive(false);
-
         }
         else
         {
-            if (emLooping)
+            if (somAnsiedade != null)
             {
-                emLooping = false;
-                if (somAnsiedade != null)
-                {
-                    	GameManager.instance.som.PararLooping();
-                }
-                anim.SetBool("emAtaque", false);
+                GameManager.instance.som.PararLooping();
             }
-            minigame.SetActive(false);
+
             if (celular != null)
                 celular.SetActive(true);
         }

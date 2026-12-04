@@ -8,6 +8,9 @@ public class BloqueioInteracoesMinigame : MonoBehaviour
 
     public static bool HaMinigameAberto => minigameAtual != null;
 
+    public static bool AnsiedadeEmAndamento =>
+        minigameAtual != null && minigameAtual.GetComponent<RitmoSpawner>() != null;
+
     public static string NomeMinigameAtual =>
         minigameAtual != null ? minigameAtual.gameObject.name : "Nenhum";
 
@@ -28,6 +31,9 @@ public class BloqueioInteracoesMinigame : MonoBehaviour
         GameObject canvas,
         TipoMinigame tipoMinigame)
     {
+        if (AnsiedadeEmAndamento)
+            return false;
+
         if (!RotinaRobin.PodeIniciarMinigame())
         {
             RotinaRobin.MostrarRecusaCompromisso();
@@ -131,16 +137,41 @@ public class BloqueioInteracoesMinigame : MonoBehaviour
             return;
         }
 
+        bool ansiedade = GetComponent<RitmoSpawner>() != null;
         if (minigameAtual != null && minigameAtual != this)
         {
-            Debug.LogWarning("[MINIGAME] Abertura impedida: "
-                             + gameObject.name);
+            if (!ansiedade)
+            {
+                Debug.LogWarning("[MINIGAME] Abertura impedida: "
+                                 + gameObject.name);
 
-            gameObject.SetActive(false);
-            return;
+                gameObject.SetActive(false);
+                return;
+            }
+
+            BloqueioInteracoesMinigame anterior = minigameAtual;
+            // Reserva a crise antes de fechar o outro jogo, para que o OnDisable
+            // anterior não libere o bloqueio que agora pertence à ansiedade.
+            minigameAtual = this;
+            anterior.gameObject.SetActive(false);
         }
 
         minigameAtual = this;
+
+        if (ansiedade)
+        {
+            // Mindfulness usa uma tela independente do celular e não reserva
+            // o bloqueio global; fecha também essa atividade durante a crise.
+            foreach (TransicaoMindfulness mindfulness in
+                FindObjectsByType<TransicaoMindfulness>(FindObjectsSortMode.None))
+            {
+                mindfulness.gameObject.SetActive(false);
+            }
+
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
+
         CameraPanLateral.minigameAtivo = true;
 
         Debug.Log("[MINIGAME] Aberto: " + gameObject.name);
