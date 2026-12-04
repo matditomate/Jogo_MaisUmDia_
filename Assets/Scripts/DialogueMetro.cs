@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class DialogueMetro : MonoBehaviour
 {
@@ -74,13 +73,13 @@ public class DialogueMetro : MonoBehaviour
             return;
         }
 
-        SceneManager.LoadScene(cenaDestino);
+        FadeManager.TrocarCena(cenaDestino);
     }
 
     public static void IrAoMetroAtrasado(string cenaEstacao)
     {
         chegouAtrasado = true;
-        SceneManager.LoadScene(cenaEstacao);
+        FadeManager.TrocarCena(cenaEstacao);
     }
 
     public static void VoltarParaCasa(string cenaEstacao)
@@ -92,6 +91,6 @@ public class DialogueMetro : MonoBehaviour
         }
 
         voltouParaCasa = true;
-        SceneManager.LoadScene(cenaEstacao);
+        FadeManager.TrocarCena(cenaEstacao);
     }
 }

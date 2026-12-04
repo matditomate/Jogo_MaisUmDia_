@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class DialogoVagao : MonoBehaviour
 {
@@ -81,7 +80,7 @@ public class DialogoVagao : MonoBehaviour
             return;
         }
 
-        SceneManager.LoadScene(cenaEstacao);
+        FadeManager.TrocarCena(cenaEstacao);
     }
     
 }
