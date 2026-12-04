@@ -92,6 +92,7 @@ public class DataManager : MonoBehaviour
 
     public bool dialogoManhaQuartoConcluido;
     public bool adiouDespertadorNoPrimeiroDia;
+    public bool tercaDespedidaKaiRota2;
     public int diaSemFaculdade;
 
     [Header("QUINTA - Eventos da história")]

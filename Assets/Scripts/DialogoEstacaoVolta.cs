@@ -17,6 +17,7 @@ public class DialogoEstacaoVolta : MonoBehaviour
 
     private bool retornoDaAula;
     private bool jaTrocouCena;
+    private bool efeitoEstagioAplicado;
 
     private void Start()
     {
@@ -48,12 +49,35 @@ public class DialogoEstacaoVolta : MonoBehaviour
 
         if (!string.IsNullOrEmpty(dialogo))
         {
-            DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo);
+            DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo,
+                retornoDaAula && dia == 2 ? AoEscolherAlmocoTerca : null);
         }
         else
         {
             AoTerminarDialogo(null);
         }
+    }
+
+    private void AoEscolherAlmocoTerca(string resultado)
+    {
+        if (efeitoEstagioAplicado)
+            return;
+
+        switch (resultado)
+        {
+            case "estagio_pensamento_negativo":
+            case "estagio_pensamento_sem_valor":
+                GameManager.instance.statusRobin.AlterarAnsiedade(1);
+                GameManager.instance.statusRobin.AlterarProgresso(-1);
+                break;
+            case "estagio_pensamento_positivo":
+                GameManager.instance.statusRobin.AlterarProgresso(1);
+                break;
+            default:
+                return;
+        }
+
+        efeitoEstagioAplicado = true;
     }
 
     private void AoTerminarDialogo(string resultado)
@@ -69,6 +93,9 @@ public class DialogoEstacaoVolta : MonoBehaviour
         }
 
         jaTrocouCena = true;
+
+        if (retornoDaAula && GameManager.instance.tempo.Dia == 2)
+            DataManager.instance.tercaDespedidaKaiRota2 = resultado == "terca_kai_rota_2";
 
         if (retornoDaAula)
             DialogueMetro.VoltarParaCasa(cenaDestino);

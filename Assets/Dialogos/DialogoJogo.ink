@@ -1,4 +1,3 @@
-```ink
 // Chamadas a cada knot devem ser feitas pelo DialogueManager/Unity.
 // #panel:dialogue  -> balão de diálogo
 // #panel:thought   -> pensamento
@@ -18,7 +17,7 @@ Seu apartamento está sempre uma zona, quando foi a última vez que elu tomou um
 Amor, você vai realmente deixar sua irmã falar assim de nosso filho? #panel:dialogue #speaker:MaeNormal
 Mas ela não está completamente errada, está? Você sabe tão bem quanto eu que Robin não está se esforçando para melhorar... #panel:dialogue #speaker:PaiNormal
 Isso mesmo! Aposto que ele passa o dia enfurnado no quarto naquele apartamento que vocês deram para ele! #panel:dialogue #speaker:Tia
-Passar o dia na cama e não cuidar de si não é se esforçar! Ele só está fazendo drama para chamar a atenção de vocês! Igual aquela vez que ele tentou se- #panel:dialogue #speaker:Tia
+Passar o dia na cama e não cuidar de si não é se esforçar! Ele só está fazendo drama para chamar a atenção de vocês! Igual àquela vez que ele tentou se- #panel:dialogue #speaker:Tia
 Já chega! Você não sabe de nada de Robin! Se você não tem nada de útil para dizer, saia da minha casa! #panel:dialogue #speaker:MaeNormal
 Eles estão falando de mim #panel:thought
 Querida, ela está certa... Eu não sinto que Robin esteja se esforçando... ele está cada dia pior... #panel:dialogue #speaker:PaiNormal
@@ -34,6 +33,7 @@ Argh... o alarme tá tocando... #panel:dialogue #speaker:RobinBravo
 Eu deveria me levantar... mas só mais 5 minutos não vai matar ninguém... #panel:dialogue #speaker:RobinNormal
 Eu demorei pra pegar no sono essa noite... e ainda teve esse sonho de novo... #panel:dialogue #speaker:RobinNormal
 Será que eu realmente estou tentando o meu melhor...? #panel:dialogue #speaker:RobinNormal
+Às vezes sinto que a vida não tem sentido... #panel:dialogue #speaker:RobinNormal
 
 + [Desligar o despertador e se levantar da cama.]
     ~ resultado_dialogo = "despertador_levantar"
@@ -60,7 +60,7 @@ Eu deveria me levantar... mas só mais 5 minutos não vai matar ninguém... #pan
 === rota_1_manha ===
 
 // Robin se levanta da cama e abre a cortina do quarto.
-Ah, mais um dia... #panel:thought
+Ah... Mais um dia... #panel:thought
 Vamos lá, Robin! Você só precisa se levantar, fazer suas necessidades básicas e ir para a faculdade... #panel:thought
 Basicamente só sobreviver... Não é tão difícil assim, certo? #panel:thought
 Depois de escutar aquela conversa, eu acabei instalando um aplicativo de tarefas para me organizar melhor... #panel:thought
@@ -90,7 +90,7 @@ Minhas aulas só começam às 09:00... eu preciso sair às 08:30 para encontrar 
 === rota_2_atrasado ===
 
 // Robin acorda atrasado para a aula, sem tempo para fazer nada além de se trocar.
-Merda! Eu estou atrasado! Isso definitivamente foi mais do que 5 minutos... #panel:dialogue #speaker:RobinBravo
+Merda! Isso definitivamente foi mais do que 5 minutos... Eu esqueci de ativar um alarme antes de voltar a dormir... #panel:dialogue #speaker:RobinBravo
 Eu preciso me levantar... #panel:dialogue #speaker:RobinNormal
 
 // A Unity inicia o preparo para a faculdade correspondente ao dia.
@@ -100,7 +100,7 @@ Eu preciso me levantar... #panel:dialogue #speaker:RobinNormal
 
 Não é como se eu quisesse ir para a faculdade... #panel:dialogue #speaker:RobinNormal
 Ainda assim, eu preciso ir... é só colocar um sorriso no rosto... só isso... #panel:dialogue #speaker:RobinNormal
-Eu deveria me trocar... #panel:dialogue #speaker:RobinNormal
+Eu preciso trocar de roupa... #panel:dialogue #speaker:RobinNormal
 
 -> depois_arrumado
 
@@ -108,8 +108,13 @@ Eu deveria me trocar... #panel:dialogue #speaker:RobinNormal
 
 É só mais um dia... é só a faculdade... vai ficar tudo bem... #panel:dialogue #speaker:RobinNormal
 Mas vai ter tanta gente lá... e eu ainda preciso pegar o metrô agora de manhã... vai estar lotado... #panel:dialogue #speaker:RobinNormal
-Se acalma, Robin... vai ficar tudo bem... é só colocar um sorriso no rosto e agir como sempre... #panel:dialogue #speaker:RobinNormal
-E você vai encontrar a Soleil no metrô, você não vai estar sozinho... #panel:dialogue #speaker:RobinNormal
+Se acalma, Robin... vai ficar tudo bem... é só colocar um sorriso no rosto e agir como sempre... e você vai encontrar a Soleil no metrô, não vai estar sozinho... #panel:dialogue #speaker:RobinNormal
+
+-> END
+
+=== recusa_compromisso ===
+
+Eu não tenho tempo para isso agora, preciso ir encontrar a Soleil. #panel:thought
 
 -> END
 
@@ -128,14 +133,14 @@ Eu sei, Sol... Você é a melhor amiga de todas... #panel:dialogue #speaker:Robi
 
 === 1_segunda_vagao ===
 
-Tá tudo bem? Só... respira comigo, tá bom...? Igual a gente sempre faz... #panel:dialogue #speaker:SoleilNormal
+Tá tudo bem? Só... respira comigo, tá bom...? Igual a gente sempre faz... #panel:dialogue #speaker:SoleilPreocupada
 
 -> END
 
 === 1_segunda_metro2 ===
 
 Como você tá...? #panel:dialogue #speaker:SoleilNormal
-Eu tô bem... só tinha muita gente lá... mas eu já tô bem, sério. #panel:dialogue #speaker:RobinNormal
+Eu tô bem... só senti que ia entrar em pânico porque tinha muita gente lá e tive dificuldade em respirar... mas eu já tô bem agora, sério. #panel:dialogue #speaker:RobinNormal
 Se você diz... Vamos para a faculdade então! #panel:dialogue #speaker:SoleilNormal
 
 -> END
@@ -253,8 +258,14 @@ O que eu deveria fazer, Café? #panel:dialogue #speaker:RobinNormal
 Miau! #panel:dialogue #speaker:Cafe
 “Ele fala que não está bem, mas ele nem faz nada para melhorar dessa suposta “depressão”, faz? Seu apartamento está sempre uma zona, quando foi a última vez que elu tomou um banho ou comeu alguma coisa?” #panel:thought
 Ah... saco, as palavras da minha tia realmente mexeram com a minha cabeça... #panel:thought
+\*Trrrr\* #panel:thought
+Aff... estou sentindo tremores de novo... parece que estou sempre nervoso... #panel:thought
 Miau? #panel:dialogue #speaker:Cafe
 Você está certo, Café! Eu deveria pelo menos tentar comer algo... Eu não posso deixar minha tia ganhar. #panel:dialogue #speaker:RobinNormal
+
+-> 1_segunda_escolha_almoco
+
+=== 1_segunda_escolha_almoco ===
 
 + [Fazer comida.]
     ~ resultado_dialogo = "almoco_cozinhar"
@@ -281,7 +292,7 @@ Eu poderia ler, desenhar... jogar alguma coisa, assistir à TV... ou tirar um co
 
 === 1_segunda_apos_comer_atrasado ===
 
-// Usar se Robin adiou o despertador. A Unity deve abrir o celular e exigir acesso ao TO DO.
+// Usar se Robin adiou o despertador. A Unity abre o celular e o TO DO antes da explicação.
 Ah! Eu tinha me esquecido! #panel:dialogue #speaker:RobinNormal
 Depois de escutar aquela conversa dos meus pais, eu acabei instalando um aplicativo de tarefas para me organizar melhor... #panel:dialogue #speaker:RobinNormal
 Como eu acordei tarde, sem tempo pra fazer nada de manhã, eu acabei nem me lembrando disso! #panel:dialogue #speaker:RobinNormal
@@ -289,7 +300,7 @@ Eu deveria acessar meu celular para verificar as tarefas que eu anotei para hoje
 // Robin pega seu celular e desbloqueia ele.
 Eu deveria abrir o aplicativo TO DO... #panel:dialogue #speaker:RobinNormal
 
--> 1_segunda_todo_atrasado
+-> END
 
 === 1_segunda_todo_atrasado ===
 
@@ -326,7 +337,13 @@ Ok, ok... hoje é terça... só tem mais 3 dias (além de hoje, mas a gente igno
 Fazer minhas tarefas, ir para a faculdade, almoçar com meus amigos... nada de demais... #panel:dialogue #speaker:RobinNormal
 Pelo menos eu não tive nenhum pesadelo hoje... Não foi a melhor noite de sono, até porque eu nunca consigo dormir direito... #panel:dialogue #speaker:RobinNormal
 Mas definitivamente foi melhor que ontem... Enfim, vamos lá! #panel:dialogue #speaker:RobinNormal
-// Dessa vez não vai ter tutorial, deixar o jogador livre para fazer o que quiser durante a manhã antes do horário da aula, mantendo apenas o tutorial para os minigames que ainda não foram iniciados pela primeira vez.
+// Manhã livre: manter apenas os tutoriais de minigames ainda não iniciados.
+
+-> END
+
+=== 2_terca_hora_faculdade ===
+
+// A Unity chama ao terminar a manhã livre, quando chega o horário de sair.
 Apesar de eu não estar com a mínima vontade, está na hora de ir para a faculdade... #panel:dialogue #speaker:RobinNormal
 
 -> END
@@ -368,7 +385,7 @@ Que bom que você sabe! Agora vamos! #panel:dialogue #speaker:SoleilNormal
 
 === 2_terca_vagao ===
 
-//aumentar ansiedade de Robin em 1 ao entrar no vagão.
+// A Unity aumenta a ansiedade de Robin em 1 ao entrar no vagão.
 O mundo vai acabar amanhã! Os aliens vão invadir a Terra! #panel:dialogue #speaker:HomemParanoico
 Eles vão usar os chips de controle mental que os reptilianos no poder inseriram em nossos corpos com essas vacinas! #panel:dialogue #speaker:HomemParanoico
 Quem dera... #panel:dialogue #speaker:RobinNormal
@@ -380,7 +397,7 @@ Eu preciso desses documentos para ontem! Como assim você só vai conseguir me e
 Eu estou te pedindo isso há um mês! UM MÊS! #panel:dialogue #speaker:MulherIrritada
 Essas conversas motivam tanto a gente a trabalhar, hein? #panel:dialogue #speaker:SoleilNormal
 Nem me fale... encontrar um estágio é tão difícil... #panel:dialogue #speaker:RobinNormal
-Só de pensar em ter que lidar com pessoas assim... #panel:dialogue #speaker:RobinNormal
+Só de pensar em ter que lidar com pessoas assim já me deixa tode agitade... #panel:dialogue #speaker:RobinNormal
 Eu não sei quem é pior... a mulher gritando ou a pessoa que ainda não fez o que ela pediu... Pelo menos essa não é a nossa vida! #panel:dialogue #speaker:SoleilNormal
 Ainda... #panel:dialogue #speaker:RobinNormal
 
@@ -391,7 +408,7 @@ Ainda... #panel:dialogue #speaker:RobinNormal
 Quase lá... agora é só mais a nossa caminhada típica de 10 minutos até o campus... no calor escaldante dessa nossa maravilhosa cidade... #panel:dialogue #speaker:SoleilNormal
 Nossa, que motivador, Sol! #panel:dialogue #speaker:RobinNormal
 Conte com a sua coach, Sol, para mais frases motivacionais! #panel:dialogue #speaker:SoleilNormal
-Você realmente é inacreditável... #panel:dialogue #speaker:RobinNormal
+Você é realmente inacreditável... #panel:dialogue #speaker:RobinNormal
 
 -> END
 
@@ -406,33 +423,191 @@ Até mais tarde, Sol. #panel:dialogue #speaker:RobinNormal
 
 === 2_terca_almoco_kai ===
 
-// Almoço de terça com Kai e Soleil.
+// Almoço de terça com Kai e Soleil, depois do minigame da aula.
 Oiê Robin, estou de volta! E olha quem eu consegui arrastar comigo! #panel:dialogue #speaker:SoleilNormal
 Robin, e aí? Quanto tempo! Mesmo que seja só uma semana, mas enfim! Como você tá? #panel:dialogue #speaker:KaiNormal
 Oi, Kai. Eu tô bem! Só essas aulas que são um saco... #panel:dialogue #speaker:RobinNormal
 Nem me fale! Não vejo a hora que cheguem as férias de novo! Apesar de que com o meu novo estágio, eu nem vou poder descansar direito! #panel:dialogue #speaker:KaiNormal
-Ah é! Eu nem falei pra vocês, mas aquele eu passei naquele estágio que eu estava fazendo o processo de entrevistas e tudo mais! #panel:dialogue #speaker:KaiNormal
+Ah é! Eu nem falei pra vocês, mas eu passei naquele estágio que eu estava fazendo o processo de entrevistas e tudo mais! #panel:dialogue #speaker:KaiNormal
 Que bom, Kai! Então agora você vai poder pagar nosso almoço de hoje! #panel:dialogue #speaker:RobinNormal
 Por que todo mundo está conseguindo um estágio, mas eu não...? #panel:thought
 Por que eu não consigo nem isso? #panel:thought
 
 + [Eu realmente sou tão inútil assim...?]
     ~ resultado_dialogo = "estagio_pensamento_negativo"
+    // Unity: ansiedade +1 e progresso -1 ao selecionar a escolha.
     Eu realmente sou tão inútil assim...? #panel:thought
+    -> 2_terca_almoco_continuacao
+
++ [Às vezes sinto que não tenho valor como pessoa...]
+    ~ resultado_dialogo = "estagio_pensamento_sem_valor"
+    // Unity: ansiedade +1 e progresso -1 ao selecionar a escolha.
+    Às vezes sinto que não tenho valor como pessoa... #panel:thought
     -> 2_terca_almoco_continuacao
 
 + [Eu só não encontrei a oportunidade certa ainda...]
     ~ resultado_dialogo = "estagio_pensamento_positivo"
+    // Unity: progresso +1 ao selecionar a escolha.
     Eu só não encontrei a oportunidade certa ainda... #panel:thought
     -> 2_terca_almoco_continuacao
 
 === 2_terca_almoco_continuacao ===
 
 Que legal, Kai! Parabéns! #panel:dialogue #speaker:SoleilNormal
+Valeu gente. Quando eu receber meu salário eu pago um almoço pra vocês. #panel:dialogue #speaker:KaiNormal
+Enfim, onde nós vamos ir almoçar? #panel:dialogue #speaker:RobinNormal
+No nosso restaurante de sempre! #panel:dialogue #speaker:SoleilNormal
+Mas a gente já vai lá amanhã com o resto do grupo. #panel:dialogue #speaker:KaiNormal
+E daí? #panel:dialogue #speaker:SoleilNormal
+Tá bom... aí pelo menos Robin já vê o que tem no cardápio pra escolher mais rápido o prato que vai comer amanhã kkkk #panel:dialogue #speaker:KaiNormal
+Não precisa ser tão chato assim né, Kai... #panel:dialogue #speaker:RobinNormal
+Droga, por que eu falei isso? Eu não acho Kai nem um pouco chato... #panel:thought
+Só estou zoando com você! Kk não fica chateade não... #panel:dialogue #speaker:KaiNormal
+Só acho difícil fazer a escolha certa às vezes... #panel:dialogue #speaker:RobinNormal
+Que isso?! Não tem escolha certa! A escolha certa é aquela que te traz paz interior e respeita quem você é! Não escolha algo só porque outra pessoa escolheu isso. #panel:dialogue #speaker:KaiNormal
+Tá bom filósofo Kai, vou escolher um X-tudo porque esse sanduíche me traz uma paz de espírito que eleva até minha alma! #panel:dialogue #speaker:RobinNormal
+Hahaha, engraçadinhe você hein! #panel:dialogue #speaker:KaiNormal
+Aaaa, ele me acha engraçade!! #panel:thought
+Com licença, não quero atrapalhar a conversa de vocês, mas eu tô morrendo de fome, não tem como a gente já ir não? #panel:dialogue #speaker:SoleilNormal
+Claro! Vamos logo, também estou com fome. #panel:dialogue #speaker:KaiNormal
+Bora lá! #panel:dialogue #speaker:RobinNormal
+
+-> 2_terca_restaurante
+
+=== 2_terca_restaurante ===
+
+// Na ausência de cenário próprio, a conversa continua na interface de diálogo atual.
+Ah, eu adoro a comida daqui! Ela é bem-feita e ainda tem um preço acessível pra gente que é universitário kk #panel:dialogue #speaker:SoleilNormal
+É verdade, a vida de universitário não é fácil não, ainda mais para um desempregade como eu... #panel:dialogue #speaker:RobinNormal
+Fica tranquile, você vai encontrar um estágio bom! Eu mesmo demorei uns bons meses para encontrar algo... é difícil ser chamado para estagiar, ainda mais quando querem que você tenha experiência mesmo não estando ainda no mercado de trabalho... #panel:dialogue #speaker:KaiNormal
+Pois é, isso não faz o menor sentido... #panel:dialogue #speaker:RobinNormal
+Eu diria para você aproveitar o tempo que tem para fazer o que gosta enquanto ainda não está trabalhando... sinto saudades de quando eu tinha mais tempo livre... #panel:dialogue #speaker:SoleilNormal
+Como que eu vou fazer alguma coisa que gosto se nem consigo me entusiasmar com nada, nem mesmo com as coisas que eu já gostava de fazer?... #panel:thought
+Ah, esqueci de falar para vocês... sexta eu marquei uma festa com uma galera num bar perto da faculdade e vocês estão mais que convidados! #panel:dialogue #speaker:KaiNormal
+Sério?! Que legal! Que horas que vai ser? #panel:dialogue #speaker:SoleilNormal
+Umas 22h00. #panel:dialogue #speaker:KaiNormal
+Nossa, bem tarde kk e quem vai? #panel:dialogue #speaker:RobinNormal
+Vai a Estella e a namorada dela, que vocês já conhecem, e um pessoal da minha sala. #panel:dialogue #speaker:KaiNormal
+Resumindo, vai todo mundo que eu não conheço ou converso pouco... #panel:thought
+Acho que vou ir sim! Não tenho nada nessa sexta... tudo bem se eu levar meu namorado? #panel:dialogue #speaker:SoleilNormal
+Claro! E você, Robin, vai ir? #panel:dialogue #speaker:KaiNormal
+
++ [Ah, se você e a Sol vão, eu também vou.]
+    Ah, se você e a Sol vão, eu também vou. #panel:dialogue #speaker:RobinNormal
+    -> 2_terca_festa_confirmada
+
++ [Não sei, não fico muito bem em lugares com muitas pessoas...]
+    Não sei, não fico muito bem em lugares com muitas pessoas... #panel:dialogue #speaker:RobinNormal
+    -> 2_terca_festa_inseguro
+
++ [Acho que não vou conseguir ir não, mas obrigade pelo convite!]
+    Acho que não vou conseguir ir não, mas obrigade pelo convite! #panel:dialogue #speaker:RobinNormal
+    -> 2_terca_festa_inseguro
+
+=== 2_terca_festa_inseguro ===
+
+Ah, vai, por favor! Eu vou estar lá e se você se sentir deslocado, a gente pode sair um pouco para tomar um ar. Você não precisa ficar o tempo todo conversando com o pessoal, só quero que você se divirta! #panel:dialogue #speaker:KaiNormal
+É que eu não quero atrapalhar vocês sendo um peso morto na festa... #panel:dialogue #speaker:RobinNormal
+Você não é um peso morto! Todo mundo vai só para se soltar e se desestressar depois da semana puxada, você não precisa ficar se cobrando nem nada! E se você não se sentir bem, a gente vai estar lá! #panel:dialogue #speaker:SoleilNormal
+... #panel:dialogue #speaker:RobinNormal
+Tá bom, vocês me convenceram, eu vou na festa sim. #panel:dialogue #speaker:RobinNormal
+
+-> 2_terca_festa_confirmada
+
+=== 2_terca_festa_confirmada ===
+
+Aeeeee! #panel:dialogue #speaker:SoleilNormal
+Que bom, fico muito feliz! #panel:dialogue #speaker:KaiNormal
+
+// Depois de um tempo, quando todos acabam de almoçar.
+Você não aguenta mais, Robin? #panel:dialogue #speaker:KaiNormal
+O que eu falo pra ele? Que eu estou abaixo do peso que eu deveria estar? Parece que sempre estou sem apetite... #panel:thought
+Não aguento não, é que o refrigerante me deixou muito estufade kk #panel:dialogue #speaker:RobinNormal
+Ah, entendi, acontece comigo também kk #panel:dialogue #speaker:KaiNormal
+Nossa, eu estou cheia demais! Queria tirar uma soneca, mas estou atrasada para o estágio, preciso ir agora... eu vejo vocês amanhã no almoço de novo, tudo bem? #panel:dialogue #speaker:SoleilNormal
+Tranquilo! Até! #panel:dialogue #speaker:KaiNormal
+Droga, a Sol tinha me prometido de que não iria me deixar sozinhe com o Kai... #panel:thought
+Tudo... Tchau, Sol! #panel:dialogue #speaker:RobinNormal
+Tchau! #panel:dialogue #speaker:SoleilNormal
+Então ficou só nós dois aqui kk #panel:dialogue #speaker:KaiNormal
+
++ [Nossa, não acredito que a Sol me deixou aqui...]
+    Nossa, não acredito que a Sol me deixou aqui... #panel:dialogue #speaker:RobinNormal
+    -> 2_terca_kai_rota_1
+
++ [Pois é, acho que ficaríamos juntos de qualquer forma se dependesse da Sol...]
+    Pois é, acho que ficaríamos juntos de qualquer forma se dependesse da Sol... #panel:dialogue #speaker:RobinNormal
+    -> 2_terca_kai_rota_2
+
+=== 2_terca_kai_rota_1 ===
+
+Por quê? Você não gosta de passar o tempo comigo? #panel:dialogue #speaker:KaiNormal
+Não, eu não quis dizer isso... #panel:dialogue #speaker:RobinNormal
+Eu sei que a gente não se fala muito, mas se você quiser que eu vá também, é só falar... #panel:dialogue #speaker:KaiNormal
+Droga, por que eu não consigo falar normalmente com a pessoa que gosto sem passar vergonha? #panel:thought
+Não é isso... acho que é melhor eu ir embora, preciso cuidar do meu gato que está sozinho em casa... #panel:dialogue #speaker:RobinNormal
+Tudo bem. Eu também preciso ir porque tenho estágio. Até amanhã! #panel:dialogue #speaker:KaiNormal
+~ resultado_dialogo = "terca_kai_rota_1"
+
+-> END
+
+=== 2_terca_kai_rota_2 ===
+
+Bom, se dependesse de mim, também gostaria de ficar sozinho com você... #panel:dialogue #speaker:KaiNormal
+Eita, o que foi isso?! #panel:thought
+Quer dizer... é que a gente quase nunca se fala e eu sempre quis saber se o curso de design é legal. Eu não sei se estou no curso certo, sabe? Queria saber a opinião de um estudante real de design e eu não conheço ninguém de design além de você kk #panel:dialogue #speaker:KaiNormal
+Olha, eu não sou uma boa pessoa para falar sobre o curso, até porque tenho estado meio desmotivade recentemente sobre isso, mas acho bem interessante, principalmente na nossa faculdade que dá várias matérias bem amplas. Isso abre porta para trabalhar na área que você quiser, mesmo que esteja fora das áreas comuns de design. #panel:dialogue #speaker:RobinNormal
+Nossa, que incrível! Acho que escolhi meu curso porque a maioria dos meus amigos escolheram isso... eu estava pensando em mudar de curso, talvez aí eu me encontre melhor e eu possa ter aulas junto com você... #panel:dialogue #speaker:KaiNormal
+Sim, isso seria muito legal! #panel:dialogue #speaker:RobinNormal
+Desculpa, eu acho que preciso ir porque daqui a pouco começa meu estágio. Eu te vejo amanhã, certo? #panel:dialogue #speaker:KaiNormal
+Certo, até! #panel:dialogue #speaker:RobinNormal
+Tchau! #panel:dialogue #speaker:KaiNormal
+~ resultado_dialogo = "terca_kai_rota_2"
+
+-> END
+
+=== 2_terca_casa_tarde ===
+
+// Entrada padrão para quem seguiu a primeira rota com Kai.
+-> 2_terca_casa_tarde_dialogo(1)
+
+=== 2_terca_casa_tarde_rota_2 ===
+
+// A Unity escolhe esta entrada quando o almoço terminou em terca_kai_rota_2.
+-> 2_terca_casa_tarde_dialogo(2)
+
+=== 2_terca_casa_tarde_dialogo(rota_kai) ===
+
+Ah, finalmente cheguei em casa... #panel:thought
+Vou mandar mensagem para a Sol, não acredito que ela me deixou sozinhe com o Kai... #panel:thought
+// Conversa por mensagens com Soleil.
+Sol, pq vc me deixou sozinhe com o Kai? Vc tinha me prometido... #panel:dialogue #speaker:RobinNormal
+Eu não prometi nada #panel:dialogue #speaker:SoleilNormal
+E, em minha defesa, eu também estava realmente atrasada pro trabalho =D #panel:dialogue #speaker:SoleilNormal
+Não vem com essa nn, vc sabe q eu n caio nesse seu papinho, né? #panel:dialogue #speaker:RobinNormal
+Poxa, mas foi tão ruim assim ficar sozinhe com Kai? #panel:dialogue #speaker:SoleilNormal
+
+{ rota_kai == 2:
+    Ah, até q n foi tão ruim assim... #panel:dialogue #speaker:RobinNormal
+    Opa, ent quer dizer q vcs se beijaram? #panel:dialogue #speaker:SoleilNormal
+    N, quem me dera kk a gente só conversou sobre a faculdade #panel:dialogue #speaker:RobinNormal
+    Hum, entendi, ainda bem que deixei vcs sozinhos ent kk #panel:dialogue #speaker:SoleilNormal
+- else:
+    Foi ss, eu passei muita vergonha... #panel:dialogue #speaker:RobinNormal
+    Ah, n deve ter sido tão ruim assim... #panel:dialogue #speaker:SoleilNormal
+    Foi ss ;( #panel:dialogue #speaker:RobinNormal
+    Calma que vai ter outra oportunidade pra vcs se conversarem melhor... #panel:dialogue #speaker:SoleilNormal
+    É, eu realmente espero q tenha #panel:dialogue #speaker:RobinNormal
+}
+
+Nossa, hoje foi um dia intenso... bom, pelo menos estou em casa. Só preciso descansar um pouco e depois fazer minhas tarefas... #panel:thought
+
 -> END
 
 === 3_quarta_pendente ===
-// Não tem nada =(
+// A quarta ainda não tem falas no roteiro fornecido.
+// Soleil não acompanha Robin no metrô; Robin ouve uma conversa sobre ansiedade.
+// Mais tarde, Robin discute com Soleil e os amigos por comentários parecidos com os de seus pais.
 -> END
 
 === 4_quinta_6_quarto ===
@@ -477,7 +652,7 @@ Enfim, acho que vou voltar a dormir, é a única coisa que parece que faço cert
 
 === 4_quinta_cena_especial ===
 
-// Cena sensível às 16:00: Robin está na cama, olhando suas cicatrizes.
+// Cena sensível às 15:00: Robin está na cama, olhando suas cicatrizes.
 // Quando estende a mão em direção ao estilete, uma mensagem de Soleil interrompe a cena.
 // A Unity gerencia iluminação, celular e transição.
 Ah, como eu odeio essas cicatrizes... #panel:thought
@@ -598,6 +773,7 @@ Sim, senhora capitã! #panel:dialogue #speaker:RobinNormal
 Miau #panel:dialogue #speaker:Cafe
 Atchum! #panel:dialogue #speaker:Cafe
 Nossa, acho que até o Café percebeu que estou fedendo kk vou tomar um banho e depois vou dormir... #panel:thought
+// Roteiro: Soleil também ajuda Robin com suas tarefas.
 // Unity: banho, Robin vai para a cama e dia termina.
 -> END
 
@@ -610,7 +786,7 @@ Eu... eu já tô acostumado a ouvir essas coisas, principalmente da minha famíl
 Eu sinto muito, Robin... De verdade... Eu imagino que a Sol já deve ter te contado, mas nós todos conversamos depois que você foi embora... #panel:dialogue #speaker:KaiNormal
 A gente se arrependeu do jeito que falamos com você... Mas você é muito importante para nós... A gente não quer te perder... #panel:dialogue #speaker:KaiNormal
 Eu sei... mas isso não muda o fato que as palavras de vocês me machucaram bastante... #panel:dialogue #speaker:RobinNormal
-Ainda assim, eu não quero brigar com vocês... E eu fui rude também.. #panel:dialogue #speaker:RobinNormal
+Ainda assim, eu não quero brigar com vocês... E eu fui rude também... #panel:dialogue #speaker:RobinNormal
 // A continuação da conversa no bar não consta do material enviado.
 -> END
 

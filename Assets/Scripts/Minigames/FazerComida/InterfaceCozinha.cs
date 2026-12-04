@@ -1,9 +1,13 @@
 
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class InterfaceCozinha : MonoBehaviour
 {
+    public event Action OnRefeicaoConcluida;
+    public event Action OnRefeicaoCancelada;
+
     [Header("Mecanicas")]
     [SerializeField] private MecanicaCorteCozinha mecanicaCorte;
     [SerializeField] private MecanicaCozimentoCozinha mecanicaCozimento;
@@ -28,6 +32,7 @@ public class InterfaceCozinha : MonoBehaviour
     private bool configurado;
     private bool partidaEmAndamento;
     private bool modoFogao;
+    private bool refeicaoPronta;
 
     public bool PartidaEmAndamento =>
         configurado && partidaEmAndamento;
@@ -39,6 +44,7 @@ public class InterfaceCozinha : MonoBehaviour
     {
         partidaEmAndamento = false;
         modoFogao = false;
+        refeicaoPronta = false;
 
         configurado =
             mecanicaCorte != null &&
@@ -176,6 +182,7 @@ public class InterfaceCozinha : MonoBehaviour
 
         painelTutorial.SetActive(false);
 
+        refeicaoPronta = venceu;
         painelVitoria.SetActive(venceu);
         painelDerrota.SetActive(!venceu);
 
@@ -217,6 +224,8 @@ public class InterfaceCozinha : MonoBehaviour
 
     public void Sair()
     {
+        bool concluiuRefeicao = refeicaoPronta;
+        refeicaoPronta = false;
         partidaEmAndamento = false;
         modoFogao = false;
 
@@ -224,5 +233,10 @@ public class InterfaceCozinha : MonoBehaviour
             mecanicaCorte.PermitirCorte(false);
 
         gameObject.SetActive(false);
+
+        if (concluiuRefeicao)
+            OnRefeicaoConcluida?.Invoke();
+        else
+            OnRefeicaoCancelada?.Invoke();
     }
 }

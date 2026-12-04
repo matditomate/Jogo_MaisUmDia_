@@ -24,7 +24,7 @@ public class RotinaQuinta
             return;
         }
 
-        bool especialPendente = !dados.quintaCenaEspecialIniciada && jogo.tempo.Horas >= 16f;
+        bool especialPendente = !dados.quintaCenaEspecialIniciada && jogo.tempo.Horas >= 15f;
         bool visitaPendente = dados.quintaCenaEspecialConcluida &&
             !dados.quintaVisitaIniciada && jogo.tempo.Horas >= 18f;
         if (!especialPendente && !visitaPendente)
@@ -68,7 +68,7 @@ public class RotinaQuinta
             return false;
 
         // Antes de encerrar a quinta, dormir leva ao próximo evento daquele dia.
-        AvancarAteHorario(dados.quintaCenaEspecialConcluida ? 18 : 16);
+        AvancarAteHorario(dados.quintaCenaEspecialConcluida ? 18 : 15);
         Atualizar();
         return true;
     }

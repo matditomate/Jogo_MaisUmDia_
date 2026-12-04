@@ -91,6 +91,7 @@ public class GameManager : MonoBehaviour
         if (instance != this) return;
 
         tempo.Atualizar();
+        RotinaRobin.Atualizar();
         rotinaQuinta.Atualizar();
     }
 

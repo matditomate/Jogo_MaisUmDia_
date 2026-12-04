@@ -6,6 +6,7 @@ public static class RotinaRobin
     private const int HorarioSaida = 510; // 08:30
 
     private static bool monitorandoManha;
+    private static bool avisoSaidaPendente;
     private static int limiteDaManha;
 
     public static bool BloqueioAtivo { get; private set; }
@@ -71,9 +72,35 @@ public static class RotinaRobin
             "[ROTINA] 08:30! Robin precisa pegar o metro."
         );
 
-        // TODO: Adicionar o dialogo Ink de Robin.
-        // Caso exista um minigame ou dialogo em andamento,
-        // aguardar seu encerramento antes de exibir o aviso.
+        avisoSaidaPendente = true;
+    }
+
+    public static void Atualizar()
+    {
+        if (!avisoSaidaPendente || GameManager.instance == null)
+            return;
+
+        var dialogos = DialogueManager.Instance;
+        if (dialogos == null || dialogos.IsDialogueActive() ||
+            BloqueioInteracoesMinigame.HaMinigameAberto || CameraPanLateral.minigameAtivo)
+            return;
+
+        avisoSaidaPendente = false;
+        string dialogo = GameManager.instance.tempo.Dia == 2
+            ? "2_terca_hora_faculdade"
+            : "recusa_compromisso";
+        dialogos.StartDialogue(dialogo);
+    }
+
+    public static void MostrarRecusaCompromisso()
+    {
+        var dialogos = DialogueManager.Instance;
+        if (!BloqueioAtivo || dialogos == null || dialogos.IsDialogueActive() ||
+            BloqueioInteracoesMinigame.HaMinigameAberto || CameraPanLateral.minigameAtivo)
+            return;
+
+        avisoSaidaPendente = false;
+        dialogos.StartDialogue("recusa_compromisso");
     }
 
     public static bool PodeIniciarMinigame()
@@ -84,6 +111,7 @@ public static class RotinaRobin
     public static void IniciarCompromisso()
     {
         monitorandoManha = false;
+        avisoSaidaPendente = false;
         BloqueioAtivo = true;
 
         GameManager.OnHorarioMudou -= VerificarHorario;
@@ -94,6 +122,7 @@ public static class RotinaRobin
     public static void EncerrarCompromisso()
     {
         monitorandoManha = false;
+        avisoSaidaPendente = false;
         BloqueioAtivo = false;
 
         GameManager.OnHorarioMudou -= VerificarHorario;
