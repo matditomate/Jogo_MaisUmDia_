@@ -63,15 +63,33 @@ public class MecanicaCorteCozinha : MonoBehaviour
     private bool cursorOriginalVisivel;
     private bool cursorPersonalizadoEstavaAtivo;
     private bool configurado;
+    private bool estadoCursorRegistrado;
+    private CursorLockMode bloqueioCursorOriginal;
 
     public int TotalIngredientes =>
         ingredientes == null ? 0 : ingredientes.Length;
 
+    
     private void OnEnable()
     {
         interfaceCozinha = GetComponent<InterfaceCozinha>();
 
+        // Guarda o estado original do cursor
+        if (!estadoCursorRegistrado)
+        {
+            cursorOriginalVisivel = Cursor.visible;
+
+            bloqueioCursorOriginal = Cursor.lockState;
+
+            cursorPersonalizadoEstavaAtivo =
+                cursorPersonalizadoDoJogo != null &&
+                cursorPersonalizadoDoJogo.activeSelf;
+
+            estadoCursorRegistrado = true;
+        }
+
         carregandoIngrediente = false;
+        usandoFaca = false;
 
         RestaurarCursor();
         EsconderItemTransportado();
@@ -87,6 +105,7 @@ public class MecanicaCorteCozinha : MonoBehaviour
 
         MostrarIngredienteAtual();
     }
+
 
     private bool ValidarReferencias()
     {
@@ -356,64 +375,118 @@ public class MecanicaCorteCozinha : MonoBehaviour
         return true;
     }
 
+    
     private void MostrarFaca(Vector2 mouse)
     {
-        if (!usandoFaca)
+        if (cursorFaca == null ||
+            cursorFaca.sprite == null ||
+            !cursorFaca.enabled ||
+            cursorFaca.color.a <= 0f)
         {
-            cursorOriginalVisivel = Cursor.visible;
-
-            cursorPersonalizadoEstavaAtivo =
-                cursorPersonalizadoDoJogo != null &&
-                cursorPersonalizadoDoJogo.activeSelf;
-
-            usandoFaca = true;
-
-            if (cursorPersonalizadoDoJogo != null)
-                cursorPersonalizadoDoJogo.SetActive(false);
+            RestaurarCursor();
+            return;
         }
-
-        Cursor.visible = false;
 
         RectTransform pai =
             cursorFaca.rectTransform.parent as RectTransform;
 
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            pai, mouse, null, out Vector2 posicao))
+        if (pai == null || !pai.gameObject.activeInHierarchy)
         {
-            cursorFaca.rectTransform.localPosition =
-                new Vector3(posicao.x, posicao.y, 0f);
+            RestaurarCursor();
+            return;
         }
 
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            pai, mouse, null, out Vector2 posicao))
+        {
+            RestaurarCursor();
+            return;
+        }
+
+        // Atualiza a posicao da faca
+        cursorFaca.rectTransform.localPosition =
+            new Vector3(posicao.x, posicao.y, 0f);
+
+        // Impede que a faca bloqueie os cliques
+        cursorFaca.raycastTarget = false;
+
+        // Ativa a faca
         cursorFaca.gameObject.SetActive(true);
+
+        if (!cursorFaca.isActiveAndEnabled)
+        {
+            RestaurarCursor();
+            return;
+        }
+
+        usandoFaca = true;
+
+        if (cursorPersonalizadoDoJogo != null &&
+            cursorPersonalizadoDoJogo.activeSelf)
+        {
+            cursorPersonalizadoDoJogo.SetActive(false);
+        }
+
+        // Esconde o cursor normal somente depois
+        // de ativar a faca
+        Cursor.visible = false;
     }
 
+
+    
+    
     private void RestaurarCursor()
     {
         if (cursorFaca != null)
             cursorFaca.gameObject.SetActive(false);
 
-        if (!usandoFaca)
-            return;
-
         usandoFaca = false;
 
-        if (cursorPersonalizadoDoJogo != null)
+        if (!estadoCursorRegistrado || !isActiveAndEnabled)
+            return;
+
+        // Desativa o cursor personalizado do cenario
+        if (cursorPersonalizadoDoJogo != null &&
+            cursorPersonalizadoDoJogo.activeSelf)
         {
-            cursorPersonalizadoDoJogo.SetActive(
-                cursorPersonalizadoEstavaAtivo);
+            cursorPersonalizadoDoJogo.SetActive(false);
         }
 
-        Cursor.visible = cursorOriginalVisivel;
+        // Garante a visibilidade do cursor padrao
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
+
+
+    
     private void OnDisable()
     {
         carregandoIngrediente = false;
+        usandoFaca = false;
 
-        RestaurarCursor();
+        if (cursorFaca != null)
+            cursorFaca.gameObject.SetActive(false);
 
         EsconderItemTransportado();
+
+        // Restaura o estado anterior ao minigame
+        if (estadoCursorRegistrado)
+        {
+            if (cursorPersonalizadoDoJogo != null)
+            {
+                cursorPersonalizadoDoJogo.SetActive(
+                    cursorPersonalizadoEstavaAtivo
+                );
+            }
+
+            Cursor.lockState = bloqueioCursorOriginal;
+            Cursor.visible = cursorOriginalVisivel;
+
+            estadoCursorRegistrado = false;
+        }
     }
+
 
     private Vector2 PosicaoMouse()
     {

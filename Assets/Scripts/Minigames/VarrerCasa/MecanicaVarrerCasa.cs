@@ -53,6 +53,7 @@ public class MecanicaVarrerCasa : MonoBehaviour
     [Header("Sons do Minigame")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip somVarrendo;
+    [SerializeField] private AudioClip somGanhou;
     private bool varrendoSujeiraNesteFrame;
 
     private class SujeiraAtiva
@@ -209,19 +210,27 @@ public class MecanicaVarrerCasa : MonoBehaviour
 
     private void Update()
     {
-        if (!jogando || area == null || area.rect.width <= 0f || area.rect.height <= 0f)
+        // Reinicia a verificacao do movimento da vassoura
+        varrendoSujeiraNesteFrame = false;
+
+        if (!jogando || area == null ||
+            area.rect.width <= 0f ||
+            area.rect.height <= 0f)
             return;
 
         float delta = Time.deltaTime;
+
         AtualizarSujeiras(delta);
         AtualizarGeracao(delta);
         AtualizarVassouraEEsfregadas();
 
+        if (!jogando)
+            return;
+
         DefinirSomVarrendo(
-        jogando &&
-        varrendoSujeiraNesteFrame &&
-        alvoEmLimpeza != null
-    );
+            varrendoSujeiraNesteFrame &&
+            alvoEmLimpeza != null
+        );
     }
 
     private void AtualizarGeracao(float delta)
@@ -609,24 +618,37 @@ public class MecanicaVarrerCasa : MonoBehaviour
     {
         if (sujeira.esfregadas < sujeira.resistencia)
         {
-            int etapa = Mathf.Min(sujeira.esfregadas, sujeira.etapas.Length - 1);
+            int etapa = Mathf.Min(
+                sujeira.esfregadas,
+                sujeira.etapas.Length - 1
+            );
+
             if (sujeira.etapas[etapa] != null)
                 sujeira.imagem.sprite = sujeira.etapas[etapa];
             else
             {
                 Color cor = sujeira.imagem.color;
-                cor.a = 1f - (float)sujeira.esfregadas / sujeira.resistencia;
+
+                cor.a = 1f - (float)sujeira.esfregadas /
+                    sujeira.resistencia;
+
                 sujeira.imagem.color = cor;
             }
+
             return;
         }
 
-        progressoGanho = Mathf.Min(100f, progressoGanho + sujeira.pontos);
+        progressoGanho = Mathf.Min(
+            100f,
+            progressoGanho + sujeira.pontos
+        );
 
         if (progressoBarra != null)
             progressoBarra.AdicionarProgresso(sujeira.pontos);
         else
-            Debug.LogWarning("VarrerCasa: associe Progresso Barra no Inspector.");
+            Debug.LogWarning(
+                "VarrerCasa: associe Progresso Barra no Inspector."
+            );
 
         if (alvoEmLimpeza == sujeira)
             LimparGestoAtual();
@@ -638,13 +660,14 @@ public class MecanicaVarrerCasa : MonoBehaviour
         {
             jogando = false;
 
-            if (progressoGanho >= 100f)
-            {
-                jogando = false;
-                DefinirSomVarrendo(false);
-            }
+            // Interrompe o som da vassoura
+            DefinirSomVarrendo(false);
 
-            bool registrado = CooldownMinigames.TentarRegistrarVitoria(TipoMinigame.VarrerCasa, minutosCooldown);
+            bool registrado =
+                CooldownMinigames.TentarRegistrarVitoria(
+                    TipoMinigame.VarrerCasa,
+                    minutosCooldown
+                );
 
             if (!registrado)
             {
@@ -664,13 +687,30 @@ public class MecanicaVarrerCasa : MonoBehaviour
             MostrarCursorNormal();
 
             if (painelVitoria != null)
+            {
+                // Abre o painel de vitoria
                 painelVitoria.SetActive(true);
-            else
-                Debug.LogWarning("VarrerCasa: configure Painel Vitoria no Inspector.");
 
-            Debug.Log("VarrerCasa: limpeza concluida com 100%.");
+                // Reproduz o som de vitoria uma unica vez
+                if (audioSource != null && somGanhou != null)
+                {
+                    audioSource.loop = false;
+                    audioSource.PlayOneShot(somGanhou);
+                }
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "VarrerCasa: configure Painel Vitoria no Inspector."
+                );
+            }
+
+            Debug.Log(
+                "VarrerCasa: limpeza concluida com 100%."
+            );
         }
     }
+
 
     private void LimparGestoAtual()
     {
