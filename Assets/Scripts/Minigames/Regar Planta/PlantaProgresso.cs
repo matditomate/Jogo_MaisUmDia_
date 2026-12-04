@@ -9,12 +9,17 @@ public class PlantaProgresso : MonoBehaviour
     [SerializeField] private float aguaMaxima = 100f;
     [SerializeField] private float velocidadRegar = 25f;
 
+    [Header("Cooldown")]
+    [SerializeField, Min(1)]
+    private int minutosCooldown = 360;
+
     private bool plantaSatisfeita = false;
 
     private static int plantasResolvidas = 0;
     [SerializeField] private GameObject painelMinigame;
     [SerializeField] private GameObject fundoSala;
     [SerializeField] private GameObject fundoSacada;
+    [SerializeField] private GameObject vassouraObject;
 
     [Header("Evolução da Planta")]
     [SerializeField] private Sprite sprite25Porcento;
@@ -131,47 +136,58 @@ public class PlantaProgresso : MonoBehaviour
 
     void ChecarFinalJogo()
     {
-        if (plantasResolvidas >= 2)
+        if (plantasResolvidas == 2)
         {
             Debug.Log("Minigame Plantas Concluído com Sucesso!");
+            if (vassouraObject != null)
+            {
+                vassouraObject.SetActive(true); 
+            }
 
-            // CORREÇÃO CRÍTICA: Iniciamos uma corotina no próprio script da planta para fechar o jogo com segurança
             StartCoroutine(FecharPainelComSeguranca());
         }
     }
 
-    // NOVA COROTINA: Garante o corte do som antes de desativar o painel
     private IEnumerator FecharPainelComSeguranca()
     {
-        // 1. Mandamos o AudioManager parar o looping enquanto o painel ainda está ativo
         if (GameManager.instance.som != null)
         {
             GameManager.instance.som.PararLooping();
         }
 
-        // 2. Esperamos o final deste frame. Isso dá tempo para a Unity processar o comando de parada do áudio
         yield return new WaitForEndOfFrame();
 
-        // 3. Agora que o som parou com 100% de certeza, rodamos o restante da sua lógica de vitória
-        TriggerPlanta.minigameBloqueado = true;
+        CooldownMinigames.TentarRegistrarVitoria(
+            TipoMinigame.RegarPlantas,
+            minutosCooldown
+        );
+
         GameManager.instance.statusRobin.AlterarDiversao(4);
         GameManager.instance.statusRobin.AlterarProgresso(2);
         GameManager.instance.statusCasa.AlterarAguaPlanta(4);
         GameManager.instance.tempo.AvancarHoras(0.75f);
 
-        DialogueManager.Instance.StartDialogue("depois_atividade_plantas");
-
-        CameraPanLateral.minigameAtivo = false;
-
         Cursor.visible = true;
 
-        if (painelMinigame != null)
-        {
-            painelMinigame.SetActive(false);
+        if (fundoSacada != null)
             fundoSacada.SetActive(true);
+
+        if (fundoSala != null)
             fundoSala.SetActive(true);
+
+        if (painelMinigame != null)
+            painelMinigame.SetActive(false);
+
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.StartDialogue("apos_regar_plantas");
+        }
+        else
+        {
+            Debug.LogWarning("DialogueManager nao encontrado.");
         }
     }
+
 
     private void OnDisable()
     {

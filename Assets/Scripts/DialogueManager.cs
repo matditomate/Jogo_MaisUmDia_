@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
@@ -53,8 +54,11 @@ public class DialogueManager : MonoBehaviour
     [Header("Painel Escolha")]
     [SerializeField] private GameObject painelEscolha;
     [SerializeField] private TMP_Text textoPergunta;
-    [SerializeField] private Button botaoEscolha1;
-    [SerializeField] private Button botaoEscolha2;
+    [SerializeField] private Button botaoEscolhaModelo;
+    [SerializeField] private RectTransform conteudoEscolhas;
+
+    private readonly List<Button> botoesEscolha = new List<Button>();
+    private Vector2 tamanhoCanvasEscolhas;
 
     [Header("Portraits")]
     [SerializeField] private SpeakerPortrait[] speakerPortraits;
@@ -75,6 +79,7 @@ public class DialogueManager : MonoBehaviour
     private PanelType previousPanel = PanelType.Dialogue;
 
     private Action<string> onDialogueFinished;
+    private Action<string> onChoiceSelected;
 
     private void Awake()
     {
@@ -90,6 +95,9 @@ public class DialogueManager : MonoBehaviour
         }
 
         PrepararCanvasDialogo();
+
+        if (botaoEscolhaModelo != null)
+            botaoEscolhaModelo.gameObject.SetActive(false);
 
         if (inkJson != null)
             story = new Story(inkJson.text);
@@ -198,7 +206,7 @@ public class DialogueManager : MonoBehaviour
 
     private void Update()
     {
-        if (!dialogueActive)
+        if (!dialogueActive || (FadeManager.instance != null && FadeManager.instance.Ocupado))
             return;
 
         if (painelEscolha != null && painelEscolha.activeSelf)
@@ -213,7 +221,19 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    public void StartDialogue(string knot, Action<string> callback = null)
+    private void LateUpdate()
+    {
+        if (painelEscolha == null || !painelEscolha.activeInHierarchy ||
+            canvasDialogoCanvas == null || conteudoEscolhas == null ||
+            story == null || story.currentChoices.Count == 0)
+            return;
+
+        Vector2 tamanhoAtual = ((RectTransform)canvasDialogoCanvas.transform).rect.size;
+        if (tamanhoAtual != tamanhoCanvasEscolhas)
+            OrganizarEscolhas();
+    }
+
+    public void StartDialogue(string knot, Action<string> callback = null, Action<string> choiceCallback = null)
     {
         if (inkJson == null)
         {
@@ -226,8 +246,6 @@ public class DialogueManager : MonoBehaviour
 
         story.ResetState();
 
-        onDialogueFinished = callback;
-
         try
         {
             story.ChoosePathString(knot);
@@ -238,6 +256,8 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
+        onDialogueFinished = callback;
+        onChoiceSelected = choiceCallback;
         dialogueActive = true;
         currentPanel = PanelType.Dialogue;
         previousPanel = PanelType.Dialogue;
@@ -281,6 +301,9 @@ public class DialogueManager : MonoBehaviour
         if (currentText != null)
             currentText.text = "";
 
+        while (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            yield return null;
+
         foreach (char letter in text)
         {
             if (currentText != null)
@@ -290,15 +313,16 @@ public class DialogueManager : MonoBehaviour
         }
 
         isTyping = false;
-
-        if (story.currentChoices.Count > 0)
-            DisplayChoices();
+        typingCoroutine = null;
     }
 
     private void FinishTyping()
     {
         if (typingCoroutine != null)
+        {
             StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }
 
         TMP_Text currentText = GetCurrentText();
 
@@ -306,9 +330,6 @@ public class DialogueManager : MonoBehaviour
             currentText.text = currentLine;
 
         isTyping = false;
-
-        if (story.currentChoices.Count > 0)
-            DisplayChoices();
     }
 
     private TMP_Text GetCurrentText()
@@ -331,36 +352,140 @@ public class DialogueManager : MonoBehaviour
         if (textoPergunta != null)
             textoPergunta.text = currentLine;
 
-        ConfigurarBotaoEscolha(botaoEscolha1, 0);
-        ConfigurarBotaoEscolha(botaoEscolha2, 1);
-    }
-
-    private void ConfigurarBotaoEscolha(Button botao, int choiceIndex)
-    {
-        if (botao == null)
-            return;
-
-        if (choiceIndex >= story.currentChoices.Count)
+        if (botaoEscolhaModelo == null || conteudoEscolhas == null)
         {
-            botao.gameObject.SetActive(false);
+            Debug.LogError("Modelo ou conteúdo das escolhas não foi configurado no DialogueManager.");
             return;
         }
 
-        botao.gameObject.SetActive(true);
+        while (botoesEscolha.Count < story.currentChoices.Count)
+        {
+            Button botao = Instantiate(botaoEscolhaModelo, conteudoEscolhas);
+            botao.name = "OpcaoDialogo_" + botoesEscolha.Count;
+            botoesEscolha.Add(botao);
+        }
 
+        for (int i = 0; i < botoesEscolha.Count; i++)
+        {
+            Button botao = botoesEscolha[i];
+            botao.onClick.RemoveAllListeners();
+
+            bool temEscolha = i < story.currentChoices.Count;
+            botao.gameObject.SetActive(temEscolha);
+
+            if (temEscolha)
+                ConfigurarBotaoEscolha(botao, story.currentChoices[i]);
+        }
+
+        OrganizarEscolhas();
+    }
+
+    private void OrganizarEscolhas()
+    {
+        const float espacamento = 6f;
+        const float intervaloPergunta = 12f;
+        const float alturaMinimaBotao = 36f;
+        const float larguraMinimaColuna = 140f;
+
+        // A moldura ocupa a faixa inferior do sprite de 1006 x 490.
+        const float topoMoldura = 140f / 490f;
+        const float margemInferior = 25f / 490f;
+        const float alturaAreaTexto = 95f / 490f;
+
+        Canvas.ForceUpdateCanvases();
+
+        float largura = conteudoEscolhas.rect.width;
+        RectTransform canvasRect = (RectTransform)canvasDialogoCanvas.transform;
+        tamanhoCanvasEscolhas = canvasRect.rect.size;
+        float alturaMaximaTexto = (canvasRect.rect.height - 20f) / topoMoldura * alturaAreaTexto;
+        float alturaPergunta = textoPergunta != null
+            ? textoPergunta.GetPreferredValues(currentLine, largura, Mathf.Infinity).y
+            : 0f;
+        float alturaDisponivel = Mathf.Max(alturaMinimaBotao,
+            alturaMaximaTexto - alturaPergunta - intervaloPergunta);
+
+        int quantidade = story.currentChoices.Count;
+        int colunas = 1;
+        float alturaBotao = alturaMinimaBotao;
+        float alturaConteudo = Mathf.Infinity;
+        int maximoColunas = Mathf.Min(quantidade,
+            Mathf.Max(1, Mathf.FloorToInt((largura + espacamento) / (larguraMinimaColuna + espacamento))));
+
+        for (int candidato = 1; candidato <= maximoColunas; candidato++)
+        {
+            float larguraBotao = (largura - espacamento * (candidato - 1)) / candidato;
+            float alturaCandidata = alturaMinimaBotao;
+
+            for (int i = 0; i < quantidade; i++)
+            {
+                TMP_Text texto = botoesEscolha[i].GetComponentInChildren<TMP_Text>(true);
+                if (texto != null)
+                    alturaCandidata = Mathf.Max(alturaCandidata,
+                        texto.GetPreferredValues(texto.text, larguraBotao - 42f, Mathf.Infinity).y + 12f);
+            }
+
+            int linhas = Mathf.CeilToInt((float)quantidade / candidato);
+            float alturaTotal = linhas * alturaCandidata + (linhas - 1) * espacamento;
+            if (alturaTotal < alturaConteudo)
+            {
+                colunas = candidato;
+                alturaBotao = alturaCandidata;
+                alturaConteudo = alturaTotal;
+            }
+
+            if (alturaTotal <= alturaDisponivel)
+                break;
+        }
+
+        // Listas maiores também ficam inteiras na tela, sem rolagem.
+        float escala = Mathf.Min(1f, alturaDisponivel / alturaConteudo);
+        float alturaVisivel = alturaConteudo * escala;
+        float alturaPainel = Mathf.Max(490f,
+            (alturaPergunta + intervaloPergunta + alturaVisivel) / alturaAreaTexto);
+        RectTransform painelRect = (RectTransform)painelEscolha.transform;
+        painelRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, alturaPainel);
+
+        float baseConteudo = alturaPainel * margemInferior;
+        conteudoEscolhas.pivot = new Vector2(0.5f, 1f);
+        conteudoEscolhas.localScale = Vector3.one * escala;
+        conteudoEscolhas.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, alturaConteudo);
+        conteudoEscolhas.anchoredPosition = new Vector2(0f, baseConteudo + alturaVisivel);
+
+        if (textoPergunta != null)
+        {
+            RectTransform perguntaRect = textoPergunta.rectTransform;
+            perguntaRect.pivot = new Vector2(0.5f, 0f);
+            perguntaRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, alturaPergunta);
+            perguntaRect.anchoredPosition = new Vector2(0f, baseConteudo + alturaVisivel + intervaloPergunta);
+        }
+
+        float larguraColuna = (largura - espacamento * (colunas - 1)) / colunas;
+        for (int i = 0; i < quantidade; i++)
+        {
+            RectTransform botaoRect = (RectTransform)botoesEscolha[i].transform;
+            botaoRect.anchorMin = botaoRect.anchorMax = new Vector2(0.5f, 1f);
+            botaoRect.pivot = new Vector2(0.5f, 1f);
+            botaoRect.sizeDelta = new Vector2(larguraColuna, alturaBotao);
+            botaoRect.anchoredPosition = new Vector2(
+                -largura / 2f + larguraColuna / 2f + (i % colunas) * (larguraColuna + espacamento),
+                -(i / colunas) * (alturaBotao + espacamento));
+        }
+    }
+
+    private void ConfigurarBotaoEscolha(Button botao, Choice escolha)
+    {
         TMP_Text textoDoBotao = botao.GetComponentInChildren<TMP_Text>(true);
 
         if (textoDoBotao != null)
         {
-            textoDoBotao.text = story.currentChoices[choiceIndex].text;
+            textoDoBotao.text = escolha.text;
         }
         else
         {
             Debug.LogWarning("Nenhum TMP_Text encontrado dentro do botão: " + botao.name);
         }
 
-        botao.onClick.RemoveAllListeners();
-
+        int choiceIndex = escolha.index;
         botao.onClick.AddListener(() =>
         {
             EscolherOpcao(choiceIndex);
@@ -369,6 +494,9 @@ public class DialogueManager : MonoBehaviour
 
     private void EscolherOpcao(int choiceIndex)
     {
+        if (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            return;
+
         story.ChooseChoiceIndex(choiceIndex);
 
         if (painelEscolha != null)
@@ -376,7 +504,10 @@ public class DialogueManager : MonoBehaviour
 
         currentPanel = previousPanel;
 
+        var escolha = onChoiceSelected;
         ContinueStory();
+        if (escolha != null)
+            escolha(GetDialogueResult());
     }
 
     private void ReadTags()
@@ -427,11 +558,12 @@ public class DialogueManager : MonoBehaviour
         {
             if (char.IsUpper(speakerName[i]))
             {
-                return speakerName.Substring(0, i);
+                speakerName = speakerName.Substring(0, i);
+                break;
             }
         }
 
-        return speakerName;
+        return speakerName == "Mae" ? "Mãe" : speakerName;
     }
 
     private void SetSpeaker(string speakerName)
@@ -447,11 +579,13 @@ public class DialogueManager : MonoBehaviour
             if (speakerPortrait.speakerName == speakerName)
             {
                 personagemPortrait.sprite = speakerPortrait.portrait;
+                personagemPortrait.enabled = speakerPortrait.portrait != null;
                 return;
             }
         }
 
-        Debug.LogWarning($"Retrato não configurado para o personagem: {speakerName}");
+        personagemPortrait.sprite = null;
+        personagemPortrait.enabled = false;
     }
 
     private void ShowCurrentPanel()
@@ -528,6 +662,7 @@ public class DialogueManager : MonoBehaviour
 
         Action<string> callback = onDialogueFinished;
         onDialogueFinished = null;
+        onChoiceSelected = null;
 
         // Esconde o diálogo antigo ANTES de chamar o callback.
         // Assim, se o callback iniciar outro diálogo, ele não será escondido depois.

@@ -1,11 +1,13 @@
+
 using UnityEngine;
 
 public class Atalhos : MonoBehaviour
 {
-
     [SerializeField] private RectTransform rt;
+
     private Celular scriptCel;
     private HoverCelular scriptHoverCel;
+
     [SerializeField] private GameObject background;
 
     void Start()
@@ -19,10 +21,12 @@ public class Atalhos : MonoBehaviour
         scriptHoverCel.celUsando = false;
 
         rt.anchoredPosition = new Vector3(308.2f, -391f, 0f);
+
         Debug.Log(scriptCel);
+
         scriptCel.DesligarCelular();
         background.SetActive(false);
 
-        CameraPanLateral.minigameAtivo = false;
+        scriptHoverCel.FecharBloqueioCelular();
     }
 }

@@ -8,6 +8,9 @@ public class AtivarCelular : MonoBehaviour
 
     private void OnMouseDown()
     {
+        if (BloqueioInteracoesMinigame.AnsiedadeEmAndamento)
+            return;
+
         // Quando o jogador clica no objeto do cenário, ativa o minigame
         if (canvasCelular != null)
         {

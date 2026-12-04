@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class Porta : MonoBehaviour
 {
@@ -12,18 +11,20 @@ public class Porta : MonoBehaviour
 
     public void IrProximaFase()
     {
-        // VERIFICAÇÃO: Se o minigame estiver ativo, impede o jogador de mudar de fase
-        if (CameraPanLateral.minigameAtivo)
+        if (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            return;
+
+        if (BloqueioInteracoesMinigame.HaMinigameAberto ||
+            CameraPanLateral.minigameAtivo)
         {
-            Debug.Log("Você não pode mudar de sala enquanto estiver no minigame!");
-            return; // Corta a execução da função aqui e não muda de cena
+            Debug.Log("[MINIGAME] Mudanca de cena bloqueada.");
+            return;
         }
-        
-        //Som da porta ao mudar de cena
+
         GameManager.instance.som.TocarSFX(somAbrir);
         GameManager.instance.som.AgendarSomDeFechar();
 
         DataManager.instance.portaDeDestino = nomePortaDeDestino;
-        SceneManager.LoadScene(this.nomeProximaFase);
+        FadeManager.TrocarCena(nomeProximaFase);
     }
 }

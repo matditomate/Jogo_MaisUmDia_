@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class RitmoSpawner : MonoBehaviour
 {
+    private const int ReducaoAnsiedadeAoVencer = 4;
+    private static RitmoSpawner instanciaAtiva;
+
     [Header("Prefabs e UI")]
     [SerializeField] private GameObject prefabBolaRitmo; 
     [SerializeField] private RectTransform painelArea;     
@@ -12,22 +15,59 @@ public class RitmoSpawner : MonoBehaviour
 
     [Header("Regras de Fim de Jogo")]
     [SerializeField] private int pontosParaVencer = 30; // Jogo acaba quando atingir isso
-    [SerializeField] private AnsiedadeAnim animacaoAnsiedade;
 
     private bool jogoAtivo = false;
     private float cronometro = 0f;
     private int pontuacaoAtual = 0;
+    private float ansiedadeInicial;
+    private readonly List<GameObject> bolasDaSessao = new List<GameObject>();
+
+    public static bool TentarObterAnsiedadeVisual(out float ansiedade)
+    {
+        if (instanciaAtiva == null || !instanciaAtiva.jogoAtivo)
+        {
+            ansiedade = 0f;
+            return false;
+        }
+
+        // A barra acompanha os acertos; a redução real é aplicada na vitória.
+        float progresso = Mathf.Clamp01((float)instanciaAtiva.pontuacaoAtual /
+            Mathf.Max(1, instanciaAtiva.pontosParaVencer));
+        float ansiedadeFinal = Mathf.Max(0f, instanciaAtiva.ansiedadeInicial - ReducaoAnsiedadeAoVencer);
+        ansiedade = Mathf.Lerp(instanciaAtiva.ansiedadeInicial, ansiedadeFinal, progresso);
+        return true;
+    }
 
     private void OnEnable()
     {
         jogoAtivo = true;
         cronometro = 0f;
         pontuacaoAtual = 0;
+        ansiedadeInicial = DataManager.instance != null
+            ? DataManager.instance.ansiedadeRobin : GameManager.LIMIAR_CRISE_ANSIEDADE;
+        instanciaAtiva = this;
     }
 
     private void OnDisable()
     {
         jogoAtivo = false;
+        if (instanciaAtiva == this)
+            instanciaAtiva = null;
+
+        // As bolas pertencem ao painel do efeito, fora do objeto do spawner.
+        foreach (GameObject bola in bolasDaSessao)
+        {
+            if (bola == null)
+                continue;
+
+            RitmoSkillCheck ritmo = bola.GetComponent<RitmoSkillCheck>();
+            if (ritmo != null)
+                ritmo.aoComputarPontos.RemoveListener(AdicionarPontos);
+
+            bola.SetActive(false);
+            Destroy(bola);
+        }
+        bolasDaSessao.Clear();
     }
 
     void Update()
@@ -48,6 +88,8 @@ public class RitmoSpawner : MonoBehaviour
         if (prefabBolaRitmo == null || painelArea == null) return;
 
         GameObject novaBola = Instantiate(prefabBolaRitmo, painelArea);
+        bolasDaSessao.RemoveAll(bola => bola == null);
+        bolasDaSessao.Add(novaBola);
         RectTransform rectBola = novaBola.GetComponent<RectTransform>();
 
         rectBola.localScale = Vector3.one;
@@ -64,8 +106,7 @@ public class RitmoSpawner : MonoBehaviour
 
         rectBola.anchoredPosition = new Vector2(posX, posY);
 
-        // --- AQUI ESTÁ O TRUQUE ---
-        // Pegamos o script RitmoBola da bola que acabou de nascer e nos inscrevemos no evento dela via código!
+        // Cada acerto atualiza a pontuação usada pela barra de ansiedade.
         RitmoSkillCheck scriptBola = novaBola.GetComponent<RitmoSkillCheck>();
         if (scriptBola != null)
         {
@@ -95,15 +136,8 @@ public class RitmoSpawner : MonoBehaviour
     {
         jogoAtivo = false;
         Debug.Log("PARABÉNS! Você atingiu a pontuação e venceu o jogo de ritmo!");
-        GameManager.instance.statusRobin.AlterarAnsiedade(4);
+        GameManager.instance.statusRobin.AlterarAnsiedade(-ReducaoAnsiedadeAoVencer);
         GameManager.instance.statusRobin.AlterarEnergia(1);
-        
-        if (animacaoAnsiedade != null)
-        {
-            animacaoAnsiedade.AtualizarEstadoAnsiedade();
-        }
-
-        // Desativa o spawner por segurança
-        this.enabled = false;
     }
+
 }

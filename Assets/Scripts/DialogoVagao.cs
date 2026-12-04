@@ -1,59 +1,78 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-public class DialogueVagao : MonoBehaviour
+public class DialogoVagao : MonoBehaviour
 {
-    [Header("Cena para voltar")]
-    [SerializeField] private string cenaEstacao = "Estacao";
+    [Header("Cena após sair do vagão")]
+    [SerializeField] private string cenaEstacao = "EstacaoVolta";
 
     [Header("Diálogo Ink")]
-    [SerializeField] private string dialogoInk = "estacao_vagao";
+    [SerializeField] private string dialogoInk = "1_segunda_vagao";
+    [SerializeField] private string dialogoInkDia2 = "2_terca_vagao";
 
-    private string result;
+    [SerializeField] private HudManager hudGlobalPrefab;
 
     private bool jaTrocouCena = false;
     private bool jaTeveMinigame = false;
 
     private void Start()
     {
+        RotinaRobin.IniciarCompromisso();
         if (DialogueManager.Instance == null)
         {
             Debug.LogError("DialogueManager não encontrado na cena.");
             return;
         }
 
-        DialogueManager.Instance.StartDialogue(dialogoInk, AoTerminarDialogo);
+        int dia = GameManager.instance.tempo.Dia;
+        string dialogo = dia == 1 ? dialogoInk
+            : dia == 2 ? dialogoInkDia2 : null;
+        if (!string.IsNullOrEmpty(dialogo))
+        {
+            DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo);
+        }
+        else
+        {
+            AoTerminarDialogo(null);
+        }
     }
     
     private void Update()
     {
-        AoTerminarDialogo(null);
+        if (jaTeveMinigame && DataManager.instance.ansiedadeRobin < GameManager.LIMIAR_CRISE_ANSIEDADE)
+            PosMinigame();
     }
 
     private void AoTerminarDialogo(string resultado)
     {
-        if(resultado != null) result = resultado;
-        if(!jaTeveMinigame)
+        if (jaTeveMinigame)
+            return;
+
+        int dia = GameManager.instance.tempo.Dia;
+        int aumentoAnsiedade = dia == 1 ? 10 : dia == 2 ? 1 : 0;
+        bool vaiExibirEfeito = DataManager.instance.ansiedadeRobin + aumentoAnsiedade >= GameManager.LIMIAR_EFEITO_ANSIEDADE;
+
+        if (vaiExibirEfeito &&
+            (HudManager.instance == null || !HudManager.instance.ProntoParaAnsiedade))
         {
-            GameManager.instance.statusRobin.AlterarAnsiedade(10);
-            
-            jaTeveMinigame = true;
+            if (hudGlobalPrefab == null || !hudGlobalPrefab.ProntoParaAnsiedade)
+            {
+                Debug.LogError("O HUD do vagão está sem o painel do minigame de ansiedade.", this);
+                return;
+            }
+
+            Instantiate(hudGlobalPrefab);
         }
 
-        if(DataManager.instance.ansiedadeRobin != 10)
-        {
-            PosMinigame(resultado);
-        }
+        jaTeveMinigame = true;
+        GameManager.instance.statusRobin.AlterarAnsiedade(aumentoAnsiedade);
     }
 
-    private void PosMinigame(string resultado)
+    private void PosMinigame()
     {
         if (jaTrocouCena)
             return;
 
         jaTrocouCena = true;
-
-        DialogueMetro.MarcarVoltaDoVagao();
 
         if (string.IsNullOrEmpty(cenaEstacao))
         {
@@ -61,7 +80,7 @@ public class DialogueVagao : MonoBehaviour
             return;
         }
 
-        SceneManager.LoadScene(cenaEstacao);
+        FadeManager.TrocarCena(cenaEstacao);
     }
     
 }

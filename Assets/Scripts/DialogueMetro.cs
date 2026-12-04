@@ -1,21 +1,18 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class DialogueMetro : MonoBehaviour
 {
     [Header("Cenas")]
     [SerializeField] private string cenaVagao;
-    [SerializeField] private string cenaSalaDeAula = "SaladeAula";
     [SerializeField] private string cenaSaladoRobin = "SalaRobinTeste";
 
     [Header("Diálogos Ink")]
-    [SerializeField] private string dialogoAntesDoVagao = "estacao_metro";
-    [SerializeField] private string dialogoDepoisDoMinigame = "depois_minigame_ansiedade";
-    [SerializeField] private string dialogoDepoisDaAula = "depois_aula";
+    [SerializeField] private string dialogoAntesDoVagao = "1_segunda_metro";
+    [SerializeField] private string dialogoMetroVolta = "1_segunda_metro_volta";
+    [SerializeField] private string dialogoAntesDoVagaoDia2 = "2_terca_metro";
 
-    private static bool voltouDoVagao = false;
-
-    private static bool voltouDaAula = false;
+    private static bool voltouParaCasa = false;
+    private static bool chegouAtrasado;
 
     private bool jaTrocouCena = false;
     private string cenaDestino;
@@ -28,31 +25,38 @@ public class DialogueMetro : MonoBehaviour
             return;
         }
 
-        if (voltouDoVagao)
+        int dia = GameManager.instance.tempo.Dia;
+        string dialogo;
+        if (voltouParaCasa)
         {
-            voltouDoVagao = false;
-
-            cenaDestino = cenaSalaDeAula;
-
-            DialogueManager.Instance.StartDialogue(dialogoDepoisDoMinigame, AoTerminarDialogo);
-        }
-        else if (voltouDaAula)
-        {
-            voltouDaAula = false;
+            voltouParaCasa = false;
 
             cenaDestino = cenaSaladoRobin;
 
             DialogoChegouCasa.MarcarVoltaCasa();
 
-            DialogueManager.Instance.StartDialogue(dialogoDepoisDaAula, AoTerminarDialogo);
+            dialogo = dia == 1 ? dialogoMetroVolta : null;
         }
         else
         {
             cenaDestino = cenaVagao;
 
-            GameManager.instance.tempo.DefinirHorario(8.5f);
+            if (!chegouAtrasado)
+                GameManager.instance.tempo.DefinirHorario(8.5f);
 
-            DialogueManager.Instance.StartDialogue(dialogoAntesDoVagao, AoTerminarDialogo);
+            chegouAtrasado = false;
+
+            dialogo = dia == 1 ? dialogoAntesDoVagao
+                : dia == 2 ? dialogoAntesDoVagaoDia2 : null;
+        }
+
+        if (!string.IsNullOrEmpty(dialogo))
+        {
+            DialogueManager.Instance.StartDialogue(dialogo, AoTerminarDialogo);
+        }
+        else
+        {
+            AoTerminarDialogo(null);
         }
     }
 
@@ -69,16 +73,24 @@ public class DialogueMetro : MonoBehaviour
             return;
         }
 
-        SceneManager.LoadScene(cenaDestino);
+        FadeManager.TrocarCena(cenaDestino);
     }
 
-    public static void MarcarVoltaDoVagao()
+    public static void IrAoMetroAtrasado(string cenaEstacao)
     {
-        voltouDoVagao = true;
+        chegouAtrasado = true;
+        FadeManager.TrocarCena(cenaEstacao);
     }
 
-    public static void MarcarVoltaDaAula()
+    public static void VoltarParaCasa(string cenaEstacao)
     {
-        voltouDaAula = true;
+        if (string.IsNullOrEmpty(cenaEstacao))
+        {
+            Debug.LogError("Cena da estação não foi configurada no Inspector.");
+            return;
+        }
+
+        voltouParaCasa = true;
+        FadeManager.TrocarCena(cenaEstacao);
     }
 }

@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using System;
-using System.Reflection;
 
 public class NecessidadeController : MonoBehaviour
 {
@@ -10,18 +8,20 @@ public class NecessidadeController : MonoBehaviour
     [SerializeField] private string objeto;
     [SerializeField] private string necessidade;
 
+    private bool barraInicializada;
+    private float velocidadeBarra;
+
+    private void OnEnable()
+    {
+        barraInicializada = false;
+        velocidadeBarra = 0f;
+    }
+
     //Códigos de cores para as barras:
     private string verde = "#66C67D";
     private string amarelo = "#EDB144";
     private string vermelho = "#E43636";
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        AlterarBarra();
-    }
-
-    // Update is called once per frame
     void Update()
     {
         AlterarBarra();
@@ -29,30 +29,52 @@ public class NecessidadeController : MonoBehaviour
 
     void AlterarBarra()
     {
-        int valorNecessidade = (int)PegarValorDinamico();
-        necessidadeUIBar.fillAmount = TamanhoBarra(valorNecessidade);
+        var dados = DataManager.instance;
+        if (dados == null || necessidadeUIBar == null)
+            return;
+
+        int? valor = PegarValor(dados);
+        if (!valor.HasValue)
+            return;
+
+        float valorNecessidade = valor.Value;
+        bool barraAnsiedade = objeto == "Robin" && necessidade == "ansiedade";
+        if (barraAnsiedade && RitmoSpawner.TentarObterAnsiedadeVisual(out float previaAnsiedade))
+            valorNecessidade = previaAnsiedade;
+
+        float preenchimento = Mathf.Clamp01(TamanhoBarra(valorNecessidade));
+        if (barraAnsiedade && barraInicializada && Time.unscaledDeltaTime > 0f)
+        {
+            necessidadeUIBar.fillAmount = Mathf.SmoothDamp(necessidadeUIBar.fillAmount,
+                preenchimento, ref velocidadeBarra, 0.12f, Mathf.Infinity, Time.unscaledDeltaTime);
+        }
+        else
+        {
+            necessidadeUIBar.fillAmount = preenchimento;
+        }
+
+        barraInicializada = true;
         necessidadeUIBar.color = CorBarra(valorNecessidade);
     }
 
-    object PegarValorDinamico()
+    int? PegarValor(DataManager dados)
     {
-        Type tipoDaClasse = Type.GetType(objeto);
-
-        object instanciaDaClasse = FindObjectOfType(tipoDaClasse);
-
-        FieldInfo campoReal = tipoDaClasse.GetField(necessidade);
-
-        if (campoReal != null)
+        return (objeto, necessidade) switch
         {
-            return campoReal.GetValue(instanciaDaClasse);
-        }
-
-        Debug.LogError($"Não achei o atributo {necessidade} na classe {objeto}");
-        return null;
+            ("Robin", "fome") => dados.saciedadeRobin,
+            ("Robin", "higiene") => dados.higieneRobin,
+            ("Robin", "energia") => dados.energiaRobin,
+            ("Robin", "diversao") => dados.diversaoRobin,
+            ("Robin", "ansiedade") => dados.ansiedadeRobin,
+            ("Casa", "aguaPlanta") => dados.aguaPlanta,
+            ("Cafe", "fome") => dados.saciedadeCafe,
+            ("Cafe", "atencao") => dados.atencaoCafe,
+            _ => null
+        };
     }
 
     //Calcular a porcentagem do tamanho da barra
-    float TamanhoBarra(int valorNecessidade)
+    float TamanhoBarra(float valorNecessidade)
     {
         float porcentagem;
 
@@ -69,7 +91,7 @@ public class NecessidadeController : MonoBehaviour
     }
 
     //Mudar a cor da barra dependendo do status
-    Color CorBarra(int valorNecessidade)
+    Color CorBarra(float valorNecessidade)
     {
         string corHex;
 

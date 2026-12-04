@@ -30,16 +30,21 @@ public class ClickDetector : MonoBehaviour
 
     private void Update()
     {
+        if (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            return;
+
         if (!ClicouEsteFrame())
             return;
 
         if (mostrarDebug)
             Debug.Log("Clique detectado pelo ClickDetector.");
 
-        if (bloquearCliqueDuranteMinigame && CameraPanLateral.minigameAtivo)
+        if (bloquearCliqueDuranteMinigame &&
+    (BloqueioInteracoesMinigame.HaMinigameAberto ||
+     CameraPanLateral.minigameAtivo))
         {
             if (mostrarDebug)
-                Debug.Log("Clique ignorado: CameraPanLateral.minigameAtivo está TRUE.");
+                Debug.Log("[MINIGAME] Clique no cenario bloqueado.");
 
             return;
         }

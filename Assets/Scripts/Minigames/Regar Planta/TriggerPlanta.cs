@@ -2,21 +2,41 @@ using UnityEngine;
 
 public class TriggerPlanta : MonoBehaviour
 {
+    [Header("Minigame e Cenário")]
     [SerializeField] private GameObject canvasMinigame;
     [SerializeField] private GameObject fundoSala;
     [SerializeField] private GameObject fundoSacada;
-    
+    [SerializeField] private GameObject objetoAoFinalizarMinigame;
+
+    [Header("Tutorial do Minigame")]
+    [SerializeField] private GameObject painelTutorial;
+    [SerializeField] private bool cursorVisivelNoMinigame = false;
+
     public static bool minigameBloqueado = false;
-    
-    [SerializeField] private Texture2D cursorInteracao; // Arrastar textura do hover nisso
-    [SerializeField] private CursorCustom cursorMaoPadrao; // Opcional: script de cursor padrão
-    
+    private bool emTutorial = false;
+
+    [Header("Cursores")]
+    [SerializeField] private Texture2D cursorInteracao;
+    [SerializeField] private CursorCustom cursorMaoPadrao;
+
     private Vector2 hotspot = Vector2.zero;
+
+    private void Start()
+    {
+        if (painelTutorial != null)
+            painelTutorial.SetActive(false);
+
+        if (canvasMinigame != null)
+            canvasMinigame.SetActive(false);
+    }
 
     private void OnMouseEnter()
     {
-        // SÓ MUDA O CURSOR SE: não estiver bloqueado E a câmera não estiver travada em nenhum minigame
-        if (!minigameBloqueado && !CameraPanLateral.minigameAtivo)
+        if (!minigameBloqueado &&
+            !emTutorial &&
+            CooldownMinigames.PodeJogar(TipoMinigame.RegarPlantas) &&
+            !BloqueioInteracoesMinigame.HaMinigameAberto &&
+            !CameraPanLateral.minigameAtivo)
         {
             if (cursorInteracao != null)
             {
@@ -27,8 +47,9 @@ public class TriggerPlanta : MonoBehaviour
 
     private void OnMouseExit()
     {
-        // Só tenta restaurar o cursor se o minigame NÃO estiver rodando na tela
-        if (!CameraPanLateral.minigameAtivo)
+        if (!emTutorial &&
+            !BloqueioInteracoesMinigame.HaMinigameAberto &&
+            !CameraPanLateral.minigameAtivo)
         {
             if (cursorMaoPadrao != null)
             {
@@ -43,40 +64,100 @@ public class TriggerPlanta : MonoBehaviour
 
     public void AbrirMinigameRegar()
     {
-        if (!minigameBloqueado)
+        if (minigameBloqueado || emTutorial)
         {
-            canvasMinigame.SetActive(true);
-            fundoSacada.SetActive(false);
-            fundoSala.SetActive(false);
-            Cursor.visible = false;
-            
-            // congela camera e portas, variavel que criei na camera
-            CameraPanLateral.minigameAtivo = true;
-            Debug.Log("Câmera e portas congeladas para o minigame.");
+            return;
         }
+
+        // Reserva o bloqueio global para impedir abrir outros minigames ao mesmo tempo
+        if (!BloqueioInteracoesMinigame.TentarAbrir(canvasMinigame, TipoMinigame.RegarPlantas))
+        {
+            return;
+        }
+
+        if (fundoSacada != null)
+            fundoSacada.SetActive(false);
+
+        if (fundoSala != null)
+            fundoSala.SetActive(false);
+
+        // Opcional: desativa a vassoura automaticamente ao abrir o tutorial/minigame
+        if (objetoAoFinalizarMinigame != null)
+            objetoAoFinalizarMinigame.SetActive(false);
+
+        // Se houver painel de tutorial, abre ele primeiro e mantém o minigame aguardando
+        if (painelTutorial != null)
+        {
+            emTutorial = true;
+            painelTutorial.SetActive(true);
+
+            if (canvasMinigame != null)
+                canvasMinigame.SetActive(false);
+
+            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+            Cursor.visible = true;
+            return;
+        }
+
+        IniciarGameplayMinigame();
+    }
+
+    // Chame este método no OnClick do botão/painel de tutorial
+    public void FecharTutorialEIniciarMinigame()
+    {
+        if (!emTutorial)
+        {
+            return;
+        }
+
+        emTutorial = false;
+
+        if (painelTutorial != null)
+            painelTutorial.SetActive(false);
+
+        IniciarGameplayMinigame();
+    }
+
+    private void IniciarGameplayMinigame()
+    {
+        if (canvasMinigame != null)
+            canvasMinigame.SetActive(true);
+
+        Cursor.visible = cursorVisivelNoMinigame;
     }
 
     public void FecharMinigameRegar()
     {
-        canvasMinigame.SetActive(false);
-        fundoSacada.SetActive(true);
-        fundoSala.SetActive(true);
-        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+        // Reativa a vassoura quando o minigame termina/fecha
+        if (objetoAoFinalizarMinigame != null)
+            objetoAoFinalizarMinigame.SetActive(true);
+            
+        if (!emTutorial && (canvasMinigame == null || !canvasMinigame.activeInHierarchy))
+        {
+            return;
+        }
 
+        emTutorial = false;
+
+        if (painelTutorial != null)
+            painelTutorial.SetActive(false);
+
+        if (canvasMinigame != null)
+            canvasMinigame.SetActive(false);
+
+        if (fundoSacada != null)
+            fundoSacada.SetActive(true);
+
+        if (fundoSala != null)
+            fundoSala.SetActive(true);
+
+
+        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         Cursor.visible = true;
-        
-        // libera camera e porta no final
-        CameraPanLateral.minigameAtivo = false;
-        Debug.Log("Câmera e portas liberadas.");
     }
 
-    void OnMouseDown()
+    private void OnMouseDown()
     {
-        // Só abre o minigame da planta se ela não estiver bloqueada 
-        // E se nenhumoutro minigame estiver aberto na tela!
-        if (!minigameBloqueado && !CameraPanLateral.minigameAtivo)
-        {
-            AbrirMinigameRegar();
-        }
+        AbrirMinigameRegar();
     }
 }

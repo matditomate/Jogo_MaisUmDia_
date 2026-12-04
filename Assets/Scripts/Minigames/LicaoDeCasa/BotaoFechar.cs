@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class BotaoFechar : MonoBehaviour
@@ -11,23 +12,25 @@ public class BotaoFechar : MonoBehaviour
     [SerializeField] private GameObject cafeDeitado;
 
     [Header("Sons do Minigame")]
-    public AudioClip somEstudos; 
+    public AudioClip somEstudos;
 
     public void FecharMinigame()
     {
-        Debug.Log("Clicou em sair");
-        cafeDeitado.SetActive(true);
-        // Descongela camera e portas
-        CameraPanLateral.minigameAtivo = false; 
+        if (canvasMinigame == null || !canvasMinigame.activeInHierarchy)
+            return;
 
-        // Remove o cursor de interação e traz o padrão de volta
+        Debug.Log("Clicou em sair");
+
+        if (cafeDeitado != null)
+            cafeDeitado.SetActive(true);
+
         Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
-        
+
         if (cursorMaoPadrao != null)
         {
             cursorMaoPadrao.AtivarCursor();
         }
-        
+
         Cursor.visible = true;
 
         if (somEstudos != null && GameManager.instance.som != null)
@@ -35,12 +38,8 @@ public class BotaoFechar : MonoBehaviour
             GameManager.instance.som.PararLooping();
         }
 
-        // Desativa sem aplicar debuffs ao Robin ou mudar horário
-        if (canvasMinigame != null)
-        {
-            canvasMinigame.SetActive(false);
-        }
+        canvasMinigame.SetActive(false);
 
-        Debug.Log("Minigame da Lição de casa fechado");
+        Debug.Log("Minigame da Licao de casa fechado");
     }
 }

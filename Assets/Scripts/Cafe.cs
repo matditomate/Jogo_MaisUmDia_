@@ -58,8 +58,11 @@ public class Cafe : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        // Só muda o cursor se o minigame NÃO estiver aberto e o gato NÃO estiver travado
-        if (!Data.cafeLocked && minigamePanel != null && !minigamePanel.minigamePanel.activeSelf)
+        if (!Data.cafeLocked &&
+            Data.saciedadeCafe < 10 &&
+            CooldownMinigames.PodeJogar(TipoMinigame.AlimentarCafe) &&
+            minigamePanel != null &&
+            !minigamePanel.minigamePanel.activeSelf)
         {
             if (cursorInteracao != null)
             {
@@ -70,7 +73,6 @@ public class Cafe : MonoBehaviour
 
     private void OnMouseExit()
     {
-        // Se o minigame abriu, o PanelCafeOpener gerencia o mouse; aqui só restauramos se o painel estiver fechado
         if (minigamePanel != null && !minigamePanel.minigamePanel.activeSelf)
         {
             if (minigamePanel.CursorMao != null)

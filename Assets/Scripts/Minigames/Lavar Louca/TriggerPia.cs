@@ -2,16 +2,36 @@ using UnityEngine;
 
 public class TriggerPia : MonoBehaviour
 {
+    [Header("Minigame e Tutorial")]
     [SerializeField] private GameObject canvasMinigame;
-    public static bool minigameBloqueado = false; // A flag que trava o minigame
-    [SerializeField] private Texture2D cursorInteracao; // Arrastar a textura de lavar louça/interação nisso
-    [SerializeField] private CursorCustom cursorMaoPadrao; // Opcional: Arrastar o objeto com o CursorCustom nisso
+    [SerializeField] private GameObject tutorialPanel;
+    [SerializeField] private bool cursorVisivelNoMinigame = false;
+    [SerializeField] private GameObject painelMinigameLouca;
+    public static bool minigameBloqueado = false;
+    private bool emTutorial = false;
+
+    [Header("Cursores")]
+    [SerializeField] private Texture2D cursorInteracao;
+    [SerializeField] private CursorCustom cursorMaoPadrao;
+
     private Vector2 hotspot = Vector2.zero;
+
+    private void Start()
+    {
+        if (tutorialPanel != null)
+            tutorialPanel.SetActive(false);
+
+        if (canvasMinigame != null)
+            canvasMinigame.SetActive(false);
+    }
 
     private void OnMouseEnter()
     {
-        // Só muda o cursor se não estiver bloqueado e o minigame não estiver aberto na tela
-        if (!minigameBloqueado && !CameraPanLateral.minigameAtivo)
+        if (!minigameBloqueado &&
+            !emTutorial &&
+            CooldownMinigames.PodeJogar(TipoMinigame.LavarLouca) &&
+            !BloqueioInteracoesMinigame.HaMinigameAberto &&
+            !CameraPanLateral.minigameAtivo)
         {
             if (cursorInteracao != null)
             {
@@ -22,8 +42,8 @@ public class TriggerPia : MonoBehaviour
 
     private void OnMouseExit()
     {
-        // Quando o mouse sai, volta para o cursor padrão (se o minigame não tiver aberto)
-        if (!CameraPanLateral.minigameAtivo)
+        if (!BloqueioInteracoesMinigame.HaMinigameAberto &&
+            !CameraPanLateral.minigameAtivo)
         {
             if (cursorMaoPadrao != null)
             {
@@ -36,28 +56,81 @@ public class TriggerPia : MonoBehaviour
         }
     }
 
-    void OnMouseDown()
+    private void OnMouseDown()
     {
-        // Só abre se não estiver bloqueado
-        if (!minigameBloqueado && !CameraPanLateral.minigameAtivo)
-        {
-            CameraPanLateral.minigameAtivo = true; // congela a camera e portas!
-
-            // Força o reset do cursor antes de sumir com ele
-            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
-            canvasMinigame.SetActive(true);
-            Cursor.visible = false;
-        }
-        else
-        {
-            Debug.Log("A louça já está limpa!");
-        }
+        Debug.Log("[TriggerPia] OnMouseDown disparou.");
+        AbrirMinigame();
     }
 
-    // Função para ser chamada por outros eventos para liberar a pia novamente
+    public void AbrirMinigame()
+    {
+        if (minigameBloqueado)
+        {
+            Debug.Log("[TriggerPia] Bloqueado: a louca ja esta limpa!");
+            return;
+        }
+
+        if (emTutorial)
+        {
+            Debug.Log("[TriggerPia] Ja esta em tutorial.");
+            return;
+        }
+
+        if (!BloqueioInteracoesMinigame.TentarAbrir(canvasMinigame, TipoMinigame.LavarLouca))
+        {
+            Debug.LogWarning("[TriggerPia] BloqueioInteracoesMinigame.TentarAbrir retornou FALSE.");
+            return;
+        }
+
+        if (tutorialPanel != null)
+        {
+            emTutorial = true;
+            tutorialPanel.SetActive(true);
+            Debug.Log("[TriggerPia] tutorialPanel ativado: " + tutorialPanel.activeSelf);
+
+            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+            Cursor.visible = true;
+            return;
+        }
+
+        IniciarMinigame();
+    }
+
+    // Chame este método no OnClick do botão/imagem dentro do tutorialPanel
+    public void FecharTutorialEIniciarMinigame()
+    {
+        Debug.Log("[TriggerPia] FecharTutorialEIniciarMinigame chamado. emTutorial = " + emTutorial);
+
+        if (!emTutorial)
+        {
+            return;
+        }
+
+        emTutorial = false;
+
+        if (tutorialPanel != null)
+            tutorialPanel.SetActive(false);
+
+        IniciarMinigame();
+    }
+
+    private void IniciarMinigame()
+    {
+        Debug.Log("[TriggerPia] Iniciando minigame.");
+
+        if (canvasMinigame != null)
+            canvasMinigame.SetActive(true);
+
+        if (painelMinigameLouca != null)
+            painelMinigameLouca.SetActive(true);
+
+        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+        Cursor.visible = cursorVisivelNoMinigame;
+    }
+
     public void DesbloquearPia()
     {
         minigameBloqueado = false;
-        Debug.Log("A pia está suja de novo!");
+        Debug.Log("[TriggerPia] A pia esta suja de novo!");
     }
 }

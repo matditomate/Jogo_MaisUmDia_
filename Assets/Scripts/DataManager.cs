@@ -59,13 +59,17 @@ public class DataManager : MonoBehaviour
 
     // TEMPO  (origem: Tempo.cs + horário/dia do Casa.cs)
     [Header("TEMPO - Configuração")]
-    public float escalaDeTempo = 1f;                // 1 segundo real = 1 minuto no jogo
+    public float escalaDeTempo = 0.2f;                // 1 segundo real = 12 segundos no jogo
     public bool tempoAtivo = true;
     [Tooltip("Se ligado, a ansiedade de Robin acelera o tempo (ansiedade 10 = tempo x2).")]
     public bool ansiedadeAceleraTempo = true;
 
     [Header("TEMPO - Estado (fonte única do relógio)")]
     public int totalMinutosDoJogo = 360;            // 360 = Dia 1, 06:00 (mesmo início do antigo Casa.horario)
+
+    [Header("TEMPO - Cooldowns")]
+    public int totalMinutosCooldown = 0;
+
     public float minutosFlutuantes = 0f;            // Acumulador interno (fração de minuto)
     public string relogioTexto = "Dia 1\n06:00";    // Texto pronto para a UI ler
 
@@ -82,6 +86,20 @@ public class DataManager : MonoBehaviour
 
     [Header("NAVEGAÇÃO")]
     public string portaDeDestino;
+
+    [Tooltip("A saída para a faculdade fica bloqueada no dia registrado e libera no próximo dia.")]
+    public int diaUltimaVoltaDaFaculdade;
+
+    public bool dialogoManhaQuartoConcluido;
+    public bool adiouDespertadorNoPrimeiroDia;
+    public bool tercaDespedidaKaiRota2;
+    public int diaSemFaculdade;
+
+    [Header("QUINTA - Eventos da história")]
+    public bool quintaCenaEspecialIniciada;
+    public bool quintaCenaEspecialConcluida;
+    public bool quintaVisitaIniciada;
+    public bool quintaDesabafoConcluido;
 
     // TUTORIAIS
     [Header("TUTORIAIS")]

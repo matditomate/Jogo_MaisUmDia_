@@ -21,6 +21,10 @@ public class PoteController : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip somAcerto;
 
+    [Header("Cooldown")]
+    [SerializeField, Min(1)]
+    private int minutosCooldown = 180;
+
     private bool finalizado = false;
 
     // O OnEnable roda toda vez que o minigame abre na tela
@@ -103,7 +107,12 @@ public class PoteController : MonoBehaviour
         // Status do gato e horário
         GameManager.instance.statusCafe.AlterarSaciedade(4);
         GameManager.instance.statusCafe.AlterarAtencao(-2);
-        GameManager.instance.statusCafe.SetLocked(true);
+
+        CooldownMinigames.TentarRegistrarVitoria(
+            TipoMinigame.AlimentarCafe,
+            minutosCooldown
+        );
+
         GameManager.instance.tempo.AvancarHoras(0.25f);
         GameManager.instance.statusRobin.AlterarDiversao(1);
         GameManager.instance.statusRobin.AlterarSaciedade(1);
@@ -114,7 +123,7 @@ public class PoteController : MonoBehaviour
             cafe.minigamePanel.FecharPanel();
 
             if (DialogueManager.Instance != null)
-                DialogueManager.Instance.StartDialogue("depois_atividade_gato");
+                DialogueManager.Instance.StartDialogue("apos_alimentar_cafe");
             else
                 Debug.LogWarning("DialogueManager.Instance está null: o diálogo não foi iniciado.");
         }

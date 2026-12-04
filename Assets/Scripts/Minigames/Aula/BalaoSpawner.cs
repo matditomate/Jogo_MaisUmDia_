@@ -4,12 +4,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System;
 using Random = UnityEngine.Random;
-using UnityEngine.SceneManagement;
 
 public class BalaoSpawner : MonoBehaviour
 {
-      [Header("Cena para voltar")]
-    [SerializeField] private string cenaEstacao = "Estacao";
+    [Header("Fim da aula")]
+    [SerializeField] private string cenaCampusFaculdade = "CampusFaculdade";
+
+    [Header("Diálogo de chegada")]
+    [SerializeField] private string dialogoChegadaFaculdade = "1_segunda_faculadade";
+    [SerializeField] private string dialogoChegadaFaculdadeDia2 = "2_terca_faculdade";
+
+    [Header("Tutorial da primeira aula")]
+    [SerializeField] private TutorialPanel tutorialAula;
 
     public GameObject prefabBalao;
 
@@ -31,6 +37,11 @@ public class BalaoSpawner : MonoBehaviour
     private float tempo = 0f;
 
     private bool podeAparecer = true;
+    private bool aulaIniciada;
+    private bool aguardandoDialogoChegada;
+    private bool tempoEstavaAtivo;
+    private bool aguardandoTutorial;
+    private bool tempoEstavaAtivoAntesDoTutorial;
 
     public bool aulaTerminou;
 
@@ -207,15 +218,18 @@ public class BalaoSpawner : MonoBehaviour
 
     void Awake()
     {
-        GameManager.instance.tempo.DefinirHorario(9.0f);
+        RotinaRobin.IniciarCompromisso();
         instance = this;
         Pensamento = false;
-        StartCoroutine(CooldownMinigame(10));
+        aulaTerminou = false;
+
+        if (balaoSpawnerPensamentos != null)
+            balaoSpawnerPensamentos.enabled = false;
     }
 
     void Update()
     {
-        if (aulaTerminou) return;
+        if (!aulaIniciada || aulaTerminou) return;
 
         tempo += Time.deltaTime;
 
@@ -229,7 +243,127 @@ public class BalaoSpawner : MonoBehaviour
 
     void Start()
     {
-        aulaTerminou = false;
+        int dia = GameManager.instance.tempo.Dia;
+        string dialogo = dia == 1 ? dialogoChegadaFaculdade
+            : dia == 2 ? dialogoChegadaFaculdadeDia2 : null;
+
+        if (string.IsNullOrEmpty(dialogo))
+        {
+            MostrarTutorialAntesDaAula(null);
+            return;
+        }
+
+        var dialogos = DialogueManager.Instance;
+        if (dialogos == null)
+        {
+            Debug.LogError("DialogueManager não encontrado na sala de aula.", this);
+            MostrarTutorialAntesDaAula(null);
+            return;
+        }
+
+        tempoEstavaAtivo = GameManager.instance.tempo.Ativo;
+        aguardandoDialogoChegada = true;
+        GameManager.instance.tempo.Pausar();
+        dialogos.StartDialogue(dialogo, MostrarTutorialAntesDaAula);
+
+        if (!dialogos.IsDialogueActive())
+            MostrarTutorialAntesDaAula(null);
+    }
+
+    private void MostrarTutorialAntesDaAula(string resultado)
+    {
+        if (this == null || aulaIniciada || aguardandoTutorial)
+            return;
+
+        RestaurarTempoAposDialogo();
+
+        if (tutorialAula == null)
+        {
+            foreach (GameObject raiz in gameObject.scene.GetRootGameObjects())
+            {
+                foreach (TutorialPanel candidato in raiz.GetComponentsInChildren<TutorialPanel>(true))
+                {
+                    if (candidato.name == "TutorialSalaDeAula")
+                    {
+                        tutorialAula = candidato;
+                        break;
+                    }
+                }
+                if (tutorialAula != null)
+                    break;
+            }
+        }
+
+        if (tutorialAula == null)
+        {
+            Debug.LogWarning("Tutorial da sala de aula não encontrado. A aula começará sem o tutorial.", this);
+            IniciarAula(null);
+            return;
+        }
+
+        tempoEstavaAtivoAntesDoTutorial = GameManager.instance.tempo.Ativo;
+        aguardandoTutorial = true;
+        tutorialAula.aoFinalizar.AddListener(AoFinalizarTutorial);
+        tutorialAula.Mostrar();
+    }
+
+    private void AoFinalizarTutorial()
+    {
+        if (!aguardandoTutorial || this == null)
+            return;
+
+        tutorialAula.aoFinalizar.RemoveListener(AoFinalizarTutorial);
+        StartCoroutine(AguardarFimTutorial());
+    }
+
+    private IEnumerator AguardarFimTutorial()
+    {
+        while (TutorialPanel.Bloqueando)
+            yield return null;
+
+        aguardandoTutorial = false;
+        if (!tempoEstavaAtivoAntesDoTutorial && GameManager.instance != null)
+            GameManager.instance.tempo.Pausar();
+
+        IniciarAula(null);
+    }
+
+    private void IniciarAula(string resultado)
+    {
+        if (this == null || aulaIniciada)
+            return;
+
+        RestaurarTempoAposDialogo();
+        aulaIniciada = true;
+        tempo = 0f;
+        GameManager.instance.tempo.DefinirHorario(9.0f);
+        StartCoroutine(CooldownMinigame(10));
+    }
+
+    private void RestaurarTempoAposDialogo()
+    {
+        if (!aguardandoDialogoChegada)
+            return;
+
+        aguardandoDialogoChegada = false;
+        if (tempoEstavaAtivo && GameManager.instance != null)
+            GameManager.instance.tempo.Retomar();
+    }
+
+    private void OnDestroy()
+    {
+        if (tutorialAula != null)
+            tutorialAula.aoFinalizar.RemoveListener(AoFinalizarTutorial);
+
+        if (aguardandoTutorial && GameManager.instance != null)
+        {
+            if (tempoEstavaAtivoAntesDoTutorial)
+                GameManager.instance.tempo.Retomar();
+            else
+                GameManager.instance.tempo.Pausar();
+        }
+
+        RestaurarTempoAposDialogo();
     }
 
     void CriarBalao()
@@ -259,16 +393,16 @@ public class BalaoSpawner : MonoBehaviour
             {
                 aulaTerminou = true;
                 Debug.Log("Fim da aula");
-                DialogueMetro.MarcarVoltaDaAula();
-                GameManager.instance.tempo.DefinirHorario(15.0f);
-                SceneManager.LoadScene(cenaEstacao);
+                GameManager.instance.tempo.DefinirHorario(12.0f);
+
+                FadeManager.TrocarCena(cenaCampusFaculdade);
             }
         }
     }
 
     public void TentarMinigame()
     {
-        if (!podeAparecer) return;
+        if (!aulaIniciada || aulaTerminou || !podeAparecer) return;
 
         if (Random.value <= chanceMinigame)
         {

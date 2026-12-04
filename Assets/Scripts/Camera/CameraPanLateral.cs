@@ -4,24 +4,21 @@ using UnityEngine.InputSystem;
 public class CameraPanLateral : MonoBehaviour
 {
     public float speed = 20f;
-    
+
     [Range(0f, 0.2f)]
     [Header("Tamanho da Borda (Ex: 0.05 = 5% da tela)")]
-    public float edgePercentage = 0.05f; 
-
-    // ESTA VARIÁVEL VAI CONTROLAR SE A CÂMERA PODE SE MOVER
+    public float edgePercentage = 0.05f;
     public static bool minigameAtivo = false;
-    
+
     [Header("Configurações de Limite")]
     public SpriteRenderer background;
 
     void Update()
     {
 
-        // SE ALGUM MINIGAME ESTIVER ABERTO, TRAVA A CÂMERA IMEDIATAMENTE
-        if (minigameAtivo) 
+        if (BloqueioInteracoesMinigame.HaMinigameAberto)
         {
-            return; 
+            return;
         }
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
@@ -45,7 +42,7 @@ public class CameraPanLateral : MonoBehaviour
         if (background != null)
         {
             float camHalfWidth = Camera.main.orthographicSize * ((float)Screen.width / Screen.height);
-            
+
             float bgLeft = background.bounds.min.x;
             float bgRight = background.bounds.max.x;
 

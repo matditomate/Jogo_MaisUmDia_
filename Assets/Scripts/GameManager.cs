@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
+    public const int LIMIAR_EFEITO_ANSIEDADE = 7;
+    public const int LIMIAR_CRISE_ANSIEDADE = 10;
+
     private const int STATUS_MIN = 0;
     private const int STATUS_MAX = 10;
     private const int MINUTOS_POR_DIA = 1440;
@@ -32,6 +35,7 @@ public class GameManager : MonoBehaviour
     public StatusRobin statusRobin { get; private set; }
     public StatusCasa statusCasa { get; private set; }
     public StatusCafe statusCafe { get; private set; }
+    public RotinaQuinta rotinaQuinta { get; private set; }
 
     // ---------------------------------------------------------------------
     //  CICLO DE VIDA
@@ -67,6 +71,7 @@ public class GameManager : MonoBehaviour
         statusRobin = new StatusRobin(dados);
         statusCasa = new StatusCasa(dados);
         statusCafe = new StatusCafe(dados);
+        rotinaQuinta = new RotinaQuinta(this, dados);
 
         som.Inicializar();
         tempo.AtualizarRelogio(false);
@@ -89,6 +94,8 @@ public class GameManager : MonoBehaviour
         if (instance != this) return;
 
         tempo.Atualizar();
+        RotinaRobin.Atualizar();
+        rotinaQuinta.Atualizar();
     }
 
     private void AoCarregarCena(Scene scene, LoadSceneMode mode)
@@ -158,12 +165,25 @@ public class GameManager : MonoBehaviour
             if (minutos <= 0) return;
 
             d.totalMinutosDoJogo += minutos;
+            d.totalMinutosCooldown += minutos;
+
             AtualizarRelogio(true);
         }
 
         public void AvancarHoras(float horas)
         {
             AvancarMinutos(Mathf.RoundToInt(horas * 60f));
+        }
+
+        // Dorme até o horário escolhido no dia seguinte, mesmo antes das 06:00.
+        public void AvancarParaProximoDia(float horarioAcordar = 6f)
+        {
+            int minutosAoAcordar = Mathf.Clamp(
+                Mathf.RoundToInt(horarioAcordar * 60f), 0, MINUTOS_POR_DIA - 1);
+            int proximoHorario = Dia * MINUTOS_POR_DIA + minutosAoAcordar;
+
+            d.minutosFlutuantes = 0f;
+            AvancarMinutos(proximoHorario - d.totalMinutosDoJogo);
         }
 
         // Define a hora do dia ATUAL (ex.: 18.5f = 18:30), sem mudar o dia.
@@ -321,22 +341,14 @@ public class GameManager : MonoBehaviour
             Debug.Log($"Energia de Robin: {d.energiaRobin}");
         }
 
-        // Atenção: ansiedade é a exceção (0 = calma, 10 = crise)
+        // Ansiedade: animações em 7; crise e minigame em 10.
         public void AlterarAnsiedade(int valor)
         {
             d.ansiedadeRobin = Limitar(d.ansiedadeRobin, valor);
             Debug.Log($"Ansiedade de Robin: {d.ansiedadeRobin}");
 
-            AtivarEfeitoAnsiedade();
-
-            if (d.ansiedadeRobin == STATUS_MAX)
-            {
-                AnsiedadeAnim componentesAnsiedade = FindFirstObjectByType<AnsiedadeAnim>();
-                if (componentesAnsiedade != null)
-                {
-                    componentesAnsiedade.AtualizarEstadoAnsiedade();
-                }
-            }
+            if (HudManager.instance != null)
+                HudManager.instance.AtualizarAnsiedade();
         }
 
         public void AlterarProgresso(int valor)
@@ -345,11 +357,6 @@ public class GameManager : MonoBehaviour
             Debug.Log($"Progresso de Robin: {d.progressoRobin}");
         }
 
-        // TODO: COLE AQUI o corpo do seu AtivarEfeitoAnsiedade() antigo
-        // (ele existia no GameManager anterior, que eu não tive acesso).
-        public void AtivarEfeitoAnsiedade()
-        {
-        }
     }
 
     // =====================================================================
@@ -421,13 +428,13 @@ public class GameManager : MonoBehaviour
             d.cafeLocked = estado;
             Debug.Log("Estado Locked do Café: " + d.cafeLocked);
         }
-        public int  obterCafeAtencao()
+        public int obterCafeAtencao()
         {
             return d.atencaoCafe;
         }
-        public int  obterCafeSaciedade()
+        public int obterCafeSaciedade()
         {
-            return d.saciedadeCafe; 
+            return d.saciedadeCafe;
         }
     }
 }
