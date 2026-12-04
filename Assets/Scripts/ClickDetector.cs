@@ -30,6 +30,9 @@ public class ClickDetector : MonoBehaviour
 
     private void Update()
     {
+        if (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            return;
+
         if (!ClicouEsteFrame())
             return;
 

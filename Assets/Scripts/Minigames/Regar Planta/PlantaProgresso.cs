@@ -19,6 +19,7 @@ public class PlantaProgresso : MonoBehaviour
     [SerializeField] private GameObject painelMinigame;
     [SerializeField] private GameObject fundoSala;
     [SerializeField] private GameObject fundoSacada;
+    [SerializeField] private GameObject vassouraObject;
 
     [Header("Evolução da Planta")]
     [SerializeField] private Sprite sprite25Porcento;
@@ -138,6 +139,10 @@ public class PlantaProgresso : MonoBehaviour
         if (plantasResolvidas == 2)
         {
             Debug.Log("Minigame Plantas Concluído com Sucesso!");
+            if (vassouraObject != null)
+            {
+                vassouraObject.SetActive(true); 
+            }
 
             StartCoroutine(FecharPainelComSeguranca());
         }

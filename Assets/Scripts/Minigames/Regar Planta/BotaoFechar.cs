@@ -8,7 +8,7 @@ public class MinigameUIPlanta : MonoBehaviour
 
     [SerializeField] private GameObject fundoSala;
     [SerializeField] private GameObject fundoSacada;
-
+    [SerializeField] private GameObject objetoVassoura;
     [Header("Cursores")]
     public CursorCustom cursorMaoPadrao;
 
@@ -28,6 +28,9 @@ public class MinigameUIPlanta : MonoBehaviour
 
         if (fundoSala != null)
             fundoSala.SetActive(true);
+
+        if (objetoVassoura != null)
+            objetoVassoura.SetActive(true);
 
         if (panelMinigame != null)
             panelMinigame.SetActive(false);
