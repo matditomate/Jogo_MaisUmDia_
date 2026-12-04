@@ -28,10 +28,31 @@ public class FadeManager : MonoBehaviour
         StartCoroutine(RotinaTransicao(nomeCena, duracao));
     }
 
+    // Fade reutilizável para qualquer CanvasGroup (ex.: TutorialControles)
+    public IEnumerator FadeEmAlvo(CanvasGroup alvo, float de, float para, float duracao)
+    {
+        if (alvo == null) yield break;
+
+        if (para > 0f)
+            alvo.blocksRaycasts = true;
+
+        float tempo = 0f;
+        while (tempo < duracao)
+        {
+            tempo += Time.unscaledDeltaTime;
+            alvo.alpha = Mathf.Lerp(de, para, tempo / duracao);
+            yield return null;
+        }
+
+        alvo.alpha = para;
+        alvo.blocksRaycasts = para > 0f;
+    }
+
     private IEnumerator RotinaTransicao(string nomeCena, float duracao)
     {
         Ocupado = true;
-        fadeCanvasGroup.blocksRaycasts = true;
+        if (fadeCanvasGroup != null)
+            fadeCanvasGroup.blocksRaycasts = true;
 
         yield return Fade(0f, 1f, duracao);
 
@@ -44,12 +65,15 @@ public class FadeManager : MonoBehaviour
 
         yield return Fade(1f, 0f, duracao);
 
-        fadeCanvasGroup.blocksRaycasts = false;
+        if (fadeCanvasGroup != null)
+            fadeCanvasGroup.blocksRaycasts = false;
         Ocupado = false;
     }
 
     private IEnumerator Fade(float de, float para, float duracao)
     {
+        if (fadeCanvasGroup == null) yield break;
+
         float tempo = 0f;
         while (tempo < duracao)
         {
