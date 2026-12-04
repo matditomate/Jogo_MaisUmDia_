@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class Porta : MonoBehaviour
 {
@@ -12,6 +11,9 @@ public class Porta : MonoBehaviour
 
     public void IrProximaFase()
     {
+        if (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            return;
+
         if (BloqueioInteracoesMinigame.HaMinigameAberto ||
             CameraPanLateral.minigameAtivo)
         {
@@ -23,6 +25,6 @@ public class Porta : MonoBehaviour
         GameManager.instance.som.AgendarSomDeFechar();
 
         DataManager.instance.portaDeDestino = nomePortaDeDestino;
-        SceneManager.LoadScene(this.nomeProximaFase);
+        FadeManager.TrocarCena(nomeProximaFase);
     }
 }

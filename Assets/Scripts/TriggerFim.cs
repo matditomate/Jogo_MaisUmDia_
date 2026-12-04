@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TriggerFim : MonoBehaviour
 {
@@ -9,7 +8,10 @@ public class TriggerFim : MonoBehaviour
     public AudioClip somFim;
     public void IrParaFim()
     {
+        if (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            return;
+
         GameManager.instance.som.TocarSFX(somFim);
-        SceneManager.LoadScene(this.nomeProximaFase);
+        FadeManager.TrocarCena(nomeProximaFase);
     }
 }

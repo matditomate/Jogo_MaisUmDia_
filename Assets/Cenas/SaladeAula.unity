@@ -906,7 +906,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72723965b00bb2240ab74a27c5cc6369, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BalaoSpawner
-  cenaEstacao: EstacaoVolta
+  cenaCampusFaculdade: CampusFaculdade
   dialogoChegadaFaculdade: 1_segunda_faculadade
   dialogoChegadaFaculdadeDia2: 2_terca_faculdade
   tutorialAula: {fileID: 156330884}

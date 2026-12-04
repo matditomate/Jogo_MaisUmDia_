@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 public class BalaoSpawner : MonoBehaviour
 {
     [Header("Fim da aula")]
-    [SerializeField] private string cenaEstacao = "EstacaoVolta";
+    [SerializeField] private string cenaCampusFaculdade = "CampusFaculdade";
 
     [Header("Diálogo de chegada")]
     [SerializeField] private string dialogoChegadaFaculdade = "1_segunda_faculadade";
@@ -395,7 +395,7 @@ public class BalaoSpawner : MonoBehaviour
                 Debug.Log("Fim da aula");
                 GameManager.instance.tempo.DefinirHorario(12.0f);
 
-                DialogoEstacaoVolta.VoltarDaAula(cenaEstacao);
+                FadeManager.TrocarCena(cenaCampusFaculdade);
             }
         }
     }

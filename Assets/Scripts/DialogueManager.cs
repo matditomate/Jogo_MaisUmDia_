@@ -206,7 +206,7 @@ public class DialogueManager : MonoBehaviour
 
     private void Update()
     {
-        if (!dialogueActive)
+        if (!dialogueActive || (FadeManager.instance != null && FadeManager.instance.Ocupado))
             return;
 
         if (painelEscolha != null && painelEscolha.activeSelf)
@@ -300,6 +300,9 @@ public class DialogueManager : MonoBehaviour
 
         if (currentText != null)
             currentText.text = "";
+
+        while (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            yield return null;
 
         foreach (char letter in text)
         {
@@ -491,6 +494,9 @@ public class DialogueManager : MonoBehaviour
 
     private void EscolherOpcao(int choiceIndex)
     {
+        if (FadeManager.instance != null && FadeManager.instance.Ocupado)
+            return;
+
         story.ChooseChoiceIndex(choiceIndex);
 
         if (painelEscolha != null)

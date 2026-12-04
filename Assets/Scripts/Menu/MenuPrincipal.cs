@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MenuPrincipal : MonoBehaviour
 {
@@ -136,13 +135,12 @@ public class MenuPrincipal : MonoBehaviour
         if (objectTutorialControles != null)
             objectTutorialControles.SetActive(false);
 
-        if (FadeManager.instance != null && !string.IsNullOrEmpty(nomeDaCenaJogo))
+        if (!string.IsNullOrEmpty(nomeDaCenaJogo))
         {
-            FadeManager.instance.IrParaCena(nomeDaCenaJogo, tempoDoFade);
-        }
-        else if (!string.IsNullOrEmpty(nomeDaCenaJogo))
-        {
-            SceneManager.LoadScene(nomeDaCenaJogo);
+            if (fadeAnimator != null)
+                FadeManager.TrocarCenaComTelaCoberta(nomeDaCenaJogo, tempoDoFade);
+            else
+                FadeManager.TrocarCena(nomeDaCenaJogo, tempoDoFade);
         }
     }
 
