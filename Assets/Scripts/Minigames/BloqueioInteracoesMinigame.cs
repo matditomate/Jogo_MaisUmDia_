@@ -30,6 +30,7 @@ public class BloqueioInteracoesMinigame : MonoBehaviour
     {
         if (!RotinaRobin.PodeIniciarMinigame())
         {
+            RotinaRobin.MostrarRecusaCompromisso();
             Debug.Log(
                 "[ROTINA] Atividades opcionais indisponiveis."
             );

@@ -167,13 +167,19 @@ public class MecanicaVarrerCasa : MonoBehaviour
 
     public void VoltarParaSala()
     {
-        if (canvasPaiRetangulo == null)
-            PrepararReferenciasDeCanvas();
+        BloqueioInteracoesMinigame bloqueio =
+            GetComponentInParent<BloqueioInteracoesMinigame>();
 
-        if (canvasPaiRetangulo != null)
-            canvasPaiRetangulo.gameObject.SetActive(false);
+        if (bloqueio != null)
+        {
+            bloqueio.Fechar();
+        }
         else
-            Debug.LogError("VarrerCasa: CanvasVarrerCasa nao encontrado.");
+        {
+            Debug.LogError(
+                "VarrerCasa: CanvasVarrerCasa nao encontrado."
+            );
+        }
     }
 
     private void OnDisable()
