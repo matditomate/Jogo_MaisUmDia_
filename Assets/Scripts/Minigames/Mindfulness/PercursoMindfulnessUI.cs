@@ -9,7 +9,7 @@ public class PercursoMindfulnessUI : MaskableGraphic
     [Header("Configuracoes da Partida")]
 
     [SerializeField, Min(1f)]
-    private float duracaoPartida = 24.6f;
+    private float duracaoPartida = 50f;
 
     [SerializeField, Min(0f)]
     private float tempoInicialFocado = 2.6f;
@@ -84,6 +84,11 @@ public class PercursoMindfulnessUI : MaskableGraphic
 
     [SerializeField, Range(0.01f, 0.30f)]
     private float toleranciaFinalMax = 0.10f;
+
+    [Header("Sons do Minigame")]
+    [SerializeField] private AudioSource somMindfulness;
+    [SerializeField] private AudioClip somGanhou;
+    [SerializeField] private AudioClip somPerdeu;
 
     public enum ResultadoPartida
     {
@@ -214,6 +219,7 @@ public class PercursoMindfulnessUI : MaskableGraphic
 
     public void IniciarPercurso()
     {
+        if (somMindfulness != null) somMindfulness.Play();
         if (!Application.isPlaying)
             return;
 
@@ -637,6 +643,8 @@ public class PercursoMindfulnessUI : MaskableGraphic
         ResultadoAtual = resultado;
         ConcentracaoFinal = Concentracao;
 
+        if (somMindfulness != null) somMindfulness.Stop();
+
         OcultarBotaoFoco();
 
         if (!visualExterno)
@@ -645,30 +653,31 @@ public class PercursoMindfulnessUI : MaskableGraphic
         switch (resultado)
         {
             case ResultadoPartida.Vitoria:
-
                 Debug.Log(
                     "[MINDFULNESS] VITORIA! " +
                     $"Concentracao: {ConcentracaoFinal:P1}"
                 );
-
+                if (somMindfulness != null && somGanhou != null) 
+                    somMindfulness.PlayOneShot(somGanhou);
                 break;
 
             case ResultadoPartida.FocoIncompleto:
-
                 Debug.Log(
                     "[MINDFULNESS] DERROTA - FOCO INCOMPLETO! " +
                     $"Concentracao: {ConcentracaoFinal:P1}"
                 );
-
+                if (somMindfulness != null && somPerdeu != null)
+                    somMindfulness.PlayOneShot(somPerdeu);
                 break;
 
             case ResultadoPartida.FocoPerdido:
-
+                
                 Debug.Log(
                     "[MINDFULNESS] DERROTA - FOCO PERDIDO! " +
                     "Limite de distracao atingido."
                 );
-
+                if (somMindfulness != null && somPerdeu != null)
+                    somMindfulness.PlayOneShot(somPerdeu);
                 break;
         }
 
@@ -866,5 +875,8 @@ public class PercursoMindfulnessUI : MaskableGraphic
         OcultarBotaoFoco();
 
         base.OnDisable();
+
+        if (somMindfulness != null) somMindfulness.Stop();
+        
     }
 }

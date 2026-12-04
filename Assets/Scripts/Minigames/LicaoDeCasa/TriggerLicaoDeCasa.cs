@@ -20,7 +20,6 @@ public class TriggerLicaoDeCasa : MonoBehaviour
     [Header("Sons do Minigame")]
     public AudioClip somEstudos;
 
-    // NOVO: controle do tutorial
     private bool aguardandoTutorial = false;
     private bool transicaoEmAndamento = false;
     private int frameAberturaTutorial;
@@ -66,7 +65,6 @@ public class TriggerLicaoDeCasa : MonoBehaviour
         AbrirPanel();
     }
 
-    // NOVO: detecta qualquer tecla durante o tutorial
     private void Update()
     {
         if (!aguardandoTutorial)
@@ -96,7 +94,6 @@ public class TriggerLicaoDeCasa : MonoBehaviour
         }
     }
 
-    // ALTERADO: agora abre primeiro o tutorial
     public void AbrirPanel()
     {
         if (!RotinaRobin.PodeIniciarMinigame())
@@ -154,7 +151,6 @@ public class TriggerLicaoDeCasa : MonoBehaviour
         tutorial.Mostrar();
     }
 
-    // NOVO: chamado pelo evento aoFinalizar
     public void AoFinalizarTutorial()
     {
         if (!aguardandoTutorial ||
@@ -167,7 +163,6 @@ public class TriggerLicaoDeCasa : MonoBehaviour
         StartCoroutine(AguardarFimTutorial());
     }
 
-    // NOVO: aguarda o desbloqueio do tutorial
     private IEnumerator AguardarFimTutorial()
     {
         yield return null;
@@ -182,7 +177,6 @@ public class TriggerLicaoDeCasa : MonoBehaviour
         transicaoEmAndamento = false;
     }
 
-    // NOVO: abre efetivamente o minijogo
     private void AbrirMinigame()
     {
         if (minigameBloqueado)
@@ -219,7 +213,6 @@ public class TriggerLicaoDeCasa : MonoBehaviour
         }
     }
 
-    // MANTIDO: fechamento do minijogo
     public void FecharPanel()
     {
         if (canvasMinigame == null ||

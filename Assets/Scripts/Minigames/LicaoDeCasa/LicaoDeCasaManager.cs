@@ -65,14 +65,12 @@ public class LicaoDeCasaManager : MonoBehaviour
 
         float delta = Time.unscaledDeltaTime;
 
-        // As distrações continuam funcionando normalmente
         dispersaoSpawner.Avancar(delta);
 
         AtualizarEstado();
 
         if (!MinigameAtivo) return;
 
-        // Os estudos só avançam quando não há distrações
         if (!EstudosPausados)
         {
             estudoSpawner.Avancar(delta);
