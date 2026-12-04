@@ -8450,6 +8450,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3646197866708122568, guid: 31627f3130451b04ea91c4fd295b1d27, type: 3}
+      propertyPath: speakerPortraits.Array.data[13].portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: f816d43c164c0734fb6fe6ff8df47006, type: 3}
+    - target: {fileID: 3646197866708122568, guid: 31627f3130451b04ea91c4fd295b1d27, type: 3}
+      propertyPath: speakerPortraits.Array.data[14].portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 26a8274b4d245e64bb35fe7763f7fe9a, type: 3}
+    - target: {fileID: 3646197866708122568, guid: 31627f3130451b04ea91c4fd295b1d27, type: 3}
+      propertyPath: speakerPortraits.Array.data[15].portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: f4f8ea205d88a174189eb14a01caeea4, type: 3}
     - target: {fileID: 6695841637278852625, guid: 31627f3130451b04ea91c4fd295b1d27, type: 3}
       propertyPath: m_Name
       value: DialogueManager
